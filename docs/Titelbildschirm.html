@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantastic Ranch · Titel und Spielwoche · Entwurf</title>
+<style>
+@font-face{font-family:Story;src:url(../src/fraunces.woff2)}
+@font-face{font-family:Round;src:url(../src/nunito.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#254c44;color:#493423;font:16px Round,sans-serif}
+main{width:min(100%,480px);margin:auto;height:100vh;height:100dvh;min-height:565px;position:relative;overflow:hidden;background:linear-gradient(#164c5977,transparent 45%),center/cover url(../src/art/hof.webp)}
+h1{font:clamp(48px,8vh,78px)/.89 Story,serif;text-align:center;letter-spacing:-.04em;color:#fff4ce;text-shadow:0 4px #723c25,0 6px 12px #593619;position:absolute;inset:7% 0 auto;margin:0;transform:rotate(-4deg)}
+h1 b{display:block;color:white;font:inherit;font-size:.81em}
+img{position:absolute;bottom:30%;height:min(33%,54vw);filter:drop-shadow(0 5px 3px #55382070)}
+#maja{left:1%;transform:scaleX(-1)}
+#fiete{right:1%;bottom:36%;height:min(29%,45vw)}
+section{position:absolute;bottom:3%;left:5%;right:5%;background:#fffaed;border:3px solid white;border-radius:26px;text-align:center;padding:16px;box-shadow:0 6px 20px #56341b60}
+h2{font:23px Story,serif;margin:0}
+p{margin:6px 0 12px}
+button{border:none;border-radius:16px;color:#155f51;background:#e3f0e2;font:inherit;min-height:45px;padding:7px 12px;cursor:pointer}
+.primary{display:block;width:100%;margin-bottom:8px;background:#156758;color:white;font-size:19px;box-shadow:0 3px #094339}
+button:active{transform:translateY(2px)}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:12px 0}
+#week span{border-radius:8px;padding:6px 0;font-size:14px;background:#f3eadc}
+#week .event{background:#ffdc89}
+#week .today{outline:3px solid #166759;outline-offset:-2px}
+small{display:block;margin-bottom:8px}
+@media(max-height:700px){img{bottom:35%;height:min(31%,54vw)}#fiete{bottom:41%;height:min(28%,45vw)}h1{top:5%}section{padding:10px}}
+</style>
+<main>
+<h1><b>Fantastic</b>Ranch</h1>
+<img id="fiete" src="../src/art/1.webp" alt="Fiete">
+<img id="maja" src="../src/art/0.webp" alt="Maja">
+<section aria-live="polite"></section>
+</main>
+<script>
+// Unabhängiger Entwurf ohne Zugriff auf den eigentlichen Spielstand.
+let day = 2
+const panel = document.querySelector('section')
+const names = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag']
+function showTitle(){
+  panel.innerHTML = '<h2>Mein Hof am Sonnenbach</h2><p>Dienstag · Tag 2 · Morgen ist Turnier!</p><button class="primary" onclick="calendar(2)">Weiterspielen</button><button onclick="fresh()">Neues Spiel</button> <button onclick="help()">Spielhilfe</button>'
+}
+function fresh(){
+  panel.innerHTML = '<h2>Neu anfangen?</h2><p>Im Entwurf bleibt der Beispielhof erhalten.</p><button class="primary" onclick="calendar(1)">Tag 1 ausprobieren</button><button onclick="showTitle()">Abbrechen</button>'
+}
+function help(){
+  panel.innerHTML = '<h2>Deine erste Woche</h2><p>Beobachte Maja und Fiete auf der Weide. Üben kannst du jeden Tag. Am Mittwoch und Samstag gibt es Preisgeld.</p><button class="primary" onclick="showTitle()">Verstanden</button>'
+}
+function calendar(n){
+  day = n
+  const i = (n-1)%7
+  const event = j=>j===2||j===5
+  const wait = [2,1,0,2,1,0,3][i]
+  const next = wait===0 ? 'Heute ist Turnier!' : wait===1 ? 'Morgen ist Turnier!' : 'Turnier in '+wait+' Tagen'
+  panel.innerHTML = '<h2>'+names[i]+' · Tag '+n+'</h2><div id="week">'+names.map((name,j)=>
+    '<span class="'+(event(j)?'event ':'')+(j===i?'today':'')+'">'+name.slice(0,2)+'<br>'+(n-i+j)+(event(j)?'★':'')+'</span>'
+  ).join('')+'</div><small>★ Turniertag · '+next+'</small><button class="primary" onclick="calendar(day+1)">Nächster Spieltag</button><button onclick="showTitle()">Zum Titel</button>'
+}
+showTitle()
+</script>
+</html>

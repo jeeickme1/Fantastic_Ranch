@@ -3,7 +3,17 @@
 **Spielversprechen**  
 Am Anfang erkennst du zwei Pferde am Fell. Später erkennst du sie schon daran, wie sie über die Koppel auf dich zukommen. Und obwohl inzwischen acht Pferde auf dem Hof leben, hast du endlich Zeit für den langen Ausritt zum See.
 
-Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für PC und Tablet mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
+Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für Android im Hochformat, Tablet und PC mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
+
+## Ankommen auf Sonnenbach · geplant für 0.6.0
+
+| Titelbildschirm | Wochenübersicht |
+|---|---|
+| ![Maja und Fiete vor dem Stall](docs/Titelbildschirm.png) | ![Sieben Spieltage mit zwei Turnierterminen](docs/Spielwoche.png) |
+
+Beim ersten Besuch führt **Neues Spiel** direkt zu Maja. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
+
+Der [anklickbare Entwurf](docs/Titelbildschirm.html) zeigt einen Beispielhof und die Navigation durch eine Spielwoche. Er lässt sich lokal im Browser öffnen, wenn die Ordner docs und src nebeneinander liegen. Die Vorschau verändert keinen Spielstand.
 
 ## Der erste Morgen
 
@@ -25,6 +35,14 @@ Ein Hoftag dauert ungefähr 10 bis 15 Minuten und endet auf Wunsch. Die Zeit ste
 4. **Abends entscheiden.** Das Stallbuch zeigt einen besonderen Moment, offene Bedürfnisse, Einnahmen und laufende Kosten. Geld ausgeben, sparen oder den nächsten Tag beginnen.
 
 Ein langfristiges Ziel ist das eigene **Sonnenbach-Hoffest**. Dafür braucht der Hof eine gut versorgte Herde, einen geeigneten Platz und ein eingespieltes Team. Die Spielerin stellt eine Vorführung zusammen, bei der auch Jungpferde an der Hand und Senioren mitmachen können. Danach geht der Spielstand frei weiter.
+
+## Auf der Weide zuschauen · geplant für 0.6.0
+
+Maja geht ein paar Schritte zur Tränke. Als am Zaun eine Fahne flattert, hebt sie den Kopf, hält inne und stellt sich neben Fiete. Er grast ruhig weiter. Die Spielerin kann einfach zuschauen. Tippt sie auf Maja, erfährt sie „Maja sucht gerade Fietes Nähe“. Beim nächsten Ausritt kann sie Fiete als Begleiter wählen.
+
+Jedes Pferd wählt sein nächstes Ziel nach Bedürfnis, Charakter und Gesellschaft. Zwischen zwei Wegen bleibt Zeit zum Grasen, Trinken oder Dösen. Die Tiere halten Abstand, wenden vor dem Zaun und gehen mit sichtbaren Schritten. Kranke Pferde haben einen ruhigen Bereich mit Sichtkontakt zur Gruppe. Wer weniger Bewegung möchte, kann das Bild anhalten und dieselben Hinweise nachlesen.
+
+„Auf die Weide bringen“ erfüllt den täglichen Auslauf für geeignete Pferde. **Weide ansehen** öffnet die Szene beliebig oft. Zuschauen verbraucht kein Zeitfenster und ist freiwillig. Alle wichtigen Hinweise stehen auch im Stallbuch. Es gibt keine Belohnung fürs Warten und keine Nachteile beim Schließen der App.
 
 ## Jedes Pferd ist eine eigene Figur
 
@@ -77,15 +95,40 @@ Im Dienstplan zieht die Spielerin Aufgaben auf ein Teammitglied oder wählt sie 
 
 ## Turniere und faire Gewinne
 
-Der Dorfplatz steht von Anfang an für kostenlose Übungsrunden und Einsteigerturniere offen. Später gibt es Geschicklichkeit, Dressur und Springen. Vor der Anmeldung sieht die Spielerin Strecke, Anforderungen und Preisstaffel. Gegner haben feste, sichtbare Zielwerte.
+**Vorgeschlagener Wochenplan ab 0.6.0.** Tag 1 ist Montag. Die Kopfzeile zeigt Wochentag und fortlaufenden Hoftag. Die Spielwoche richtet sich ausschließlich nach dem Spielstand. Wer am echten Mittwoch keine Zeit hat, verpasst nichts.
+
+| Spieltag | Beispiel für die erste Woche |
+|---|---|
+| Montag · 1 | Pferde kennenlernen, den ersten Hofauftrag abschließen und den Parcours ausprobieren. |
+| Dienstag · 2 | Maja an der Brücke Vertrauen geben oder mit Fiete Tempowechsel üben. |
+| **Mittwoch · 3** | **Erster Sonnenbach-Cup.** Ein gesundes, vorbereitetes Pferd auswählen oder aussetzen. |
+| Donnerstag · 4 | Den Ergebnisbogen ansehen und die schwierigste Stelle der nächsten Strecke ausprobieren. |
+| Freitag · 5 | Die Herde beobachten und entscheiden, wer am Samstag fit ist. |
+| **Samstag · 6** | **Zweiter Sonnenbach-Cup.** Den eigenen Rekord angreifen oder einem anderen Pferd den ersten Start ermöglichen. |
+| Sonntag · 7 | Die Woche im Stallbuch ansehen, Geld für einen Ausbau einsetzen oder einen Ausritt genießen. |
+
+Die Beispiele sind frei wählbar. Fest sind nur die beiden Turniertage. Die nächste Strecke bleibt bis zum Termin zum Üben verfügbar. Übungen kosten weder Geld noch Zeitfenster und zahlen kein Preisgeld. Ein gewerteter Ritt kostet ein Zeitfenster. Gesundheits- und Ruhevorgaben gelten weiterhin. Wer einen Cup auslässt, kann über Hofaufträge weitersparen.
+
+Zum Geschicklichkeitsparcours kommen später Dressur und Springen. Vor der Anmeldung sieht die Spielerin Strecke, Anforderungen und Preisstaffel. Gegner haben feste, sichtbare Zielwerte.
 
 Im Geschicklichkeitsparcours lenkt die Spielerin durch Tore, hält an einer Markierung und wählt vor der Brücke das passende Tempo. Eine breite Spur hilft beim Lenken. Auf Wunsch übernimmt das Spiel die Richtung und die Spielerin gibt nur Tempo und Halt vor. Die Preisstaffel bleibt gleich.
 
-- Maximal 40 Punkte für den richtigen Weg, 30 für gleichmäßiges Tempo und 30 für passende Hilfen an den Stationen.
+- Wie in 0.5.0 kommen 60 Punkte aus dem Ritt (24 für die Spur, 18 für die Hilfen, 18 für das Timing) und 40 aus der Vorbereitung (15 Pflege, 10 Vertrauen, 15 Ausbildung).
 - Für einen abgeschlossenen Lauf gibt es je nach Gesamtpunktzahl **einen** Betrag. Unter 60 Punkten sind es 60 HT, ab 60 sind es 120 HT, ab 75 sind es 200 HT und ab 90 sind es 300 HT.
-- Der Ergebnisbogen zeigt etwa „82 Punkte · 200 HT · Vor der Brücke früher in den Schritt wechseln“. Übungsrunden dürfen beliebig oft wiederholt werden. Pro Pferd ist höchstens ein gewerteter Start am Tag möglich.
+- Der Ergebnisbogen zeigt etwa „82 Punkte · 200 HT · Vor der Brücke früher in den Schritt wechseln“. Übungsrunden dürfen beliebig oft wiederholt werden. Pro Pferd ist höchstens ein gewerteter Start je Turniertag möglich.
 
 Keine In-App-Käufe, Werbung, Beutekisten, Wetten, Glücksräder, zufälligen Gewinne oder bezahlten Abkürzungen. Keine täglichen Anmeldepflichten, verfallenden Serien oder Nachteile durch Spielpausen. Alle Inhalte sind im Spiel erreichbar.
+
+## Ideen für mehr Spieltiefe · Vorschläge zum Ausprobieren
+
+| Priorität | Entscheidung im Spiel | Woran wir erkennen, ob die Idee hilft |
+|---|---|---|
+| **1 · Aus Fehlern lernen** | Nach dem Ritt bietet „Tor 4 noch einmal“ genau die verpasste Stelle an. Die Spielerin kann sie langsam oder im Turniertempo üben. | Nach drei Versuchen kann sie erklären, ob Spur, Hilfe oder Zeitpunkt das Problem war. |
+| **2 · Pferde besser kennenlernen** | Im Stallbuch merkt sich Maja die erste ruhige Brückenquerung mit Fiete. Beim nächsten Besuch kann die Spielerin dieselbe Strecke allein versuchen. | Die Spielerin erkennt an Majas Verhalten eine Veränderung und kann ihre Entscheidung begründen. |
+| **3 · Abwechslung im Hofalltag** | Täglich zwischen zwei gleich bezahlten Aufträgen wählen, etwa „Weidegruppe versorgen“ oder „Ein Pferd für den Ausritt vorbereiten“. Nur der erste Abschluss zahlt 160 HT. Eine Variante bleibt auch mit kranken Pferden möglich. | In der ersten Woche werden beide Wege genutzt. Die Grundversorgung bleibt ohne Turnier finanzierbar. |
+| **4 · Eigene Ziele setzen** | Auf der Bauvorschau „Dafür spare ich“ wählen. Abends zeigt der Hof, wie viel nach der Versorgung noch bis zur Selbsttränke oder zum Reitplatz fehlt. | Die Spielerin kann vor dem Kauf erklären, wie sich ihr nächster Morgen verändert. |
+
+Zuerst würde ich die gezielte Übung und die Brückengeschichte testen. Beide geben der Spielerin einen konkreten Grund, nach einem Turnier wieder Zeit mit demselben Pferd zu verbringen.
 
 ## Optik, Klang und Bedienung
 

@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Die Reihenfolge folgt spielbaren Ergebnissen. Termine hängen von Teamgröße, Technik und verfügbaren 3D-Modellen ab. Der erste Prototyp läuft auf dem PC. Touch-Bedienung wird von Anfang an mitgedacht und vor der Beta auf einem echten Tablet geprüft.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.5.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die folgenden Erweiterungen sind geplant. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -22,7 +22,29 @@ Mit Einwilligung der Eltern die Zielgruppe eine kurze Runde spielen lassen. Kann
 |---|---|---|
 | **0.4.0 · Mein erstes Turnier** | Übungsplatz, Geschicklichkeitsparcours, Lenkhilfe, feste Wertung und Preisgeld. | 74 Punkte geben 120 HT, 75 Punkte geben 200 HT. Dieselbe Leistung mit Lenkhilfe erhält denselben Betrag. Erneutes Öffnen des Ergebnisses zahlt kein zweites Mal aus. Ein krankes Pferd darf pausieren und kann nicht starten. |
 | **0.5.0 · Wir bauen aus** | Bauvorschau, Selbsttränke, Reitplatz, Stallanbau, weitere Pferde mit sichtbaren Eigenschaften zum Festpreis. | Vom ersten Auftrag oder Turnier bis zum Bau funktioniert alles in einem Spielstand. Die Tränke spart am nächsten Morgen das Nachfüllen. Ohne freien Platz ist kein Pferdekauf möglich. |
-| **0.6.0 · Mein Hofteam** | Stallhilfe, Trainerin, Futterlager, Weidepläne, Löhne, Kapazitätsanzeige, geführte Ausritte als feste Einnahmequelle. | Bei fünf Pferden versorgt eine Stallhilfe genau vier. Die fünfte Aufgabe bleibt sichtbar. Ein manuell erledigter Auftrag läuft nicht doppelt. Bei 0 HT sind Futter, Wasser, Behandlung und ein neuer Verdienst erreichbar. |
+| **0.6.0 · Eine Woche auf Sonnenbach** | Titelbildschirm, Wochenplan, feste Turniertage und frei beobachtbare Weide. Darauf bauen Stallhilfe, Trainerin, Futterlager, Weidepläne, Löhne und geführte Ausritte auf. | Eine Spielwoche vom Titel bis zum zweiten Turnier durchspielen. Auch ohne Preisgeld bleibt der Hof finanzierbar. Die einzelnen Prüfungen stehen unten. |
+
+## 0.6.0 im Detail · Was habe ich diese Woche mit meinen Pferden vor?
+
+[Hochkantentwurf des Titels](docs/Titelbildschirm.png) · [Spielwoche am Mittwoch](docs/Spielwoche.png) · [Anklickbarer Entwurf](docs/Titelbildschirm.html)
+
+Die Schritte gehören zum selben Minor-Release. Jeder Schritt lässt sich separat mit einem Spielstand aus 0.5.0 prüfen.
+
+| Reihenfolge | Was die Spielerin erlebt | Abnahmetest |
+|---|---|---|
+| **1 · Auf den Hof kommen** | Maja und Fiete begrüßen die Spielerin auf dem Titelbildschirm. „Neues Spiel“, „Weiterspielen“ und „Spielhilfe“ sind mit dem Daumen erreichbar. Beim Fortsetzen sind der gespeicherte Tag und der nächste Termin sichtbar. | Beim ersten Start ist „Neues Spiel“ die Hauptaktion. Mit Spielstand ist es „Weiterspielen“. Ein abgebrochener Neustart lässt Pferde, Geld, Bauten und Tag unangetastet. Auf 320 × 568 Pixeln bleibt alles bedienbar. |
+| **2 · Die Woche planen** | In Stall, Hof, Ausritt und Turnier steht etwa „Mi · Tag 3“. Ein Tipp öffnet sieben Tage mit markiertem Heute, Turniersymbolen und dem nächsten Termin. Der Mond öffnet weiterhin die Tagesabrechnung. | Tag 1 ist Montag, Tag 7 Sonntag und Tag 8 wieder Montag. Laden übernimmt die bisherige Tagesnummer. Nur „Tag beenden“ rückt den Kalender vor. |
+| **3 · Für den Cup üben** | Mittwochs und samstags gibt es gewertete Starts. Dazwischen zeigt der Platz die nächste Strecke zum kostenlosen Üben. | An den Tagen 3, 6, 10 und 13 sind Wertungsritte möglich. An Tag 4 gibt es ausschließlich Übungen. Ein zweiter Start desselben Pferdes bleibt auch nach dem Laden gesperrt. Eine verpasste Teilnahme hat keine Strafe. |
+| **4 · Die Herde beobachten** | Über „Weide ansehen“ jederzeit zur Koppel zurückkehren. Pferde laufen selbstständig zwischen Gras, Wasser, Schatten und Artgenossen. Antippen zeigt Name, Tätigkeit und ein beobachtbares Bedürfnis. | Maja und Fiete wechseln in einer einminütigen Testszene selbstständig Ort und Tätigkeit. Beim Gehen setzen die Hufe passend auf. Vier Pferde durchqueren weder Zaun noch einander. Erneutes Öffnen gibt keine weiteren Pflegepunkte. Ein ruhendes Pferd bleibt geschont. |
+| **5 · Arbeit abgeben** | Weidegruppen, Futter und Betreuung planen. Eine weitere Stallausbaustufe schafft Platz für die größere Herde. Die Spielerin kann die Weide auch bei automatischer Betreuung besuchen. | Bei fünf Pferden versorgt eine Stallhilfe genau vier. Die fünfte Aufgabe bleibt sichtbar. Ein manuell erledigter Auftrag läuft nicht doppelt. Bei 0 HT bleiben Futter, Wasser, Behandlung und ein neuer Verdienst erreichbar. |
+
+**Spieltest für die erste Woche**
+
+Am Dienstag soll die Spielerin ohne Erklärung herausfinden, wann das nächste Turnier stattfindet und mit welchem Pferd sie antreten möchte. Am Mittwoch lässt sie den Start bewusst aus. Kann sie am Donnerstag erklären, wie sie bis Samstag trainieren und dabei weiter Geld verdienen kann? Wenn sie nur „Tag beenden“ drückt, zuerst die Aufgaben zwischen den Turnieren verbessern.
+
+**Prüfung der Spielwirtschaft**
+
+Über 28 Spieltage gibt es acht Turniertage. Zwei Testhöfe mit gleicher Ausgangslage vergleichen. Einer lebt nur von Hofaufträgen, der andere nimmt zusätzlich an den Cups teil. Für beide die Tage bis zu Selbsttränke, Reitplatz und Stallanbau festhalten. Der bisherige Wirtschaftstest muss dafür die neuen Turniertage beachten.
 
 **Erste vollständige Spielschleife ab 0.5.0**  
 Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinnen. In 0.6.0 denselben Morgen mit vier Pferden einmal mit und einmal ohne Team spielen. Ziel ist mindestens die Hälfte weniger notwendige Eingaben bei gleich guter Versorgung. Die Spielerin kann weiterhin jedes Pferd selbst betreuen.
@@ -31,7 +53,7 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 
 | Minor-Release | Spielbarer Inhalt | Abnahmetest |
 |---|---|---|
-| **0.7.0 · Groß werden** | Fohlen mit Mutter, Jungpferde, Erwachsene und Senioren. Kalender, Alterungspause, Körperformen, Fellvarianten, bleibende Abzeichen und Chronik. | Über mehrere simulierte Hofjahre bleiben Abzeichen, Freundschaften und Namen erhalten. Altersgerechte Aufgaben wechseln korrekt. Pausiertes Altern verhindert den Wechsel. |
+| **0.7.0 · Groß werden** | Fohlen mit Mutter, Jungpferde, Erwachsene und Senioren. Geburtstage und Alterswechsel im bestehenden Wochenplan, Alterungspause, Körperformen, Fellvarianten, bleibende Abzeichen und Chronik. | Über mehrere simulierte Hofjahre bleiben Abzeichen, Freundschaften und Namen erhalten. Altersgerechte Aufgaben wechseln korrekt. Pausiertes Altern verhindert den Alterswechsel. Die Turnierwoche läuft weiter. |
 | **0.8.0 · Das Sonnenbach-Hoffest** | Dressur, Springen, Wald- und Seeweg, Hofgestaltung, Hoffest mit Bodenarbeit und Vorführungen. Vollständige Maus-, Tastatur- und Touch-Steuerung. | Ein Spielstand erreicht das Fest über Turniere, ein zweiter ausschließlich über sichere Hofeinnahmen. Ein Senior und ein Jungpferd können teilnehmen. Nach dem Fest geht es auf beiden Zielgeräten weiter. |
 | **0.9.0 · Öffentliche Spielreife prüfen** | Beta mit vollständigem Inhalt. Lesbarkeit, Kamerakomfort, Hilfen, Wirtschaft, Ladezeiten, Leistung und Spielstandübernahme verbessern. | Vom leeren Speicherplatz bis zum Hoffest durchspielen. 28 Hoftage mit acht Pferden simulieren. Speichern und Laden an Tageswechsel, Kauf und Turnier prüfen. Auf festgelegtem Referenz-PC und Tablet bei voller Herde mindestens 30 Bilder pro Sekunde anstreben und Messergebnisse festhalten. |
 
@@ -39,7 +61,7 @@ Für die Beta werden Testgeräte und Grafikstufen dokumentiert. Bei begleiteten 
 
 ## 1.0.0 · Major-Release – Willkommen auf Fantastic Ranch
 
-Die Vollversion umfasst den Einstieg mit Maja und Fiete, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Hoffest und anschließendes freies Spiel.
+Die Vollversion umfasst Titelbildschirm, Wochenplan mit festen Turniertagen, beobachtbare Weideherden, den Einstieg mit Maja und Fiete, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Hoffest und anschließendes freies Spiel.
 
 **Freigabe erst, wenn alle Punkte erfüllt sind**
 
