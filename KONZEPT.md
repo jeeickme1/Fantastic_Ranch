@@ -40,7 +40,7 @@ Ein langfristiges Ziel ist das eigene **Sonnenbach-Hoffest**. Dafür braucht der
 
 Maja geht ein paar Schritte zur Tränke. Als am Zaun eine Fahne flattert, hebt sie den Kopf, hält inne und stellt sich neben Fiete. Er grast ruhig weiter. Die Spielerin kann einfach zuschauen. Tippt sie auf Maja, erfährt sie „Maja sucht gerade Fietes Nähe“. Beim nächsten Ausritt kann sie Fiete als Begleiter wählen.
 
-In 0.6.0 gehen die Pferde auf festen Wegen in ihren Gruppen. Für 0.7.0 ist folgender Ausbau vorgesehen. Jedes Pferd wählt sein nächstes Ziel nach Bedürfnis, Charakter und Gesellschaft. Zwischen zwei Wegen bleibt Zeit zum Grasen, Trinken oder Dösen. Die Tiere halten Abstand, wenden vor dem Zaun und gehen mit sichtbaren Schritten. Kranke Pferde haben einen ruhigen Bereich mit Sichtkontakt zur Gruppe. Wer weniger Bewegung möchte, kann das Bild anhalten und dieselben Hinweise nachlesen.
+In 0.7.0 gehen die Pferde auf festen Wegen und suchen die Nähe ihrer vertrauten Partner. Mutter und Fohlen haben Vorrang. Bedürfnisse und Temperament beeinflussen die Pausen. Zwischen zwei Wegen bleibt Zeit zum Grasen, Trinken oder Dösen. Die Tiere halten Abstand, wenden vor dem Zaun und gehen mit sichtbaren Schritten. Kranke Pferde haben einen ruhigen Bereich mit Sichtkontakt zur Gruppe. Wer weniger Bewegung möchte, kann das Bild anhalten und dieselben Hinweise nachlesen.
 
 „Auf die Weide bringen“ erfüllt den täglichen Auslauf für geeignete Pferde. **Weide ansehen** öffnet die Szene beliebig oft. Zuschauen verbraucht kein Zeitfenster und ist freiwillig. Alle wichtigen Hinweise stehen auch im Stallbuch. Es gibt keine Belohnung fürs Warten und keine Nachteile beim Schließen der App.
 
@@ -59,7 +59,7 @@ Im Stallbuch hat jedes Pferd ein Porträt, einen frei wählbaren Namen, Alter, F
 | Erwachsenes Pferd | Passendes Training, Ausritte und sportliche Turniere |
 | Senior | Individuell angepasste Bewegung, ruhige Vorführungen und Begleitung unsicherer Pferde |
 
-Ein Hofjahr umfasst im Entwurf 28 Spieltage. Die nächste Lebensphase erscheint vorab im Kalender. Altern lässt sich pausieren. Senioren bleiben dauerhaft auf dem Hof. Es gibt keinen erzwungenen Abschied. Fohlen kommen gemeinsam mit ihrer Mutter auf den Hof.
+Ein Hofjahr umfasst 28 Spieltage. Mit einem Jahr beginnt die Jungpferdezeit, mit vier Jahren die Reitzeit und mit 18 Jahren der Ruhestand. Die nächste Lebensphase erscheint vorab im Kalender. Altern lässt sich pausieren. Senioren bleiben dauerhaft auf dem Hof. Es gibt keinen erzwungenen Abschied. Fohlen kommen gemeinsam mit ihrer Mutter auf den Hof.
 
 ## Pflege mit sichtbarer Wirkung
 

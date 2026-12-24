@@ -5,6 +5,9 @@ const coats = [
   ['#48404b', '#211f29', '#171524'],
   ['#e6ab54', '#ab602d', '#fff3bd'],
   ['#8f4326', '#642914', '#45201c'],
+  ['#a4492b', '#613224', '#2d1f24'],
+  ['#d77b40', '#a04a21', '#a34321'],
+  ['#e9c691', '#b8915e', '#584333'],
 ]
 function friendNote(x) {
   const y = companion(s, x)
@@ -30,13 +33,14 @@ function figure(id) {
  <path d="M114 40 Q130 13 148 15 L154 29 Q139 38 143 64 Q116 85 109 62" fill="${coat}"/>
  <path d="M145 18 L140 2 Q150 6 151 15 L159 3 L158 20" fill="${shade}"/>
  <path d="M139 19 Q152 5 163 22 L179 40 Q185 51 171 51 L154 40 Q137 39 139 19" fill="${coat}" stroke="${shade}" stroke-width="1.5"/>
- ${id === 0 || id === 2 ? '<path d="M157 18 L163 23 L' + (id === 2 ? '161 29' : '175 43') + ' L156 25Z" fill="ivory"/>' : ''}
+ ${id === 0 || id === 2 || id === 5 || id === 6 ? '<path d="M157 18 L163 23 L' + (id === 2 || id === 6 ? '161 29' : '175 43') + ' L156 25Z" fill="ivory"/>' : ''}
  <path d="M135 18 Q146 6 166 19 L150 18 L143 26Z" fill="${hair}"/>
  <circle cx="154" cy="27" r="3.5" fill="#271c1d"/><circle cx="155" cy="26" r="1" fill="white"/>
  <ellipse cx="174" cy="45" rx="9" ry="7" fill="${shade}"/><circle cx="177" cy="43" r="2" fill="#2f2023"/>
  </g>
  ${legs[2] + legs[3]}
  <path d="M46 51 Q55 37 72 49 Q83 63 65 81 L52 82 Q41 68 46 51 M117 54 Q131 42 139 55 L135 80 L124 81Z" fill="${coat}"/>
+ ${id === 6 ? '<path fill="ivory" d="M47 48 Q58 33 83 44 L72 70 Q52 72 47 48"/><path fill="#a04a21" d="M55 49a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M66 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M70 49a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>' : ''}
  ${id === 4 ? '<path d="M64 39 Q77 55 72 61 T87 84 L109 85 Q84 69 98 57 L93 43Z" fill="ivory"/>' : ''}
  <path d="M50 47 Q61 38 76 45 M99 48 L115 44" fill="none" stroke="white" opacity=".32" stroke-width="4" stroke-linecap="round"/>
  </svg>`
@@ -70,7 +74,7 @@ function pose(node, seconds, walk, grazing) {
 function watch() {
   $('#toast').hidden = true
   const horses = groups(s)
-    .flat()
+    .flatMap((group) => pastureOrder(s, group))
     .filter((x) => x.outside)
   if (!horses.length) return
   modal(
@@ -86,7 +90,7 @@ function watch() {
   const field = $('#field'),
     nodes = [...field.querySelectorAll('.walker')]
   const rows = Math.ceil(horses.length / 2)
-  const size = rows === 3 ? 29 : rows === 2 ? 36 : 40
+  const size = rows === 4 ? 25 : rows === 3 ? 29 : rows === 2 ? 36 : 40
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches,
     time = 0,
     last = 0,
@@ -149,11 +153,21 @@ function watch() {
       const room = 48 - size,
         stride = ((room / size) * 200) / 36.667
       const travel = 1.65 * stride
-      const rest = 4 + x.id * 0.23
+      const mate = horses[i ^ 1]
+      const rest = 4 + row * 0.35
+      const calm = phase(x) === 3 || x.id === 1
+      const sociable = !!x.bonds?.[mate?.id]
+      const needWater = !x.care[1]
+      const needGrass = !x.care[0]
       const half = travel + rest
-      const cycle = (time + row * 2.7 + x.id * 0.27) / (2 * half)
+      const cycle = (time + row * 2.7 + right * 0.21) / (2 * half)
       const t = (cycle % 1) * 2 * half
-      const drink = right && row === 0 && Math.floor(cycle) % 2 === 1
+      const goal = [
+        needWater ? 'trinkt' : needGrass ? 'grast' : calm ? 'döst' : 'grast',
+        needGrass ? 'grast' : calm ? 'döst' : 'trinkt',
+        'döst',
+      ][Math.floor(cycle) % 3]
+      const drink = goal === 'trinkt'
       const inward = t < half
       const local = t % half
       const moving = active(x) && local < travel
@@ -162,24 +176,28 @@ function watch() {
       const facingRight = right ? !inward : inward
       const grass =
         active(x) && !inward ? Math.max(0, Math.min(1, (local - travel) * 2, (half - local) * 2)) : 0
-      const side = 1 + room * pos
-      node.style.width = size + '%'
-      node.style.left = (right ? 100 - side - size : side) + '%'
+      const bodySize = size * [0.7, 0.86, 1, 0.96][phase(x)]
+      const side = 1 + room * pos + (size - bodySize) * pos
+      node.style.width = bodySize + '%'
+      node.style.left = (right ? 100 - side - bodySize : side) + '%'
       const lane = 67 / rows
       const depth = active(x) ? Math.min(14, lane - size * 0.52 - 2) * (1 - pos) : 0
       node.style.bottom = 2 + (rows - row - 1) * lane + depth + (rows === 1 ? 16 : 0) + '%'
       node.style.transform = facingRight ? 'none' : 'scaleX(-1)'
-      pose(node, moving ? local / 1.65 : time / 3, moving, grass * (drink ? 0.72 : 1))
-      const mate = horses[i ^ 1]
+      pose(
+        node,
+        moving ? local / 1.65 : time / 3,
+        moving,
+        grass * (drink ? 0.72 : goal === 'döst' ? 0.29 : 1),
+      )
+
       states[i] = !active(x)
         ? 'ruht am Rand'
         : moving
           ? 'im Schritt'
           : !inward
-            ? drink
-              ? 'trinkt'
-              : 'grast'
-            : mate
+            ? goal
+            : mate && sociable && active(mate)
               ? 'bei ' + mate.name
               : 'schaut zur Herde'
     })

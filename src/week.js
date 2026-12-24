@@ -2,6 +2,7 @@
 function titleScreen() {
   page = 'Titel'
   overlay.hidden = true
+  main.inert = false
   $('#toast').hidden = true
   const exists = !!localStorage.getItem(key)
   main.innerHTML = `<div class="cover">
@@ -39,6 +40,7 @@ function helpGame() {
     <p>Erledige die fünf Pflegeaufgaben. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
     <h3>Dienstag · Üben</h3><p>Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke kostenlos ausprobieren.</p>
     <h3>Mittwoch und Samstag · Cup</h3><p>Lenke auf die richtige Spur und gib im grünen Feld die angezeigte Hilfe. Pflege, Vertrauen und Training zählen mit.</p>
+    <h3>Groß werden</h3><p>Unter Hof → Pferdemarkt findest du Flora mit Pip und den Senior Bruno. Tippe im Stall auf das Alter für die Chronik. Ein Jahr dauert 28 Spieltage. Im Kalender kannst du das Älterwerden pausieren.</p>
     <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Nur du lässt die Zeit weiterlaufen.</p>` +
       btn('Verstanden', 'closeSheet()', 'primary'),
   )
@@ -67,22 +69,83 @@ function calendar() {
   <p>★ Sonnenbach-Cup · Mittwoch und Samstag</p>
   <article><h3>${cupHint(s.day)}</h3>
   <p>${s.slots} von 2 Zeitfenstern frei. Üben geht jeden Tag. ${cup(s.day) ? 'Nächster Cup am ' + weekday(nextCup(s.day, true)) + ' (Tag ' + nextCup(s.day, true) + ').' : ''}</p>
-  ${btn('Zum Parcours', "go('Turnier')", 'primary')}</article>` +
+  ${btn('Zum Parcours', "go('Turnier')", 'primary')}</article>${birthdayPlan()}` +
       btn('Hofauftrag', 'job()', 'secondary') +
       btn('Zum Tagesabschluss', 'night()', 'secondary'),
   )
 }
-function savings() {
-  if (s.goal == null || s.built.includes(s.goal)) return ''
-  const [name, price] = buildings[s.goal]
-  const available = Math.max(0, s.money - fee(s))
-  return `<article><h3>${icon('target')} ${name}</h3>${progress(Math.min(100, (available / price) * 100))}
-    <p>Nach der Versorgung · ${available} von ${price} HT. ${available >= price ? (s.goal === 4 && !s.built.includes(2) ? 'Zuerst den Stallanbau bauen.' : 'Du kannst bauen!') : 'Noch ' + (price - available) + ' HT.'}</p></article>`
+function payroll() {
+  return (s.helper ? roles.helper.salary : 0) + (s.coach ? roles.coach.salary : 0)
 }
-function setGoal(i) {
-  s.goal = s.goal === i ? null : i
+function buildIssue(i) {
+  if (i === 4 && !s.built.includes(2)) return 'Baue zuerst den Stallanbau.'
+  if (i === 5 && !s.built.includes(4)) return 'Baue zuerst den Weidestall.'
+  return ''
+}
+function placeIssue(i) {
+  return capacity(s) - s.herd.length < places(i)
+    ? 'Kein Platz. Du brauchst ' + places(i) + (places(i) === 1 ? ' freie Box.' : ' freie Boxen.')
+    : ''
+}
+function savings() {
+  const market = s.horseGoal != null
+  const id = market ? s.horseGoal : s.goal
+  if (id == null) return ''
+  const name = market ? offerName(id) : buildings[id][0]
+  const price = market ? profiles[id][4] : buildings[id][1]
+  const daily = fee(s) + payroll() + (market ? 20 * places(id) : 0)
+  const available = Math.max(0, s.money - daily)
+  const issue = market ? placeIssue(id) : buildIssue(id)
+  return `<article><h3>${icon('target')} ${name}</h3>${progress(Math.min(100, (available / price) * 100))}
+ <p>Mit ${daily} HT Reserve für Versorgung und geplante Löhne fehlen noch ${Math.max(0, price + daily - s.money)} HT.</p>
+ ${market ? '<small>' + places(id) + ' von ' + (capacity(s) - s.herd.length) + ' freien Plätzen benötigt</small>' : ''}
+ <p>${issue || (available >= price ? 'Ziel erreicht!' : '')}</p>
+ ${btn('Vorschau', 'preview(' + Number(market) + ',' + id + ')', 'secondary')}</article>`
+}
+function setGoal(i, market = false) {
+  const key = market ? 'horseGoal' : 'goal'
+  s[key] = s[key] === i ? null : i
+  s[market ? 'goal' : 'horseGoal'] = null
   closeSheet()
-  toast(s.goal === null ? 'Sparziel entfernt' : 'Sparziel im Hof und am Abend sichtbar')
+  toast(s[key] === null ? 'Sparziel entfernt' : 'Sparziel im Hof und am Abend sichtbar')
+}
+function offerName(i) {
+  return i === 5 ? 'Flora & Pip' : profiles[i][0]
+}
+function offers() {
+  return (
+    [5, 7, 2, 3, 4]
+      .filter((i) => !s.herd.some((x) => x.id === i))
+      .map((i) =>
+        btn(
+          (i === 5 ? familyPic() : horsePic(horse(i))) +
+            `<div><h3>${offerName(i)}</h3>${i === 5 ? 'Mutter und Fohlen' : profiles[i][1] + ' · ' + profiles[i][3] + ' Jahre'}<br>${cost(profiles[i][4])}</div>`,
+          'preview(1,' + i + ')',
+          'horseRow ' + (i === 5 ? 'duo' : ''),
+        ),
+      )
+      .join('') || '<p>Alle Pferde haben ein Zuhause gefunden.</p>'
+  )
+}
+function marketPreview(i) {
+  const p = profiles[i],
+    amount = p[4],
+    free = capacity(s) - s.herd.length
+  const issue = placeIssue(i) || (amount > s.money ? 'Dir fehlen ' + (amount - s.money) + ' HT.' : '')
+  modal(
+    offerName(i),
+    (i === 5 ? familyPic() : '<div class="portrait">' + horsePic(horse(i)) + '</div>') +
+      `<h3>${p[2]} · ${p[3]} Jahre</h3><p>${p[5]} Training ${horse(i).skill}%.</p>
+ ${i === 5 ? '<p>Pip · Appaloosa mit weißem Stern. In sieben Spieltagen ist Geburtstag, sofern die Alterung läuft.</p>' : ''}
+ <article>Plätze · ${places(i)} benötigt, ${free} frei<br>Künftig · ${fee(s) + 20 * places(i)} HT Versorgung pro Tag und bis zu ${payroll()} HT Lohn<br>Nach dem Kauf · ${s.money - amount} HT</article>` +
+      (issue ? '<p class="warn">' + issue + '</p>' : '') +
+      btn(
+        s.horseGoal === i ? 'Sparziel entfernen' : 'Dafür spare ich',
+        'setGoal(' + i + ',true)',
+        'secondary',
+      ) +
+      btn('Kaufen · ' + cost(amount), 'purchase(1,' + i + ')', 'primary', !!issue),
+  )
 }
 function team() {
   const plan = groups(s)
@@ -95,7 +158,7 @@ function team() {
       const assigned = roster(s, k)
       const done = s.services?.includes(k)
       const open = s.herd.filter((x) => !x.care[0] || !x.care[4])
-      return `<article><h3>${r.name} · ${r.salary} HT</h3><p>${k === 'helper' ? 'Füttern und Ausmisten für bis zu vier Pferde.' : 'Bis zu zwei gesunde Pferde, inklusive Futter, Wasser und Hufkontrolle. +12 Training, −25 Energie.'}</p>
+      return `<article><h3>${r.name} · ${r.salary} HT</h3><p>${k === 'helper' ? 'Füttern und Ausmisten für bis zu vier Pferde.' : 'Bis zu zwei gesunde erwachsene Sportpferde, inklusive Futter, Wasser und Hufkontrolle. +12 Training, −25 Energie.'}</p>
     <label>Vorrang <select onchange="priority('${k}',this.value)">${s.herd.map((x) => '<option value="' + x.id + '" ' + (x.id === s[k + 'First'] ? 'selected' : '') + '>' + x.name + '</option>').join('')}</select></label>
     <p>${done ? 'Heute erledigt.' : assigned.length ? 'Heute für ' + assigned.map((x) => x.name).join(', ') : 'Keine offenen Aufgaben.'}</p>
     ${
@@ -168,6 +231,8 @@ function choosePair(first) {
   )
 }
 function setPair(...ids) {
+  if (s.herd.filter((x) => ids.includes(x.id) && familyTime(s, x)).length === 1)
+    return toast('Flora und Pip bleiben zusammen.')
   s.pair = ids
   save()
   team()

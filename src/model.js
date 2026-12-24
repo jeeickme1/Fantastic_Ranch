@@ -27,6 +27,32 @@ const profiles = [
   ['Honey', 'Lernfreudig', 'Palominostute', 5, 740, 'Lernt beim Training besonders schnell.'],
   ['Pünktchen', 'Gesellig', 'Scheckstute', 9, 620, 'Fasst auf der Weide schneller Vertrauen.'],
 ]
+profiles.push(
+  [
+    'Flora',
+    'Fürsorglich',
+    'Braune Stute',
+    8,
+    1350,
+    'Zieht zusammen mit ihrem Fohlen Pip ein. Bis zu Pips erstem Geburtstag bleiben beide auf dem Hof.',
+  ],
+  [
+    'Pip',
+    'Verspielt',
+    'Appaloosa',
+    0,
+    0,
+    'Ein kleiner Stern und ein weißer Fleckenteppich. Pip liebt es, neue Dinge zu beschnuppern.',
+  ],
+  [
+    'Bruno',
+    'Sanft',
+    'Fjordwallach',
+    19,
+    480,
+    'Ein gemütlicher Senior. Bruno begleitet unsichere Pferde gern an der Brücke.',
+  ],
+)
 const buildings = [
   ['Selbsttränke', 250, 'Jeden Morgen frisches Wasser in allen Boxen.', 'droplets'],
   [
@@ -51,16 +77,30 @@ buildings.push(
   ],
   ['Weidestall', 1500, 'Ein fünfter Platz mit eigenem Auslauf. Benötigt den Stallanbau.', 'house-plus'],
 )
+buildings.push([
+  'Familienstall',
+  1800,
+  'Drei weitere Plätze mit geschütztem Fohlenbereich. Benötigt den Weidestall.',
+  'house-plus',
+])
 const careNames = ['Füttern', 'Wasser', 'Bürsten', 'Hufe', 'Ausmisten', 'Gesundheit']
-function horse(id) {
+function horse(id, day = 1) {
   return {
     id,
     name: profiles[id][0],
+    ageDays: profiles[id][3] * 28 + (id === 6 ? 21 : 0),
+    history: [
+      {
+        day,
+        kind: 'arrival',
+        note: id === 6 ? 'Mit Mama Flora auf der Ranch angekommen.' : 'Auf der Ranch angekommen.',
+      },
+    ],
     care: [false, false, false, false, false],
     mud: 7,
     energy: 100,
     trust: id < 2 ? 30 : 15,
-    skill: [20, 35, 40, 15, 25][id],
+    skill: [20, 35, 40, 15, 25, 30, 0, 60][id],
     social: false,
     moved: false,
     sick: false,
@@ -86,12 +126,17 @@ function start() {
   }
 }
 const clamp = (v) => Math.min(100, Math.max(0, v))
-const capacity = (s) => (s.built.includes(4) ? 5 : s.built.includes(2) ? 4 : 2)
+const capacity = (s) =>
+  s.built.includes(5) ? 8 : s.built.includes(4) ? 5 : s.built.includes(2) ? 4 : 2
 const ready = (h) => h.care.every(Boolean)
 const active = (h) => !h.sick && !h.recovery
 const fee = (s) => 20 * s.herd.length
 const earned = (s) =>
-  s.herd.some((h) => ready(h) && (s.task === 1 ? h.crossedToday : h.social && (h.moved || !active(h))))
+  s.herd.some(
+    (h) =>
+      ready(h) &&
+      (s.task === 2 ? h.lifeDone : s.task === 1 ? h.crossedToday : h.social && (h.moved || !active(h))),
+  )
 function log(s, msg) {
   s.logs.unshift('Tag ' + s.day + ' · ' + msg)
   s.logs.length = Math.min(s.logs.length, 60)
@@ -105,7 +150,7 @@ function meadow(s, group = s.herd) {
   for (const h of group) {
     if (!h.outside) {
       const friend = group.find((x) => x !== h && active(x))
-      if (friend && active(h)) bond(h, friend)
+      if (friend && active(h)) bond(h, friend, s.day)
     }
     h.outside = true
     if (!h.social) h.trust = clamp(h.trust + (h.id === 4 ? 10 : 4))
@@ -127,6 +172,8 @@ function nextDay(s) {
     h.recovery = h.moved = h.social = h.raced = false
     h.care = [false, s.built.includes(0), false, false, false]
     h.mud = 7
+    h.lifeDone = false
+    if (!s.agePaused) birthday(s, h)
     h.outside = h.crossedToday = h.trained = false
   }
   s.task = 0
@@ -137,14 +184,31 @@ function nextDay(s) {
   for (const kind of ['helper', 'coach']) if (s[kind]) shift(s, kind)
 }
 function buy(s, market, id) {
+  if (market && id === 6) return false
   const price = market ? profiles[id][4] : buildings[id][1]
   if (s.money < price) return false
   if (market) {
-    if (id < 2 || s.herd.length >= capacity(s) || s.herd.some((h) => h.id === id)) return false
-    s.idx = s.herd.push(horse(id)) - 1
-    s.herd[s.idx].care[1] = s.built.includes(0)
+    if (id < 2 || s.herd.length + places(id) > capacity(s) || s.herd.some((h) => h.id === id))
+      return false
+    for (const n of id === 5 ? [5, 6] : [id]) {
+      const x = horse(n, s.day)
+      x.care[1] = s.built.includes(0)
+      s.idx = s.herd.push(x) - 1
+    }
+    if (id === 5) {
+      const [mother, foal] = s.herd.slice(-2)
+      mother.bonds = { 6: 5 }
+      foal.bonds = { 5: 5 }
+      remember(mother, s.day, 'family', 'Mit ihrem Fohlen Pip eingezogen.')
+    }
+    if (s.horseGoal === id) s.horseGoal = null
   } else {
-    if (s.built.includes(id) || (id === 4 && !s.built.includes(2))) return false
+    if (
+      s.built.includes(id) ||
+      (id === 5 && !s.built.includes(4)) ||
+      (id === 4 && !s.built.includes(2))
+    )
+      return false
     s.built.push(id)
     if (id === 0) s.herd.forEach((h) => (h.care[1] = true))
   }
@@ -164,6 +228,7 @@ const prize = (score) => (score >= 90 ? 300 : score >= 75 ? 200 : score >= 60 ? 
 function blocked(s, h, race = false, lesson = false) {
   if (h.sick) return 'Bitte ruf die Tierärztin unter Gesundheit.'
   if (h.recovery) return 'Heute ist Ruhetag nach der Behandlung.'
+  if (sportIssue(s, h)) return sportIssue(s, h)
   if (race && !cup(s.day)) return cupHint(s.day) + ' · Üben ist kostenlos.'
   if (race && h.raced) return 'Heute schon gestartet. ' + cupHint(s.day, true)
   if (!h.care[0] || !h.care[1] || !h.care[3]) return 'Erst füttern, Wasser geben und Hufe prüfen.'
@@ -179,8 +244,11 @@ function spend(s, h, lesson = false) {
   h.moved = true
 }
 function result(s, h, points) {
-  if (!cup(s.day) || !h.raced || h.paidDay === s.day) return
+  if (sportIssue(s, h) || !cup(s.day) || !h.raced || h.paidDay === s.day) return
   h.paidDay = s.day
+  remember(h, s.day, 'cup', 'Erstes Turnier · ' + points + ' Punkte')
+  if (points > h.best)
+    remember(h, s.day, 'record' + points, 'Persönlicher Rekord · ' + points + ' Punkte')
   h.best = Math.max(h.best, points)
   s.money += prize(points)
   log(s, h.name + ' · ' + points + ' Punkte · +' + prize(points) + ' HT')
@@ -201,25 +269,98 @@ function cupHint(day, after = false) {
     'Cup am ' + weekday(n) + ' · in ' + (n - day) + ' Tagen'
   )
 }
-function bond(x, y) {
+function bond(x, y, day) {
   x.bonds = x.bonds || {}
   x.bonds[y.id] = (x.bonds[y.id] || 0) + 1
+  if (x.bonds[y.id] === 3) remember(x, day, 'friend' + y.id, 'Neue Freundschaft mit ' + y.name + '.')
 }
-function companion(s, x) {
+function companion(s, x, trail = false) {
   return s.herd
-    .filter((y) => y !== x && active(y))
+    .filter((y) => y !== x && active(y) && (!trail || (!familyTime(s, y) && phase(y) !== 1)))
     .sort((a, b) => (x.bonds?.[b.id] || 0) - (x.bonds?.[a.id] || 0))[0]
 }
-// Choose pairs by hand in the team planner. An odd last horse joins the first horse.
+// Profile ids are unique for the lifetime of a farm and survive renaming and reordering.
+const places = (id) => (id === 5 ? 2 : 1)
+const phaseNames = ['Fohlen', 'Jungpferd', 'Erwachsen', 'Senior']
+const years = (x) => Math.floor(x.ageDays / 28)
+const phase = (x) => (years(x) < 1 ? 0 : years(x) < 4 ? 1 : years(x) < 18 ? 2 : 3)
+const familyTime = (s, x) =>
+  (x.id === 6 && phase(x) === 0) || (x.id === 5 && s.herd.some((y) => y.id === 6 && phase(y) === 0))
+function sportIssue(s, x) {
+  if (familyTime(s, x))
+    return 'Mutter und Fohlen bleiben bis zum ersten Geburtstag zusammen. Besuche die beiden auf der Weide.'
+  return [
+    'Heute ist Zeit zum Spielen.',
+    'Noch zu jung für den Sattel. Übe das Führen am Boden.',
+    '',
+    'Im Ruhestand · Ein ruhiger Spaziergang passt heute besser.',
+  ][phase(x)]
+}
+function remember(x, day, kind, note) {
+  if (!x.history.some((e) => e.kind === kind)) x.history.push({ day, kind, note })
+}
+function migrate(s) {
+  for (const x of s.herd) {
+    if (x.history) continue
+    x.ageDays = profiles[x.id][3] * 28
+    x.history = [
+      { day: s.day, kind: 'import', note: 'Chronik begonnen · ' + x.name + ' ist schon auf dem Hof.' },
+    ]
+    if (x.crossed) remember(x, s.day, 'bridge', 'Die Brücke ist bereits vertraut.')
+    if (x.best) remember(x, s.day, 'cup', 'Bisheriger Turnierrekord · ' + x.best + ' Punkte')
+    if (x.favorite) remember(x, s.day, 'favorite', 'Lieblingsstelle am Hals entdeckt.')
+    for (const y of s.herd)
+      if (x.bonds?.[y.id] >= 3)
+        remember(x, s.day, 'friend' + y.id, 'Bereits mit ' + y.name + ' befreundet.')
+  }
+  return s
+}
+function birthday(s, x) {
+  const before = phase(x)
+  x.ageDays++
+  if (x.ageDays % 28 !== 0) return
+  const note =
+    years(x) + '. Geburtstag' + (before === phase(x) ? '' : ' · Jetzt ' + phaseNames[phase(x)]) + '!'
+  remember(x, s.day, 'birthday' + years(x), note)
+  log(s, x.name + ' · ' + note)
+}
 function groups(s) {
   const ids = s.pair || []
   const first = s.herd.filter((x) => ids.includes(x.id))
-  return first.length === 2 && s.herd.length >= 4
+  const splitFamily = first.filter((x) => familyTime(s, x)).length === 1
+  return first.length === 2 && s.herd.length >= 4 && !splitFamily
     ? [first, s.herd.filter((x) => !first.includes(x))]
     : [s.herd]
 }
+// Pair the closest friends first. Prioritize a dependent foal over every other bond.
+function pastureOrder(s, group) {
+  const left = group.slice(),
+    order = []
+  while (left.length > 1) {
+    let best = -1,
+      pair
+    for (const x of left)
+      for (const y of left)
+        if (y !== x) {
+          const score =
+            familyTime(s, x) && familyTime(s, y)
+              ? Infinity
+              : (x.bonds?.[y.id] || 0) + (y.bonds?.[x.id] || 0)
+          if (score > best) {
+            pair = [x, y]
+            best = score
+          }
+        }
+    for (const x of pair) {
+      order.push(x)
+      left.splice(left.indexOf(x), 1)
+    }
+  }
+  return [...order, ...left]
+}
 function plannedPasture(s) {
-  for (const group of groups(s)) {
+  for (const herd of groups(s)) {
+    const group = pastureOrder(s, herd)
     for (let i = 0; i < group.length; i += 2) {
       const pair = group.slice(i, i + 2)
       if (pair.length === 1) pair.push(group[0])
@@ -232,7 +373,7 @@ function roster(s, kind) {
   const eligible = s.herd.filter((x) =>
     kind === 'helper'
       ? !x.care[0] || !x.care[4]
-      : active(x) && x.skill < 100 && x.energy >= 35 && !x.trained,
+      : active(x) && !sportIssue(s, x) && x.skill < 100 && x.energy >= 35 && !x.trained,
   )
   return eligible
     .sort((a, b) => Number(b.id === s[kind + 'First']) - Number(a.id === s[kind + 'First']))
@@ -252,6 +393,7 @@ function shift(s, kind) {
       groom(x, 4)
     } else {
       for (const i of [0, 1, 3]) groom(x, i)
+      remember(x, s.day, 'lesson', 'Erste Trainingseinheit.')
       x.energy -= 25
       x.moved = x.trained = true
       x.skill = clamp(x.skill + 12)

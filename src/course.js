@@ -29,6 +29,18 @@ const courses = [
 let gates = courses[0]
 const cues = ['Schritt', 'Trab', 'Halt']
 function tournament() {
+  if (sportIssue(s, h))
+    return (
+      '<article><h3>' +
+      phaseNames[phase(h)] +
+      '</h3><p>' +
+      sportIssue(s, h) +
+      '</p>' +
+      btn(activityNames[phase(h)] + ' ansehen', "go('Ausritt')", 'primary') +
+      '</article><p>' +
+      cupHint(s.day) +
+      ' · Wechsle für den Cup zu einem erwachsenen Reitpferd.</p>'
+    )
   const issue = blocked(s, h, true),
     values = prep(h)
   return `<article><h3>${icon('trophy')} Sonnenbach-Cup</h3>
@@ -37,7 +49,7 @@ function tournament() {
   <p>Heute erreichbar · ${60 + sum(values)} Punkte</p>
   ${issue ? '<p class="warn">' + issue + '</p>' : ''}
   ${btn('Zum Start · 1 Zeitfenster', 'brief(false)', 'primary', !!issue)}
-  ${btn('Üben · kostenlos', 'brief(true)', 'secondary', !active(h))}
+  ${btn('Üben · kostenlos', 'brief(true)', 'secondary', !active(h) || !!sportIssue(s, h))}
   </article>
   <article><h3>Preisgeld</h3><p>Unter 60 Punkten · 60 HT<br>Ab 60 · 120 HT<br>Ab 75 · 200 HT<br>Ab 90 · 300 HT</p>
   <p>Beste Leistung von ${h.name} · ${h.best} Punkte</p></article>`
@@ -59,8 +71,9 @@ function assist(p) {
   brief(p)
 }
 function begin(practice, drill = null, slow = false) {
-  if (!active(h) || (!practice && blocked(s, h, true))) return
+  if (!active(h) || !!sportIssue(s, h) || (!practice && blocked(s, h, true))) return
   overlay.hidden = true
+  main.inert = false
   const date = nextCup(s.day)
   gates = courses[(Math.floor((date - 1) / 7) * 2 + (date % 7 === 6 ? 1 : 0)) % courses.length]
   run = {
@@ -205,6 +218,7 @@ function pauseRun() {
 }
 function resumeRun() {
   overlay.hidden = true
+  main.inert = false
   run.paused = false
   run.last = 0
 }
