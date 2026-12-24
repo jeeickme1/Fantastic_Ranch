@@ -32,7 +32,7 @@ function tournament() {
   const issue = blocked(s, h, true),
     values = prep(h)
   return `<article><h3>${icon('trophy')} Sonnenbach-Cup</h3>
-  <p>Täglich wechselnde Strecke · Sechs Tore · 60 Punkte im Parcours und 40 für eure Vorbereitung. Ein gewerteter Ritt pro Pferd am Tag.</p>
+  <p>${cupHint(s.day)} · Sechs Tore · 60 Punkte im Parcours und 40 für eure Vorbereitung. Ein gewerteter Ritt pro Pferd am Tag.</p>
   ${['Pflege', 'Vertrauen', 'Training'].map((t, i) => `<div class="stat">${t}${progress((values[i] / [15, 10, 15][i]) * 100)}${values[i]}/${[15, 10, 15][i]}</div>`).join('')}
   <p>Heute erreichbar · ${60 + sum(values)} Punkte</p>
   ${issue ? '<p class="warn">' + issue + '</p>' : ''}
@@ -58,13 +58,18 @@ function assist(p) {
   save()
   brief(p)
 }
-function begin(practice) {
+function begin(practice, drill = null, slow = false) {
   if (!active(h) || (!practice && blocked(s, h, true))) return
   overlay.hidden = true
-  gates = courses[(s.day - 1) % courses.length]
+  const date = nextCup(s.day)
+  gates = courses[(Math.floor((date - 1) / 7) * 2 + (date % 7 === 6 ? 1 : 0)) % courses.length]
   run = {
     practice,
-    index: 0,
+    index: drill ?? 0,
+    drill,
+    slow,
+    weakest: 0,
+    min: 11,
     lane: 1,
     elapsed: 0,
     last: 0,
@@ -135,7 +140,7 @@ function drawGate(t) {
   $('#timing i').style.left = t * 100 + '%'
 }
 function duration() {
-  return 4200 - run.index * 250 + (s.assist ? 800 : 0)
+  return (run.slow ? 2500 : 0) + 4200 - run.index * 250 + (s.assist ? 800 : 0)
 }
 function frame(now) {
   const r = run
@@ -146,7 +151,7 @@ function frame(now) {
     if (r.feedback) {
       if (r.elapsed > 960) {
         r.index++
-        if (r.index === 6) return finish()
+        if (r.drill != null || r.index === 6) return finish()
         newGate()
       }
     } else {
@@ -170,6 +175,10 @@ function cue(i) {
   const [lane, type] = gates[r.index]
   const delta = r.elapsed / duration() - 0.73
   const pts = scoreGate(lane === r.lane, i === type, Math.abs(delta), r.width)
+  if (sum(pts) < r.min) {
+    r.min = sum(pts)
+    r.weakest = r.index
+  }
   r.points = r.points.map((v, k) => v + pts[k])
   $('#cue').textContent = '+' + sum(pts) + ' / 10'
   $('#instruction').textContent = !pts[0]
@@ -209,6 +218,23 @@ function finish() {
   const total = sum(r.base) + sum(r.points)
   if (!r.practice) result(s, h, total)
   go('Turnier')
+  const gate = r.drill ?? r.weakest
+  const retry =
+    btn('Tor ' + (gate + 1) + ' langsam üben', 'begin(true,' + gate + ',true)', 'secondary') +
+    btn('Tor ' + (gate + 1) + ' im Turniertempo', 'begin(true,' + gate + ')', 'secondary')
+  if (r.drill != null)
+    return modal(
+      'Tor ' + (gate + 1) + ' · ' + sum(r.points) + '/10',
+      '<p>Spur ' +
+        r.points[0] +
+        '/4 · Hilfen ' +
+        r.points[1] +
+        '/3 · Timing ' +
+        r.points[2] +
+        '/3</p>' +
+        retry +
+        btn('Weiter', 'closeSheet()', 'primary'),
+    )
   modal(
     r.practice ? 'Übung beendet' : 'Zieleinlauf!',
     `<div class="center award">${icon('medal')}<h2>${total} / 100 Punkte</h2>
@@ -216,10 +242,11 @@ function finish() {
   <p>Spur ${r.points[0]}/24 · Hilfen ${r.points[1]}/18 · Timing ${r.points[2]}/18</p>
   <p>Pflege ${r.base[0]}/15 · Vertrauen ${r.base[1]}/10 · Training ${r.base[2]}/15</p>
   <p>${r.points[0] < 24 ? 'Versuche die Lenkhilfe.' : r.points[1] < 18 ? 'Achte auf die Hilfe über dem Tor.' : r.points[2] < 18 ? 'Triff die Mitte des grünen Felds.' : sum(r.base) < 40 ? 'Perfekter Ritt! Mit Pflege und Training holst du noch mehr heraus.' : 'Ein traumhaftes Team!'}</p>` +
+      (r.min < 10 ? retry : '') +
       btn('Weiter', 'closeSheet()', 'primary'),
   )
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && run) pauseRun()
 })
-render()
+titleScreen()

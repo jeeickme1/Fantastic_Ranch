@@ -42,6 +42,15 @@ const buildings = [
     'house-plus',
   ],
 ]
+buildings.push(
+  [
+    'Futterlager',
+    800,
+    'Automatisches Frühstück für alle Pferde nach Tageswechsel. Im Hofteam einstellbar.',
+    'leaf',
+  ],
+  ['Weidestall', 1500, 'Ein fünfter Platz mit eigenem Auslauf. Benötigt den Stallanbau.', 'house-plus'],
+)
 const careNames = ['Füttern', 'Wasser', 'Bürsten', 'Hufe', 'Ausmisten', 'Gesundheit']
 function horse(id) {
   return {
@@ -77,11 +86,12 @@ function start() {
   }
 }
 const clamp = (v) => Math.min(100, Math.max(0, v))
-const capacity = (s) => (s.built.includes(2) ? 4 : 2)
+const capacity = (s) => (s.built.includes(4) ? 5 : s.built.includes(2) ? 4 : 2)
 const ready = (h) => h.care.every(Boolean)
 const active = (h) => !h.sick && !h.recovery
 const fee = (s) => 20 * s.herd.length
-const earned = (s) => s.herd.some((h) => ready(h) && h.social && h.moved && !h.sick)
+const earned = (s) =>
+  s.herd.some((h) => ready(h) && (s.task === 1 ? h.crossedToday : h.social && (h.moved || !active(h))))
 function log(s, msg) {
   s.logs.unshift('Tag ' + s.day + ' · ' + msg)
   s.logs.length = Math.min(s.logs.length, 60)
@@ -91,8 +101,13 @@ function groom(h, i) {
   h.care[i] = true
   h.trust = clamp(h.trust + 2)
 }
-function meadow(s) {
-  for (const h of s.herd) {
+function meadow(s, group = s.herd) {
+  for (const h of group) {
+    if (!h.outside) {
+      const friend = group.find((x) => x !== h && active(x))
+      if (friend && active(h)) bond(h, friend)
+    }
+    h.outside = true
     if (!h.social) h.trust = clamp(h.trust + (h.id === 4 ? 10 : 4))
     h.social = true
     if (active(h)) h.moved = true
@@ -112,7 +127,14 @@ function nextDay(s) {
     h.recovery = h.moved = h.social = h.raced = false
     h.care = [false, s.built.includes(0), false, false, false]
     h.mud = 7
+    h.outside = h.crossedToday = h.trained = false
   }
+  s.task = 0
+  s.guided = false
+  s.services = []
+  if (s.built.includes(3) && s.breakfast !== false) for (const x of s.herd) groom(x, 0)
+  if (s.autoPasture) plannedPasture(s)
+  for (const kind of ['helper', 'coach']) if (s[kind]) shift(s, kind)
 }
 function buy(s, market, id) {
   const price = market ? profiles[id][4] : buildings[id][1]
@@ -122,7 +144,7 @@ function buy(s, market, id) {
     s.idx = s.herd.push(horse(id)) - 1
     s.herd[s.idx].care[1] = s.built.includes(0)
   } else {
-    if (s.built.includes(id)) return false
+    if (s.built.includes(id) || (id === 4 && !s.built.includes(2))) return false
     s.built.push(id)
     if (id === 0) s.herd.forEach((h) => (h.care[1] = true))
   }
@@ -142,7 +164,8 @@ const prize = (score) => (score >= 90 ? 300 : score >= 75 ? 200 : score >= 60 ? 
 function blocked(s, h, race = false, lesson = false) {
   if (h.sick) return 'Bitte ruf die Tierärztin unter Gesundheit.'
   if (h.recovery) return 'Heute ist Ruhetag nach der Behandlung.'
-  if (race && h.raced) return 'Heute schon gestartet. Morgen geht es weiter.'
+  if (race && !cup(s.day)) return cupHint(s.day) + ' · Üben ist kostenlos.'
+  if (race && h.raced) return 'Heute schon gestartet. ' + cupHint(s.day, true)
   if (!h.care[0] || !h.care[1] || !h.care[3]) return 'Erst füttern, Wasser geben und Hufe prüfen.'
   if (h.energy < 35) return 'Zu müde. Zeit zum Ausruhen!'
   if (s.slots < 1 && !(lesson && s.built.includes(1) && !s.lesson))
@@ -156,9 +179,94 @@ function spend(s, h, lesson = false) {
   h.moved = true
 }
 function result(s, h, points) {
-  if (!h.raced || h.paidDay === s.day) return
+  if (!cup(s.day) || !h.raced || h.paidDay === s.day) return
   h.paidDay = s.day
   h.best = Math.max(h.best, points)
   s.money += prize(points)
   log(s, h.name + ' · ' + points + ' Punkte · +' + prize(points) + ' HT')
+}
+
+const days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+const weekday = (d) => days[(d - 1) % 7]
+const cup = (d) => d % 7 === 3 || d % 7 === 6
+function nextCup(day, after = false) {
+  let d = day + Number(after)
+  while (!cup(d)) d++
+  return d
+}
+function cupHint(day, after = false) {
+  const n = nextCup(day, after)
+  return (
+    ['Heute ist Turnier!', 'Morgen ist Turnier!'][n - day] ||
+    'Cup am ' + weekday(n) + ' · in ' + (n - day) + ' Tagen'
+  )
+}
+function bond(x, y) {
+  x.bonds = x.bonds || {}
+  x.bonds[y.id] = (x.bonds[y.id] || 0) + 1
+}
+function companion(s, x) {
+  return s.herd
+    .filter((y) => y !== x && active(y))
+    .sort((a, b) => (x.bonds?.[b.id] || 0) - (x.bonds?.[a.id] || 0))[0]
+}
+// Choose pairs by hand in the team planner. An odd last horse joins the first horse.
+function groups(s) {
+  const ids = s.pair || []
+  const first = s.herd.filter((x) => ids.includes(x.id))
+  return first.length === 2 && s.herd.length >= 4
+    ? [first, s.herd.filter((x) => !first.includes(x))]
+    : [s.herd]
+}
+function plannedPasture(s) {
+  for (const group of groups(s)) {
+    for (let i = 0; i < group.length; i += 2) {
+      const pair = group.slice(i, i + 2)
+      if (pair.length === 1) pair.push(group[0])
+      meadow(s, pair)
+    }
+  }
+}
+const roles = { helper: { name: 'Stallhilfe', salary: 55 }, coach: { name: 'Trainerin', salary: 80 } }
+function roster(s, kind) {
+  const eligible = s.herd.filter((x) =>
+    kind === 'helper'
+      ? !x.care[0] || !x.care[4]
+      : active(x) && x.skill < 100 && x.energy >= 35 && !x.trained,
+  )
+  return eligible
+    .sort((a, b) => Number(b.id === s[kind + 'First']) - Number(a.id === s[kind + 'First']))
+    .slice(0, kind === 'helper' ? 4 : 2)
+}
+function shift(s, kind) {
+  const { name, salary } = roles[kind]
+  if (!s.services) s.services = []
+  if (s.services.includes(kind)) return 'Heute bereits im Einsatz.'
+  const selected = roster(s, kind)
+  if (!selected.length) return 'Heute keine passenden Aufgaben.'
+  if (s.money < salary) return 'Zu wenig Geld für den Einsatz.'
+  s.money -= salary
+  for (const x of selected) {
+    if (kind === 'helper') {
+      groom(x, 0)
+      groom(x, 4)
+    } else {
+      for (const i of [0, 1, 3]) groom(x, i)
+      x.energy -= 25
+      x.moved = x.trained = true
+      x.skill = clamp(x.skill + 12)
+    }
+  }
+  s.services.push(kind)
+  const msg = name + ' · −' + salary + ' HT · ' + selected.map((x) => x.name).join(', ')
+  log(s, msg)
+  return msg
+}
+function guide(s, h) {
+  if (s.guided || blocked(s, h)) return false
+  spend(s, h)
+  s.money += 90
+  s.guided = true
+  log(s, h.name + ' · Gästeausritt +90 HT')
+  return true
 }

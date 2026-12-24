@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.5.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.6.0.apk") as apk:
         for path in Path("src").rglob("*"):
             if path.is_file():
                 assert path.read_bytes() == apk.read("assets/"+str(path.relative_to("src")))
@@ -28,9 +28,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.set_viewport_size(dict(width=width,height=height))
         p.goto(f"http://127.0.0.1:{server.server_port}/")
         js("document.fonts.ready")
+        tap("Neues Spiel")
+        if p.locator("section").is_visible():tap("Hof behalten")
+        if p.locator(".cover").count():tap("Weiterspielen")
+        js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
         assert js("Array.from(document.images).every(i=>i.naturalWidth>0)")
         assert js("$('.view').scrollHeight <= $('.view').clientHeight + 1")
         assert js("$('.panel').scrollWidth <= innerWidth")
+    tap("Mo · Tag 1")
+    assert js("document.querySelectorAll('#week .event').length===2")
+    tap("Schließen")
     tap("Füttern")
     tap("Wasser")
     tap("Bürsten")
@@ -40,6 +47,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Ausmisten")
     tap("Ausritt")
     tap("Alle auf die Weide · kostenlos")
+    assert js("document.querySelectorAll('.walker').length===2")
+    before=js("$('.walker').style.left")
+    p.wait_for_timeout(600)
+    assert before!=js("$('.walker').style.left")
+    tap("Bewegung anhalten")
+    still=js("$('.walker').innerHTML")
+    p.wait_for_timeout(150)
+    assert still==js("$('.walker').innerHTML")
+    tap("Fiete")
+    assert "Fiete" in p.locator("#notice").text_content()
     tap("Hofauftrag · 160 HT abholen")
     assert js("s.money===310 && h.mud===0 && h.trust===44")
     tap("Los geht’s · 1 Zeitfenster")
@@ -53,6 +70,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.locator("section .primary").last.tap()
     p.reload()
     assert js("s.money===270 && s.day===2 && h.crossed")
+    tap("Weiterspielen")
     tap("Hof")
     p.locator("article button").first.tap()
     p.locator("section .primary").tap()
@@ -89,10 +107,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     perfect()
     assert js("s.money") == balance and not js("h.raced")
     tap("Weiter")
+    assert p.get_by_role("button",name="Zum Start · 1 Zeitfenster").is_disabled()
+    js("nextDay(s);groom(h,0);groom(h,3);render()")
+    balance=js("s.money")
+    potential=js("60+sum(prep(h))")
     tap("Zum Start · 1 Zeitfenster")
     tap("Losreiten")
     perfect()
-    assert js("h.raced && s.slots===0 && h.best===60+sum(prep(h))")
+    assert js("h.raced && s.slots===1") and js("h.best")==potential
     assert js("s.money") == balance+js("prize(h.best)")
     js("result(s,h,100)")
     p.reload()
@@ -100,11 +122,23 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert js("[59,60,74,75,89,90].map(prize)") == [60,120,120,200,200,300]
     assert js("scoreGate(false,false,0,.1)") == [0,0,0]
     assert js("scoreGate(true,true,.3,.1)") == [4,3,0]
+    tap("Weiterspielen")
     js("nextDay(s);choose(1)")
     assert js("h.sick && blocked(s,h,true).length>0")
     tap("Gesundheit")
     tap("Tierärztin rufen · kostenlos")
     assert js("!h.sick && h.recovery")
+    tap("Hof")
+    tap("Hofteam & Weideplan")
+    money=js("s.money")
+    tap("Heute einsetzen · 55 HT")
+    assert js("s.money") == money-55
+    tap("Morgens auf die Weide · Aus")
+    tap("Fertig")
+    js("nextDay(s);go('Ausritt')")
+    tap("Weide ansehen")
+    assert js("s.herd.every(x=>x.outside)")
+    tap("Zum Stall")
     assert not errors,errors
     print("APK assets, portrait, care, meadow, bridge, savings, buildings, purchase, training, scoring, recovery OK")
     b.close()

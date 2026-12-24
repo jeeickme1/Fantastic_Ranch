@@ -5,7 +5,7 @@ Am Anfang erkennst du zwei Pferde am Fell. Später erkennst du sie schon daran, 
 
 Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für Android im Hochformat, Tablet und PC mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
 
-## Ankommen auf Sonnenbach · geplant für 0.6.0
+## Ankommen auf Sonnenbach · ab 0.6.0
 
 | Titelbildschirm | Wochenübersicht |
 |---|---|
@@ -36,11 +36,11 @@ Ein Hoftag dauert ungefähr 10 bis 15 Minuten und endet auf Wunsch. Die Zeit ste
 
 Ein langfristiges Ziel ist das eigene **Sonnenbach-Hoffest**. Dafür braucht der Hof eine gut versorgte Herde, einen geeigneten Platz und ein eingespieltes Team. Die Spielerin stellt eine Vorführung zusammen, bei der auch Jungpferde an der Hand und Senioren mitmachen können. Danach geht der Spielstand frei weiter.
 
-## Auf der Weide zuschauen · geplant für 0.6.0
+## Auf der Weide zuschauen · ab 0.6.0
 
 Maja geht ein paar Schritte zur Tränke. Als am Zaun eine Fahne flattert, hebt sie den Kopf, hält inne und stellt sich neben Fiete. Er grast ruhig weiter. Die Spielerin kann einfach zuschauen. Tippt sie auf Maja, erfährt sie „Maja sucht gerade Fietes Nähe“. Beim nächsten Ausritt kann sie Fiete als Begleiter wählen.
 
-Jedes Pferd wählt sein nächstes Ziel nach Bedürfnis, Charakter und Gesellschaft. Zwischen zwei Wegen bleibt Zeit zum Grasen, Trinken oder Dösen. Die Tiere halten Abstand, wenden vor dem Zaun und gehen mit sichtbaren Schritten. Kranke Pferde haben einen ruhigen Bereich mit Sichtkontakt zur Gruppe. Wer weniger Bewegung möchte, kann das Bild anhalten und dieselben Hinweise nachlesen.
+In 0.6.0 gehen die Pferde auf festen Wegen in ihren Gruppen. Für 0.7.0 ist folgender Ausbau vorgesehen. Jedes Pferd wählt sein nächstes Ziel nach Bedürfnis, Charakter und Gesellschaft. Zwischen zwei Wegen bleibt Zeit zum Grasen, Trinken oder Dösen. Die Tiere halten Abstand, wenden vor dem Zaun und gehen mit sichtbaren Schritten. Kranke Pferde haben einen ruhigen Bereich mit Sichtkontakt zur Gruppe. Wer weniger Bewegung möchte, kann das Bild anhalten und dieselben Hinweise nachlesen.
 
 „Auf die Weide bringen“ erfüllt den täglichen Auslauf für geeignete Pferde. **Weide ansehen** öffnet die Szene beliebig oft. Zuschauen verbraucht kein Zeitfenster und ist freiwillig. Alle wichtigen Hinweise stehen auch im Stallbuch. Es gibt keine Belohnung fürs Warten und keine Nachteile beim Schließen der App.
 
@@ -95,7 +95,7 @@ Im Dienstplan zieht die Spielerin Aufgaben auf ein Teammitglied oder wählt sie 
 
 ## Turniere und faire Gewinne
 
-**Vorgeschlagener Wochenplan ab 0.6.0.** Tag 1 ist Montag. Die Kopfzeile zeigt Wochentag und fortlaufenden Hoftag. Die Spielwoche richtet sich ausschließlich nach dem Spielstand. Wer am echten Mittwoch keine Zeit hat, verpasst nichts.
+**Wochenplan ab 0.6.0.** Tag 1 ist Montag. Die Kopfzeile zeigt Wochentag und fortlaufenden Hoftag. Die Spielwoche richtet sich ausschließlich nach dem Spielstand. Wer am echten Mittwoch keine Zeit hat, verpasst nichts.
 
 | Spieltag | Beispiel für die erste Woche |
 |---|---|
@@ -119,7 +119,7 @@ Im Geschicklichkeitsparcours lenkt die Spielerin durch Tore, hält an einer Mark
 
 Keine In-App-Käufe, Werbung, Beutekisten, Wetten, Glücksräder, zufälligen Gewinne oder bezahlten Abkürzungen. Keine täglichen Anmeldepflichten, verfallenden Serien oder Nachteile durch Spielpausen. Alle Inhalte sind im Spiel erreichbar.
 
-## Ideen für mehr Spieltiefe · Vorschläge zum Ausprobieren
+## Spieltiefe · Erste Umsetzung in 0.6.0 und Ziele für Spieltests
 
 | Priorität | Entscheidung im Spiel | Woran wir erkennen, ob die Idee hilft |
 |---|---|---|

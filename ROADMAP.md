@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.5.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die folgenden Erweiterungen sind geplant. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.6.0** ist eine illustrierte 2D-Simulation für Android und Browser. Ab 0.7.0 stehen die nächsten Erweiterungen an. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -26,7 +26,7 @@ Mit Einwilligung der Eltern die Zielgruppe eine kurze Runde spielen lassen. Kann
 
 ## 0.6.0 im Detail · Was habe ich diese Woche mit meinen Pferden vor?
 
-[Hochkantentwurf des Titels](docs/Titelbildschirm.png) · [Spielwoche am Mittwoch](docs/Spielwoche.png) · [Anklickbarer Entwurf](docs/Titelbildschirm.html)
+[Titel](docs/Titel-060.png) · [Spielwoche am Mittwoch](docs/Woche-060.png) · [Weide](docs/Weide-060.png) · [Hofteam](docs/Team-060.png)
 
 Die Schritte gehören zum selben Minor-Release. Jeder Schritt lässt sich separat mit einem Spielstand aus 0.5.0 prüfen.
 
@@ -42,14 +42,32 @@ Die Schritte gehören zum selben Minor-Release. Jeder Schritt lässt sich separa
 
 Am Dienstag soll die Spielerin ohne Erklärung herausfinden, wann das nächste Turnier stattfindet und mit welchem Pferd sie antreten möchte. Am Mittwoch lässt sie den Start bewusst aus. Kann sie am Donnerstag erklären, wie sie bis Samstag trainieren und dabei weiter Geld verdienen kann? Wenn sie nur „Tag beenden“ drückt, zuerst die Aufgaben zwischen den Turnieren verbessern.
 
+### Fünf Spielideen und ihre nächsten Schritte
+
+| Spielidee | In 0.6.0 spielbar | Nächster Ausbau und Abnahme |
+|---|---|---|
+| Pferdefreundschaften | Gemeinsame Weidezeit und Brückenüberquerungen stärken die Verbindung. Das Stallbuch nennt den vertrautesten verfügbaren Begleiter. | **0.7.0** · Die Herde wählt auch außerhalb der festen Gruppen selbstständig die Nähe vertrauter Pferde. Nach einem Alterswechsel bleibt die Bindung erhalten. |
+| Gezieltes Training | Nach einem Fehler lässt sich das schwächste Tor langsam oder im Turniertempo üben. | **0.8.0** · Auch bei Dressur und Springen kann die Spielerin die schwächste Aufgabe wiederholen. Keine doppelte Auszahlung. |
+| Abwechslungsreiche Hofaufträge | Die Spielerin wählt zwischen Weidepflege und einem Ausflug zum Bach. Beide bringen einmal täglich 160 HT. | **0.7.0** · Altersgerechte Aufträge wie Halftergewöhnung und Seniorenspaziergang ergänzen die Auswahl. Ein erfüllbarer Auftrag bleibt auch bei einer kranken Herde verfügbar. |
+| Persönliche Sparziele | In der Bauvorschau ein Ziel wählen. Der Hof und die Abendabrechnung zeigen den fehlenden Betrag nach der Versorgung. | **0.7.0** · Auch Pferdekäufe lassen sich vormerken. Die Vorschau berücksichtigt den benötigten Platz, Löhne und die künftigen Futterkosten. |
+| Individuelle Geschichten | Das Pferd erinnert sich an die Begleitung auf der Brücke. Der erste spätere Alleingang erscheint im Stallbuch. | **0.7.0** · Eine dauerhafte Chronik pro Pferd bewahrt erste Erfolge, Freundschaften und Geburtstage über den begrenzten Tagesbericht hinaus. |
+
 **Prüfung der Spielwirtschaft**
 
-Über 28 Spieltage gibt es acht Turniertage. Zwei Testhöfe mit gleicher Ausgangslage vergleichen. Einer lebt nur von Hofaufträgen, der andere nimmt zusätzlich an den Cups teil. Für beide die Tage bis zu Selbsttränke, Reitplatz und Stallanbau festhalten. Der bisherige Wirtschaftstest muss dafür die neuen Turniertage beachten.
+Im Modelltest über 28 Spieltage mit zwei Pferden und täglichem Hofauftrag werden Selbsttränke, Reitplatz und Stallanbau in dieser Reihenfolge gekauft. Ohne Turniere reichen die Mittel an den Abenden 1, 6 und 16. Mit einem fehlerfreien Ritt an jedem der acht Turniertage sind es die Abende 1, 4 und 10. Das sind Vergleichswerte ohne Personal und Gästeausritte. Bei Änderungen der Preise und Löhne erneut messen.
 
 **Erste vollständige Spielschleife ab 0.5.0**  
 Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinnen. In 0.6.0 denselben Morgen mit vier Pferden einmal mit und einmal ohne Team spielen. Ziel ist mindestens die Hälfte weniger notwendige Eingaben bei gleich guter Versorgung. Die Spielerin kann weiterhin jedes Pferd selbst betreuen.
 
 ## Phase 3 · Eine Herde mit Geschichte
+
+**Reihenfolge für 0.7.0**
+
+1. Zuerst jedem Pferd eine dauerhafte Kennung und eine Chronik geben. Den Import aus 0.6.0 mit umbenannten Pferden, aktiven Dienstplänen und gekauften Boxen testen.
+2. Danach die vier Lebensphasen und den 28-Tage-Kalender verbinden. Vor dem Kauf eines Mutter-Fohlen-Paars zwei freie Plätze prüfen. Einen weiteren Ausbau auf acht Plätze vorsehen.
+3. Anschließend die Altersregeln in Training, Personalplanung, Turnieren und Aufträgen durchsetzen. Der erste komplette Test führt ein Fohlen bis zum Senior und prüft nach jedem Wechsel seine Beziehungen.
+4. Zum Schluss beobachten, ob eine Spielerin ohne Erklärung erkennt, was sich mit dem Alter verändert und wie sie auch mit einem Senior das Hoffest erreichen kann.
+
 
 | Minor-Release | Spielbarer Inhalt | Abnahmetest |
 |---|---|---|

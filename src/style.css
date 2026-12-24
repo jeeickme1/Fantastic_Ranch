@@ -843,3 +843,166 @@ main:has(.scroll) .top {
 .brush {
   background-image: url(art/stall.webp);
 }
+.cover {
+  position: relative;
+  min-height: 540px;
+  height: 100%;
+  background:
+    linear-gradient(#164c5977, transparent 45%),
+    center/cover url(art/hof.webp);
+}
+.cover h1 {
+  font:
+    clamp(48px, 8vh, 78px)/0.89 Story,
+    serif;
+  text-align: center;
+  letter-spacing: -0.04em;
+  color: #fff4ce;
+  text-shadow:
+    0 4px #723c25,
+    0 6px 12px #593619;
+  position: absolute;
+  inset: 7% 0 auto;
+  margin: 0;
+  transform: rotate(-4deg);
+}
+.cover h1 b {
+  display: block;
+  color: white;
+  font: inherit;
+  font-size: 0.81em;
+}
+.cover img {
+  position: absolute;
+  bottom: 30%;
+  height: min(33%, 54vw);
+  filter: drop-shadow(0 5px 3px #55382070);
+}
+#maja {
+  left: 1%;
+  transform: scaleX(-1);
+}
+#fiete {
+  right: 1%;
+  bottom: 36%;
+  height: min(29%, 45vw);
+}
+.welcome {
+  position: absolute;
+  bottom: 3%;
+  left: 5%;
+  right: 5%;
+  background: #fffaed;
+  border: 3px solid white;
+  border-radius: 26px;
+  text-align: center;
+  padding: 14px;
+  box-shadow: 0 6px 20px #56341b60;
+}
+.welcome h2 {
+  font-size: 23px;
+}
+.welcome p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.welcome .soft,
+select {
+  background: #e3f0e2;
+  color: var(--leaf);
+  font: inherit;
+  border: 0;
+  border-radius: 16px;
+  padding: 8px 11px;
+  margin: 6px 3px;
+}
+#week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin: 12px 0;
+  text-align: center;
+}
+#week span {
+  border-radius: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  background: #f3eadc;
+}
+#week .event {
+  background: #ffdc89;
+}
+#week .today {
+  outline: 3px solid #166759;
+  outline-offset: -2px;
+}
+@media (max-height: 700px) {
+  .cover img {
+    bottom: 38%;
+    height: min(31%, 54vw);
+  }
+  #fiete {
+    bottom: 43%;
+    height: min(28%, 45vw);
+  }
+  .cover h1 {
+    top: 5%;
+  }
+  .welcome {
+    padding: 9px;
+  }
+}
+@media (max-width: 365px) {
+  .pill {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+  .welcome .soft {
+    font-size: 14px;
+  }
+  .welcome h2 {
+    font-size: 20px;
+  }
+}
+.map > :nth-child(4),
+.map .slot3 {
+  top: 6%;
+  left: 12%;
+}
+.map > :nth-child(5),
+.map .slot4 {
+  top: 62%;
+  left: 75%;
+}
+#field {
+  position: relative;
+  background: center/100% 100% url(art/wiese.webp);
+  aspect-ratio: 4/5;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#field .walker {
+  position: absolute;
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+#field .walker svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#field #freeze {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+#notice {
+  padding: 14px 0 4px;
+  min-height: 72px;
+}
+section.wide {
+  max-height: 98%;
+  padding: 0 3% 12px;
+}
