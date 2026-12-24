@@ -1,0 +1,69 @@
+# Fantastic Ranch · Mein Hof am Sonnenbach
+
+Deutschsprachige Pferdesimulation für Android und den Browser, Version **0.5.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
+
+| Stall | Sonnenbach-Cup | Ausbau |
+| --- | --- | --- |
+| ![Maja im Stall](docs/Stall.png) | ![Ein Tor im Turnier](docs/Turnier.png) | ![Die Ranch von oben](docs/Hof.png) |
+
+## Auf dem Handy spielen
+
+1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.5.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.5.0.apk.sha256) gehört zur ausgelieferten Datei.
+2. Ein Erwachsener kann die APK auf dem Zielgerät öffnen und installieren. Android fragt gegebenenfalls nach der Erlaubnis für diese Installationsquelle. Diese Erlaubnis anschließend wieder entziehen.
+3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Die Zeit läuft bei geschlossener App nicht weiter. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
+
+Der Build ist mit einem lokalen Android-Testschlüssel signiert. Der private Schlüssel ist kein Teil des Repositorys. Für Updates ohne Neuinstallation muss derselbe Schlüssel verwendet werden. Für eine Veröffentlichung von Beginn an einen eigenen, gesicherten Release-Schlüssel nutzen.
+
+## Der erste Tag
+
+- Tippe auf das Pferd für die Nahansicht und auf den Stift für den Namen. Mit den Pfeilen wechselst du zwischen Maja und Fiete.
+- Füttere, gib Wasser, bürste die drei Flecken ab, kontrolliere die Hufe und miste aus. Unter **Ausritt** schickst du beide Pferde gemeinsam auf die Weide. Hole die 160 Hoftaler für den Hofauftrag ab.
+- Die zwei Zeitfenster des Tages kannst du für Ausritte, Training oder Turniere nutzen. Auf dem Weg zum Bach kannst du führen oder reiten. Im Training merkst du dir eine Folge aus vier Hilfen.
+- Im **Turnier** lenkst du mit Links, Mitte und Rechts. Tippe auf Schritt, Trab oder Halt, wenn der Zeiger im grünen Feld steht. Üben ist kostenlos. Im Wertungsritt gibt es nur einen Start pro Pferd und Tag. Eine optionale Lenkhilfe lässt dir das Timing und die Wahl der richtigen Hilfe.
+- Das Buch zeigt Fähigkeiten, Gesundheit und Erlebnisse. Der Mond öffnet die Tagesabrechnung. Versorge auch dein zweites Pferd, damit es gesund und zufrieden bleibt.
+- Unter **Hof** kannst du eine Selbsttränke, einen Reitplatz und zwei weitere Boxen bauen. Drei weitere Pferde stehen zum Kennenlernen und Kaufen bereit. Wähle bewusst aus, denn der Hof bietet aktuell höchstens vier Plätze.
+
+### So entsteht das Ergebnis
+
+| Anteil | Punkte |
+| --- | ---: |
+| 6 Tore mit je 4 für Spur, 3 für Hilfe und 3 für Timing | 60 |
+| Fünf Pflegeaufgaben, Gesellschaft und Bewegung | 15 |
+| Vertrauen | 10 |
+| Ausbildung | 15 |
+
+Bei weniger als 60 Punkten erhältst du 60 HT, ab 60 Punkten 120 HT, ab 75 Punkten 200 HT und ab 90 Punkten 300 HT. Die Höchstwertung erfordert Vorbereitung und einen präzisen Ritt. Die drei Strecken wechseln täglich. Es gibt keine bezahlten Versuche.
+
+## Entwicklung
+
+Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.5.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die frei begehbare 3D-Welt, ein animiertes Gangsystem, Personal und das Altern der Pferde sind nicht enthalten. Die Grafiken wurden für dieses Spiel per Bildgenerierung erstellt. Schriften und Icons liegen mit Lizenztexten in src.
+
+- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js.
+- **android/** enthält die Android-Activity und das Manifest. Die WebView lädt ausschließlich mitgelieferte Dateien über eine interne HTTPS-Adresse.
+- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.5.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
+
+### Lokal starten und bauen
+
+Vom Repository-Stamm aus mit Python 3 starten. Alternativ das Web-Archiv entpacken und im entpackten Ordner denselben Befehl ohne die Option für das Verzeichnis ausführen.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory src
+```
+
+Im Browser Port 8080 auf dem eigenen Rechner öffnen. Der Web-Spielstand gehört zur jeweiligen Browser-Adresse. Das Web-Archiv wird mit `./build-web.sh` neu erstellt.
+
+Für die APK werden ein JDK 17 oder 21, Android SDK Platform 35, Android Build Tools 35.0.0, Bash, zip und sha256sum benötigt. ANDROID_HOME muss auf das SDK zeigen. Alternativ unterstützt das Skript ECJ 3.39.0 über die Variable ECJ mit dem Pfad zur JAR-Datei. ANDROID_JAR und BUILD_TOOLS können die SDK-Pfade überschreiben.
+
+```sh
+./build.sh
+sha256sum -c builds/*.sha256
+adb install -r builds/Fantastic-Ranch-0.5.0.apk
+```
+
+Standardmäßig erzeugt das Skript bei Bedarf einen Debug-Schlüssel im lokalen Android-Verzeichnis. Für einen eigenen Schlüssel KEYSTORE auf eine Keystore-Datei mit einem Schlüsselpaar setzen und STOREPASS über die lokale Geheimnisverwaltung bereitstellen.
+
+### Tests
+
+`python3 tests/test_game.py` benötigt Python mit Playwright und Chromium. Für ein abweichendes Chromium-Binary die Variable CHROMIUM setzen. Der Test vergleicht den verpackten Code mit src, entpackt die APK temporär und spielt mit Touch-Eingaben im Browser. Für reproduzierbare Grenzfälle setzt er auch Spielzustände und die Turnieruhr direkt. Das ersetzt keine Bedienprobe auf dem Zielgerät.
+
+Mit `node tests/economy.cjs` läuft eine Modellprüfung über 28 Spieltage. Sie prüft insbesondere, ob der vollständige Ausbau mit den regulären Einnahmen erreichbar ist.
