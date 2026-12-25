@@ -160,13 +160,29 @@ Die Spielregeln für Besuche wiederholen sich alle acht Hoftage. Lina und Jona f
 
 **Abnahme** · Zwei Gäste mit unterschiedlichen Wünschen auf derselben Grundstrecke begleiten. Prüfen, ob ein abgelehnter Halt durch eine ruhige Alternative ersetzt werden kann, der Auftrag korrekt auszahlt und ein Ausritt ohne Gäste weiterhin möglich ist.
 
+## Als Nächstes · 0.11.0 · Pferdegrafik und Animationen
+
+**Ziel** · Die Spielerin erkennt Maja und Fiete vom [Titelbild](docs/Titel-0100.png) im bewegten Stall sofort wieder. Die [Stallansicht aus 0.10.0](docs/Maja-0100.png) dient zum Vorher-Nachher-Vergleich.
+
+1. **Maja und Fiete im Stall ausarbeiten.** Kopf, Hals, Rücken und Beine natürlich proportionieren. Schulter, Knie und Sprunggelenk beim Gehen sichtbar mitarbeiten lassen. Weiche Fellschatten, Lichtreflexe und individuelle Abzeichen an die Titelillustrationen anpassen.
+2. **Ausdruck und Bewegung verbinden.** Augen blinzeln, Ohren folgen Geräuschen und die Nüstern bewegen sich beim Atmen. Einzelne Strähnen von Mähne und Schweif schwingen beim Anlaufen, Wenden und Anhalten zeitversetzt nach.
+3. **Gangarten verfeinern.** Gewichtsverlagerung und Hufabfolge in Schritt, Trab und Galopp sowie bei Absprung und Landung ausarbeiten. Beim Richtungswechsel dreht das Pferd mit kleinen Schritten um. Belastete Hufe bleiben am Boden, ohne zu rutschen.
+4. **Zeichenstil auf die ganze Herde übertragen.** Alle acht Pferde und vier Altersstufen in Hof, Weide, Stall, Pflege, Sattelkammer, Ausritt und Turnier prüfen. Fellzeichnung, Gesicht und Silhouette bleiben über die Ansichten hinweg wiedererkennbar.
+
+**Abnahme vor 1.0.0**
+
+- [ ] Im Familientest Maja und Fiete ohne Namensanzeige den Titelillustrationen zuordnen lassen. Die Spielerin erkennt beide auch in Bewegung.
+- [ ] Im Hochformat zwei vollständige Wendungen und einen Sprung in Zeitlupe prüfen. Kein Schweben, Rückwärtslaufen oder Knicken der Beine. Sattel, Hände und Füße folgen der Bewegung.
+- [ ] Beim Putzen bleiben alle drei Stellen am richtigen Körperteil und mit dem passenden Werkzeug erreichbar. Schmuck und Sattel sitzen auch nach einer Wendung richtig.
+- [ ] Mit acht Pferden auf der Weide die Bildrate auf den Referenzgeräten messen und dokumentieren. Ziel sind mindestens 30 Bilder pro Sekunde.
+
 ## 1.0.0 · Major-Release – Willkommen auf Fantastic Ranch
 
 Die Vollversion umfasst Titelbildschirm, Wochenplan mit festen Turniertagen, beobachtbare Weideherden, die Wahl des ersten Pferdes, ein persönliches Reitprofil, Pferdeschmuck, Rhythmusübungen, Tagesereignisse und Echtzeitausbildung, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Aufgabenbuch, Hofbesuche, planbare Ausritte, das Hoffest und anschließendes freies Spiel.
 
 **Freigabe erst, wenn alle Punkte erfüllt sind**
 
-- [ ] Die Abnahmetests von 0.1.0 bis 0.10.0 bestehen auf den unterstützten Geräten. Die Beta-Spielstände lassen sich übernehmen.
+- [ ] Die Abnahmetests von 0.1.0 bis 0.11.0 bestehen auf den unterstützten Geräten. Die Beta-Spielstände lassen sich übernehmen.
 - [ ] Ein vollständiger Durchlauf funktioniert offline. Spielpausen, leere Kasse und ein verpasstes Turnier gefährden weder die Pferde noch den Spielfortschritt.
 - [ ] Keine bekannten Fehler blockieren den Fortschritt, beschädigen Spielstände oder führen zu doppelten Abbuchungen. Eine Sicherung lässt sich wiederherstellen.
 - [ ] Pferdebewegung, Sattelposition, Übergänge der Gangarten und Hufkontakt stimmen bei allen vorgesehenen Körperformen. Pflege und Altersgrenzen sind fachlich geprüft.
