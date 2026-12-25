@@ -1,22 +1,46 @@
 # Fantastic Ranch · Mein Hof am Sonnenbach
 
-Deutschsprachige Pferdesimulation für Android und den Browser, Beta **0.10.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
+Deutschsprachige Pferdesimulation für Android und den Browser, Version **1.0.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
 
-| Besuch am Stall | Aufgabenbuch | Ausritt mit Lina |
+| Titelbild | Maja | Fiete |
 |---|---|---|
-| ![Lina am Hof](docs/Besuch-0100.png) | ![Taler verdienen](docs/Aufgaben-0100.png) | ![Pferd und Strecke wählen](docs/Planung-0100.png) |
+| ![Titelbild mit Versionsnummer](docs/Titel-100.png) | ![Maja auf dem Stroh](docs/Maja-100.png) | ![Fiete mit Apfelung](docs/Fiete-100.png) |
 
-**Update von 0.9.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
+**Update von 0.10.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
 
 ## Auf dem Handy spielen
 
-1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.10.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.10.0.apk.sha256) gehört zur ausgelieferten Datei.
+1. Die [signierte Test-APK](builds/Fantastic-Ranch-1.0.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-1.0.0.apk.sha256) gehört zur ausgelieferten Datei.
 2. Ein Erwachsener kann die APK auf dem Zielgerät öffnen und installieren. Android fragt gegebenenfalls nach der Erlaubnis für diese Installationsquelle. Diese Erlaubnis anschließend wieder entziehen.
 3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Der Hoftag pausiert bei geschlossener App. Nur die Ausbildung und das Tagesereignis richten sich nach der Handyuhr. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
 
 Der Build ist mit einem lokalen Android-Testschlüssel signiert. Der private Schlüssel ist kein Teil des Repositorys. Für Updates ohne Neuinstallation muss derselbe Schlüssel verwendet werden. Für eine Veröffentlichung von Beginn an einen eigenen, gesicherten Release-Schlüssel nutzen.
 
-## Neu in 0.10.0 · Besuch am Sonnenbach
+## Neu in 1.0.0 · Pferde in Bewegung
+
+Majas gewellte Mähne und Fietes helle Apfelung helfen dir, die beiden auch aus der Ferne zu erkennen. Die Körperformen ändern sich mit dem Alter. Beim Putzen bewegen sich die Stellen mit dem Pferd. Wische mit dem passenden Werkzeug darüber, sobald das Pferd dir die Seite zeigt.
+
+Unter **Ausritt → Reitschule → Gangarten entdecken** kannst du Schritt, Trab und Galopp in Zeitlupe vergleichen und jederzeit anhalten. Beobachte im Trab, welche zwei Hufe gleichzeitig abheben. Im Stallbuch kannst du mit „Bewegung reduzieren“ die Ansichten beruhigen.
+
+| Gangarten | Sprung | Spielstände |
+|---|---|---|
+| ![Gangarten in der Reitschule](docs/Gangarten-100.png) | ![Sprung im Parcours](docs/Sprung-100.png) | ![Sicherungen im Spiel](docs/Sicherung-100.png) |
+
+### Den Hof sichern und auf ein anderes Gerät mitnehmen
+
+Öffne **Spielstände** im Stallbuch oder über den runden Pfeil oben rechts auf dem Titelbild.
+
+- „Kopie auf diesem Gerät sichern“ legt eine eigene Sicherung an. Das Spiel hält zusätzlich den Stand vor dem letzten Tageswechsel und den Stand vor dem letzten Neustart oder Wiederherstellen fest.
+- Vor einer Deinstallation oder einem Gerätewechsel „Als Datei speichern“ wählen. Bewahre die JSON-Datei außerhalb der App auf. Sie enthält auch die gewählten Namen. Die lokalen Kopien werden mit den App-Daten gelöscht.
+- Auf dem Zielgerät „Datei öffnen“ wählen. Prüfe Tag, Taler und Pferdenamen in der Vorschau. „Hof wiederherstellen“ ersetzt den bisherigen Hof. Die beiden Höfe werden dabei nicht zusammengeführt.
+
+Die [Roadmap](ROADMAP.md) führt die noch offenen Prüfungen auf Android-Geräten sowie den Familien- und Fachtest auf.
+
+## Seit 0.10.0 · Besuch am Sonnenbach
+
+| Besuch am Stall | Aufgabenbuch | Ausritt mit Lina |
+|---|---|---|
+| ![Lina am Hof](docs/Besuch-0100.png) | ![Taler verdienen](docs/Aufgaben-0100.png) | ![Pferd und Strecke wählen](docs/Planung-0100.png) |
 
 Das **Klemmbrett** neben den Talern zeigt alle Aufgaben für heute. Ein Häkchen bedeutet, dass du den Hoflohn abholen kannst. Das **Ausrufezeichen am Stall** führt zur offenen Pflege für jedes Pferd. Taler verdienst du im Spiel. Hier kannst du kein echtes Geld ausgeben. Auch mit 0 Talern kannst du die Tierärztin rufen, die Herde auf die Weide schicken und für den Cup üben.
 
@@ -101,11 +125,11 @@ Bei weniger als 60 Punkten erhältst du 60 Taler, ab 60 Punkten 120 Taler, ab 75
 
 ## Entwicklung
 
-Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.10.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die Weide nutzt bewegliche 2D-Figuren mit animierten Beinen. Die Pferde bewegen sich in 2D. Eine frei begehbare 3D-Welt ist nicht enthalten. Illustrierte Hintergründe und Pferdeporträts werden mit animierten SVG-Figuren kombiniert. Schriften und Icons liegen mit Lizenztexten in src.
+Das [Konzept](KONZEPT.md) beschreibt die Spielregeln. In der [Roadmap](ROADMAP.md) stehen die Prüfergebnisse und die offenen Freigabepunkte. Diese Version setzt die Spielschleife von 0.1.0 bis 1.0.0 als **illustrierte 2D-Simulation** um. Bei Ausritten entscheidet die Spielerin an den Haltepunkten, wie es weitergeht. Illustrierte Hintergründe und Pferdeporträts werden mit animierten SVG-Figuren kombiniert. Schriften und Icons liegen mit Lizenztexten in src.
 
-- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. horse.js zeichnet und bewegt die Pferde, pasture.js steuert die Weide. beta.js enthält Reitprofil, Ausrüstung, Rhythmus und Echtzeitfunktionen. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, Wald, See und Fest. visits.js verbindet das Aufgabenbuch mit Hofbesuchen, Buchungen und der Routenplanung. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen.
+- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. horse.js zeichnet und bewegt die Pferde, pasture.js steuert die Weide. beta.js enthält Reitprofil, Ausrüstung, Rhythmus und Echtzeitfunktionen. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, Wald, See und Fest. visits.js verbindet das Aufgabenbuch mit Hofbesuchen, Buchungen und der Routenplanung. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen. saves.js prüft die Spielstände und verwaltet lokale Kopien und Dateien.
 - **android/** enthält die Android-Activity und das Manifest. Die WebView lädt ausschließlich mitgelieferte Dateien über eine interne HTTPS-Adresse.
-- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.10.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
+- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-1.0.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
 
 ### Lokal starten und bauen
 
@@ -122,7 +146,7 @@ Für die APK werden ein JDK 17 oder 21, Android SDK Platform 35, Android Build T
 ```sh
 ./build.sh
 sha256sum -c builds/*.sha256
-adb install -r builds/Fantastic-Ranch-0.10.0.apk
+adb install -r builds/Fantastic-Ranch-1.0.0.apk
 ```
 
 Standardmäßig erzeugt das Skript bei Bedarf einen Debug-Schlüssel im lokalen Android-Verzeichnis. Für einen eigenen Schlüssel KEYSTORE auf eine Keystore-Datei mit einem Schlüsselpaar setzen und STOREPASS über die lokale Geheimnisverwaltung bereitstellen.
@@ -140,6 +164,8 @@ Mit `python3 tests/upgrade.py` werden die Spieldateien beider APKs nacheinander 
 
 Mit `python3 tests/ranch_ui.py` werden die beweglichen Pflegeansichten, der Beschlag, die beiden neuen Wege, das Hoffest und der Disziplinwechsel geprüft.
 
-`python3 tests/beta_ui.py` prüft die Beta mit Touch und Tastatur, die Bodenposition bei vier Hochkantgrößen, zwei Wendungen, die Ausbildung mit simuliertem Ablauf und die Zeitgrenze um 00:01 Uhr einschließlich Sommerzeitwechsel.
+`python3 tests/beta_ui.py` prüft die Bedienung mit Touch und Tastatur, die Bodenposition bei vier Hochkantgrößen, zwei Wendungen, die Ausbildung mit simuliertem Ablauf und die Zeitgrenze um 00:01 Uhr einschließlich Sommerzeitwechsel.
 
 `python3 tests/visits_ui.py` prüft die Pflegehinweise, das Aufgabenbuch, beide Gäste am Bach, die Hofbesuche und das Laden zwischen Annahme und Abschluss. Mit `RANCH_PHOTOS=1` speichert der Test die aktuellen Hochkantbilder unter `docs/`.
+
+`python3 tests/release_ui.py` prüft die Sicherungen mit acht Pferden, Dateiübertragung, Wiederherstellung, beschädigte Daten, reduzierte Bewegung, Zeitlupe und Sprung. Mit `RANCH_PHOTOS=1` entstehen die sechs Bilder für 1.0.0. `node tests/gaits.cjs` kontrolliert Hufkontakt, diagonale Beinpaare im Trab und Schwebephasen in den vier Altersstufen.

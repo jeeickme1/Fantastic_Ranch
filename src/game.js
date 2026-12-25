@@ -3,8 +3,7 @@ const $ = (q) => document.querySelector(q),
   main = $('main'),
   overlay = $('#overlay'),
   sheet = $('section')
-const key = 'sonnenbach-05'
-let s = migrate(JSON.parse(localStorage.getItem(key)) || start())
+let s = decodeFarm(readSlot(key)) || start()
 let h = s.herd[s.idx],
   page = 'Stall',
   timer,
@@ -12,8 +11,14 @@ let h = s.herd[s.idx],
   run = null,
   trip = null,
   brushing = false
+const reduceMotion = () => s.calm ?? matchMedia('(prefers-reduced-motion: reduce)').matches
+function toggleMotion() {
+  s.calm = !reduceMotion()
+  render()
+  book()
+}
 function save() {
-  localStorage.setItem(key, JSON.stringify(s))
+  return writeSlot(key, JSON.stringify(s))
 }
 function icon(n) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`
@@ -35,6 +40,11 @@ function tone(freq = 580, duration = 0.16) {
   o.frequency.value = freq
   g.gain.setValueAtTime(0.055, sound.currentTime)
   g.gain.exponentialRampToValueAtTime(0.0001, sound.currentTime + duration)
+  if (page === 'Stall' && !reduceMotion())
+    $('.pony .ears')?.animate(
+      [{ transform: 'rotate(0)' }, { transform: 'rotate(-22deg)' }, { transform: 'rotate(0)' }],
+      460,
+    )
   o.start()
   o.stop(sound.currentTime + duration)
 }
@@ -108,6 +118,7 @@ function horsePic(x) {
 function render() {
   if (page === 'Titel') return titleScreen()
   save()
+  $('#app').classList.toggle('calm', reduceMotion())
   const tabs = [
     ['house', 'Hof'],
     ['fence', 'Stall'],
@@ -322,6 +333,7 @@ function night() {
   )
 }
 function sleep() {
+  if (!checkpoint(1)) return
   nextDay(s)
   go('Hof')
   if (birthdays().length) birthdayParty()
@@ -330,7 +342,8 @@ function sleep() {
 function book() {
   modal(
     'Stallbuch',
-    `<p>Fantastic Ranch · 0.10.0 · Automatisch gespeichert</p>
+    `<p>Fantastic Ranch · 1.0.0 · ${storageError ? 'Speicher prüfen' : 'Automatisch gespeichert'}</p>
+  ${btn(icon('rotate-ccw') + ' Spielstände', 'backups()', 'secondary')}
   ${s.herd
     .map((x, i) =>
       btn(
@@ -345,6 +358,7 @@ function book() {
   <p>${h.name} · ${profiles[h.id][5]}</p>
   ${h.brave ? '<p>Erinnerung · Ganz allein über die Brücke!</p>' : h.bridgeFriend != null ? '<p>Die Brücke kennen wir schon mit Begleitung. Wollen wir es allein versuchen?</p>' : ''}
   ${btn(icon(s.silence ? 'volume-x' : 'volume-2') + (s.silence ? ' Ton einschalten' : ' Ton ausschalten'), 'mute()', 'secondary')}
+  ${btn(icon('wind') + ' Bewegung reduzieren · ' + (reduceMotion() ? 'An' : 'Aus'), 'toggleMotion()', 'secondary')}
   ${btn('Zum Titelbildschirm', 'titleScreen()', 'secondary')}
   <h3>Deine Erinnerungen</h3>${s.logs.map((l) => '<p>' + l.replace(/\bHT\b/g, 'Taler') + '</p>').join('') || '<p>Tippe auf die Morgenpflege und hol dir deinen ersten Auftrag.</p>'}`,
   )
@@ -616,7 +630,7 @@ function closeUp() {
     `<div class="face">${horsePic(h)}</div>
   <p>${profiles[h.id][5]}</p>
   <p>${h.sick ? 'Der Gang ist unregelmäßig. Bitte sieh unter Gesundheit nach.' : h.favorite ? 'Am liebsten mag ich es, wenn du meinen Hals bürstest.' : 'Finde beim Bürsten meine Lieblingsstelle!'}</p>
-  ${btn(icon('hand-heart') + ' Streicheln', 'strokeNeck()', 'secondary')}`,
+  ${btn(icon('hand-heart') + ' Streicheln', 'strokeNeck()', 'secondary')}${gaitLink()}`,
   )
 }
 function strokeNeck() {

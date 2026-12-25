@@ -1,10 +1,10 @@
 'use strict'
 const coats = [
-  ['#c16232', '#873616', '#5d201a'],
-  ['#e3ddd7', '#969399', '#77737a'],
+  ['#bc4e23', '#72250f', '#681e10'],
+  ['#cfc3bb', '#786e71', '#5e5353'],
   ['#48404b', '#211f29', '#171524'],
   ['#e6ab54', '#ab602d', '#fff3bd'],
-  ['#8f4326', '#642914', '#45201c'],
+  ['#7a452a', '#472318', '#39211b'],
   ['#a4492b', '#613224', '#2d1f24'],
   ['#d77b40', '#a04a21', '#a34321'],
   ['#e9c691', '#b8915e', '#584333'],
@@ -35,7 +35,7 @@ function watch() {
     nodes = [...field.querySelectorAll('.walker')]
   const rows = Math.ceil(horses.length / 2)
   const size = rows === 4 ? 25 : rows === 3 ? 29 : rows === 2 ? 36 : 40
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches,
+  let paused = reduceMotion(),
     time = 0,
     last = 0,
     selected = 0
@@ -97,7 +97,9 @@ function watch() {
         right = i % 2
       const room = 48 - size,
         stride = ((room / size) * 200) / 36.667
-      const travel = 1.65 * stride
+      const lively =
+        phase(x) === 2 && !familyTime(s, x) && x.energy >= 60 && x.id !== 1 && s.herd.length >= 4
+      const travel = (lively ? 1.05 : 1.65) * stride
       const mate = horses[i ^ 1]
       const rest = 4 + row * 0.35
       const calm = phase(x) === 3 || x.id === 1
@@ -133,6 +135,7 @@ function watch() {
       pose(node, time, {
         distance: ((48 - bodySize) * 200) / bodySize,
         progress,
+        gait: lively ? 1 : 0,
         left: !facingRight,
         turn: active(x) ? smooth(1 - (half - local) / 1.6) : 0,
         grass: grass * (drink ? 0.72 : goal === 'döst' ? 0.29 : 1),
@@ -140,7 +143,9 @@ function watch() {
       states[i] = !active(x)
         ? 'ruht am Rand'
         : moving
-          ? 'im Schritt'
+          ? lively
+            ? 'im Trab'
+            : 'im Schritt'
           : !inward
             ? goal
             : mate && sociable && active(mate)
@@ -155,4 +160,70 @@ function watch() {
 }
 function inspectHorse(i) {
   $('#field').inspect(i)
+}
+
+// A side-on tracking view. Translate the ground by exactly one stride per cycle.
+function gaitStudy(index = 0, slow = false, paused = reduceMotion()) {
+  const pace = gaits[index]
+  const tips = [
+    'Viertakt · Die Hufe setzen einzeln auf. Beobachte, wie jedes Hinterbein dem Vorderbein derselben Seite vorausgeht.',
+    'Zweitakt · Linkes Vorderbein und rechtes Hinterbein bewegen sich zusammen. Danach wechselt das diagonale Paar.',
+    'Dreitakt · Ein Hinterbein beginnt. Ein diagonales Paar folgt, dann das führende Vorderbein. Kurz sind alle Hufe in der Luft.',
+  ]
+  modal(
+    'Gangarten entdecken',
+    `<div class="piste"><div class="grassline"><i></i><i></i><i></i></div>
+ <div class="studyHorse">${figure(h.id, 'study')}</div>
+ <strong>${h.name} · ${pace.name}</strong></div>
+ <div class="events gaitPicker">${gaits.map((g, i) => btn(g.name, '', i === index ? 'selected' : '')).join('')}</div>
+ <p>${tips[index]}</p><div class="row replay">
+ ${btn(icon(paused ? 'play' : 'pause') + (paused ? 'Abspielen' : 'Anhalten'), '', 'secondary stopMotion')}
+ ${btn(slow ? 'Normaltempo' : 'Zeitlupe', '', 'secondary slowMotion')}</div>
+ <small>Beobachten · 0 Taler · Kein Zeitfenster</small>`,
+  )
+  const track = $('.piste'),
+    horse = $('.studyHorse'),
+    ground = $('.grassline')
+  const duration = [1560, 910, 740][index]
+  let last = 0,
+    cycle = 0,
+    frameId
+  function frame(now) {
+    if (!track.isConnected) return
+    if (last && !paused && !document.hidden)
+      cycle += (Math.min(56, now - last) / duration) * (slow ? 0.28 : 1)
+    last = now
+    pose(horse, cycle * 1.6, { progress: cycle, gait: index, loop: true })
+    const dx = ((cycle * pace.length * 0.84) / 200) % 2
+    ground.style.transform = `translateX(${(-dx * 100) / 3}%)`
+    if (!paused) frameId = requestAnimationFrame(frame)
+  }
+  function update() {
+    track.classList.toggle('paused', paused)
+    $('.stopMotion').innerHTML = icon(paused ? 'play' : 'pause') + (paused ? 'Abspielen' : 'Anhalten')
+    $('.slowMotion').textContent = slow ? 'Normaltempo' : 'Zeitlupe'
+    document
+      .querySelectorAll('.gaitPicker button')
+      .forEach((button, i) => (button.onclick = () => gaitStudy(i, slow, paused)))
+  }
+  $('.stopMotion').onclick = () => {
+    paused = !paused
+    update()
+    cancelAnimationFrame(frameId)
+    if (!paused) {
+      last = 0
+      frameId = requestAnimationFrame(frame)
+    }
+  }
+  $('.slowMotion').onclick = () => {
+    slow = !slow
+    update()
+  }
+  update()
+  frame(performance.now())
+}
+function gaitLink() {
+  return active(h) && !sportIssue(s, h)
+    ? btn(icon('footprints') + 'Gangarten entdecken', 'gaitStudy()', 'secondary')
+    : ''
 }

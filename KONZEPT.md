@@ -5,9 +5,13 @@ Am Anfang erkennst du zwei Pferde am Fell. Später erkennst du sie schon daran, 
 
 Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für Android im Hochformat, Tablet und PC mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
 
-## Spielregeln für die Beta
+## Spielregeln für Version 1.0.0
 
-**Beta 0.10.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
+### Mein Pferd erkennen und verstehen
+
+Maja trägt ein türkisfarbenes Band in ihrer Fuchsmähne. Fiete hat hellgraue Flecken im Fell. Die Spielerin erkennt die beiden auch beim Wenden und lernt in der Reitschule, wie sich Schritt, Trab und Galopp unterscheiden. In Zeitlupe kann sie beobachten, wann ein Huf aufsetzt und wann beim Galopp alle vier Hufe in der Luft sind. Beim Putzen zählt der Wischweg über die bewegte Stelle. Wer dabei mehr Ruhe braucht, kann im Stallbuch die Bewegung reduzieren.
+
+Das erste Hoffest ist ein Meilenstein. Danach geht das freie Spiel mit derselben Herde weiter. Die Spielerin kann ihren Hof selbst sichern, auf ein anderes Gerät mitnehmen und vor dem Wiederherstellen anhand der Namen, des Hoftags und der Taler prüfen.
 
 ### Wer braucht mich heute?
 
@@ -29,7 +33,7 @@ Beim Üben hörst du den Hufschlag und siehst einen Ring, der sich um einen Ziel
 
 ### Spieltag und Handyuhr
 
-| Was läuft wann? | Regel in der Beta |
+| Was läuft wann? | Regel in 1.0.0 |
 |---|---|
 | Hoftag | Erst „Tag beenden“ ändert den Spieltag. Pflegebedarf, Kosten, Alter und Turniertermine bleiben während einer Spielpause unverändert. |
 | Tagesereignis | Jeden Tag um **00:01 Uhr Ortszeit** wechselt der Eintrag im Aufgabenbuch, etwa zu einem Blumenritt am See. Um 00:00 gilt noch der vorige Aushang. Bei geschlossener App erscheint der aktuelle Auftrag beim nächsten Öffnen. Keine nächtliche Benachrichtigung, keine Pflichtserie und kein Verlust bei verpassten Tagen. |

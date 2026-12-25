@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-1.0.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(
         SimpleHTTPRequestHandler, directory=str(Path(tmp) / "assets")))
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if os.getenv("RANCH_PHOTOS"):
             js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
             p.wait_for_timeout(120)
-            p.screenshot(path=f"docs/{name}-0100.png")
+            p.screenshot(path=f"docs/{name}-100.png")
 
     tap("Neues Spiel")
     tap("Maja wählen")

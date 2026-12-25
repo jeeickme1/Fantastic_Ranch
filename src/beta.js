@@ -197,7 +197,7 @@ function racingTeam() {
  ${[1, -1]
    .map(
      (dir, i) => `<g transform="translate(50 0) scale(${dir} 1)">
- <g class="canter foot${i}"><path fill="${shade}" stroke="#45291e" d="M7 120Q28 104 27 131L17 159L21 187H12L10 159Z"/><path d="M12 181h9l2 12H11Z" fill="#36252a"/></g>
+ <g class="foot${i}"><path fill="${shade}" stroke="#45291e" d="M7 120Q28 104 27 131L17 159L21 187H12L10 159Z"/><g><path fill="${[0, 3, 4, 6].includes(h.id) ? '#fff1d2' : shade}" d="M13 176H20L21 185L12 184Z"/><path d="M12 182h9l2 11Q16 195 11 193Z" fill="#36252a"/></g></g>
  <path fill="${coat}" d="M18 61L26 32L29 53L21 72"/>
  </g>`,
    )
@@ -227,7 +227,9 @@ function racingTeam() {
  <ellipse cx="50" cy="126" rx="31" ry="27" fill="url(#rump)" stroke="${shade}" stroke-width="2"/>
  ${h.id === 6 || h.id === 4 ? '<path fill="ivory" d="M21 123Q33 97 55 102T78 131L60 126L54 134L31 120Z"/>' : ''}
  <path d="M27 118Q32 109 46 108M61 108Q66 109 72 117" stroke="#fff" opacity=".33" stroke-width="4" fill="none" stroke-linecap="round"/>
- <path class="strand" fill="${tail}" d="M41 122Q55 112 61 131C70 151 37 175 61 185Q34 185 40 158T41 122"/>
+ ${h.id === 1 ? '<path d="M26 126l1 2m4 -9l2 2m2 8l2 2m22 -12l2 2m6 11l1 1m5 -12l1 1" stroke="#fff9ee" stroke-width="4" opacity=".8" stroke-linecap="round"/>' : ''}
+ <g class="strand"><path fill="${tail}" d="M41 122Q55 112 61 131C70 151 37 175 61 185Q34 185 40 158T41 122"/>
+ <path fill="none" stroke="${coat}" opacity=".72" stroke-width="1.7" d="M45 124C58 127 32 173 52 182M50 123C72 141 31 164 51 178M55 126C70 144 41 163 55 179"/></g>
  ${h.gear?.[2] ? ribbon(50, 125, h.gear[2]) : ''}</svg>`
 }
 const coursesReal = [
@@ -258,7 +260,7 @@ function lessonCard() {
   return `<article><h3>${icon('clock-3')} Reitschule</h3>
  <small class="countdowns">${clocks()}</small>
  ${btn('Im Takt üben', 'rhythm()', 'secondary')}
- ${!sportIssue(s, h) ? btn('Ausbildung · ' + h.name, 'studyMenu()', 'primary', !active(h)) : ''}</article>`
+ ${gaitLink()}${!sportIssue(s, h) ? btn('Ausbildung · ' + h.name, 'studyMenu()', 'primary', !active(h)) : ''}</article>`
 }
 function studyMenu() {
   modal(

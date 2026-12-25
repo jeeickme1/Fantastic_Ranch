@@ -32,7 +32,7 @@ function animateYard() {
       const cycle = (t + i * 5) % 16,
         left = cycle >= 8,
         step = cycle % 8
-      const moving = active(s.herd[i])
+      const moving = active(s.herd[i]) && !reduceMotion()
       const x = moving ? smooth(step / 2) : 0
       node.style.left = 1 + i * 51 + (moving ? 14 * (left ? 1 - x : x) : 0) + '%'
       pose(node, t, {
@@ -43,7 +43,7 @@ function animateYard() {
         grass: Math.min(1, Math.max(0, Math.min(step - 2, 6 - step))),
       })
     })
-    requestAnimationFrame(update)
+    if (!reduceMotion()) requestAnimationFrame(update)
   }
   update(start)
 }
@@ -170,6 +170,7 @@ function festival(step = 0, choice) {
   h.moved = true
   s.money += 100
   s.showDay = s.day
+  const first = !s.fest
   s.fest = s.bunting = true
   remember(h, s.day, 'festival' + age, 'Hoffest · ' + title)
   log(s, h.name + ' beim Hoffest · +100 Taler')
@@ -177,7 +178,10 @@ function festival(step = 0, choice) {
   modal(
     'Applaus für ' + h.name + '!',
     show +
-      '<p>+100 Taler und eine Wimpelkette für euren Zaun!</p>' +
+      (first
+        ? `<article class="award">${icon('medal')}<h3>Euer erstes Hoffest</h3><b>${rider().name} und ${h.name} · Tag ${s.day}</b><p>Die Wimpel am Zaun erinnern an eure Vorstellung. Im freien Spiel kannst du den Hof weiter ausbauen, neue Pferde kennenlernen und wieder auftreten.</p></article>`
+        : '') +
+      '<p>+100 Taler für eure Vorstellung!</p>' +
       btn('Zum Hof', 'closeSheet()', 'primary'),
   )
 }

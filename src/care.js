@@ -45,7 +45,7 @@ function showHorse(node, interactive) {
     )
   })
   const start = performance.now()
-  const canStep = active(h)
+  const canStep = active(h) && !reduceMotion()
   const speed = (interactive ? 1.15 : 0.68) * (h.id === 1 ? 0.76 : 1) * (1 - h.trust * 0.003)
   function animate(now) {
     if (!node.isConnected) return
@@ -67,7 +67,7 @@ function showHorse(node, interactive) {
         grass: (interactive ? 0.21 : 0.11) * (0.5 + 0.5 * Math.sin(t * 3)) ** 2,
       })
     }
-    requestAnimationFrame(animate)
+    if (!reduceMotion()) requestAnimationFrame(animate)
   }
   animate(start)
 }
@@ -124,18 +124,23 @@ function brush() {
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, distance: 0 }
   }
   field.onpointermove = (e) => {
-    if (field.dataset.turning === 'yes') return
     if (!drag || drag.id !== e.pointerId) return
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y
     drag.x = e.clientX
     drag.y = e.clientY
-    // Resolve against the current pose, including when a stroke starts outside a stain.
+    if (field.dataset.turning === 'yes') return
+    // Nearby events can be coalesced on slower phones. Check the whole segment.
+    const length2 = dx * dx + dy * dy
+    if (!length2) return
     const nearest = Array.from(field.querySelectorAll('.stain'), (spot) => {
       const b = spot.getBoundingClientRect()
-      return { spot, d: Math.hypot(drag.x - b.x - b.width / 2, drag.y - b.y - b.height / 2) }
+      const x = drag.x - b.x - b.width / 2,
+        y = drag.y - b.y - b.height / 2
+      const t = unit((x * dx + y * dy) / length2)
+      return { spot, d: Math.hypot(x - t * dx, y - t * dy) }
     }).sort((a, b) => a.d - b.d)[0]
-    if (!nearest || nearest.d > Math.max(23, field.clientWidth * 0.078)) return
+    if (!nearest || nearest.d > Math.max(25, field.clientWidth * 0.086)) return
     const i = Number(nearest.spot.dataset.i)
     if (i !== current) {
       $('#tip').textContent =
@@ -149,7 +154,11 @@ function brush() {
       if (brushing) selectTool(null)
     }
   }
-  field.onpointercancel = field.onpointerup = () => (drag = null)
+  field.onpointercancel = () => (drag = null)
+  field.onpointerup = (e) => {
+    field.onpointermove(e)
+    drag = null
+  }
 }
 // The daily hoof check is independent of the longer shoeing cycle.
 function shoeDate(x) {

@@ -14,15 +14,21 @@ function figure(id, view = 'pasture', equipment = null) {
     const type = radial ? 'radialGradient' : 'linearGradient'
     return `<${type} id="${prefix + name}" ${radial ? 'cx=".38" cy=".29" r=".72"' : 'x2=".2" y2="1"'}>${colors.map((color, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${color}"/>`).join('')}</${type}>`
   }
+  const dapple = (x, y, n) =>
+    Array.from(
+      { length: n },
+      (_, i) =>
+        `<ellipse cx="${x + 3.7 * (i % 5) + 0.9 * Math.sin(5 * i)}" cy="${y + 4 * Math.floor(i / 5) + 2 * Math.cos(i)}" rx="${1.5 + 0.6 * Math.sin(i)}" ry="1.6"/>`,
+    ).join('')
   const legs = [0, 1, 2, 3].map(
     (i) =>
-      `<g class="limb" fill="${i < 2 ? shade : paint('leg')}" stroke="${shade}" stroke-width=".6" stroke-linejoin="round"><path/><g><path fill="${[0, 4].includes(id) ? '#fff2d6' : shade}" d="M-3 -10q3 2 6 0l1 7h-7Z"/><path d="M-3 -5Q0 -7 4 -5L7 -.6Q3 1 -4 0Z" fill="#36252a" stroke="#291d25"/><path d="M-2 -4l5 -.4 1 1-6 .5" fill="#a88a78" stroke="none"/></g></g>`,
+      `<g class="limb" fill="${paint(i < 2 ? 'far' : 'leg')}" stroke="${shade}" stroke-width=".6" stroke-linejoin="round"><path/><g><path fill="${[0, 3, 4, 6].includes(id) ? '#fff2d6' : shade}" d="M-2.2 -13Q.3 -11 2.2 -14L2.6 -11Q2 -9 4 -5L-2.8 -4Q-4 -9-2.2 -13Z"/><path d="M-3 -5Q0 -7 4 -5L7 -.6Q3 1 -4 0Z" fill="#36252a" stroke="#291d25"/><path d="M-2 -4l5 -.4 1 1-6 .5" fill="#a88a78" stroke="none"/></g><path fill="none" stroke="${glow}" stroke-width=".95" opacity="${i < 2 ? 0.18 : 0.5}"/></g>`,
   )
   const white = [0, 4, 5].includes(id)
   const star = [2, 6].includes(id)
   const eye = `<path fill="${shade}" opacity=".72" d="M-7 0Q-2 -10 6 -1Q-1 -5 -7 0M-5 4Q1 8 5 2Q1 6 -5 4"/>
  <path d="M-8 -5Q-4 -1 -2 -5Q4 -6 6 2Q0 -5 -8 -5" fill="#391d21"/>
- <path d="M-6 -3Q-3 -1 -2 -3Q3 -6 5 1Q0 6 -4 1Z" fill="#301b1a"/><ellipse rx="3.3" ry="3.4" fill="#281927"/><path d="M-3 1Q0 3 3 0Q1 5 -3 1" fill="#eb9232"/><circle cx="1" cy="-1.6" r="1.25" fill="white"/><circle cx="-1.5" cy="1" r=".55" fill="#ffdeb3"/>`
+ <path d="M-6 -1Q-1 -5 4 0Q2 5 -4 2" fill="#fff3d4"/><ellipse rx="3.3" ry="3.4" fill="#281927"/><path d="M-3 1Q0 3 3 0Q1 5 -3 1" fill="#eb9232"/><circle cx="1" cy="-1.6" r="1.25" fill="white"/><circle cx="-1.5" cy="1" r=".55" fill="#ffdeb3"/>`
   // Fine locks follow the curves of the mane and the mobile tail.
   const strokes = (lines) =>
     lines
@@ -31,148 +37,209 @@ function figure(id, view = 'pasture', equipment = null) {
           `<path d="${d}" fill="none" stroke="${[glow, hair, lock][i % 3]}" stroke-width="${[0.65, 0.85, 1.3][i % 3]}" stroke-linecap="round" opacity=".8"/>`,
       )
       .join('')
-  const gear = equipment ?? s.herd.find((x) => x.id === id)?.gear
+  const model = s.herd.find((x) => x.id === id)
+  const gear = equipment ?? model?.gear
   const mane = paint('mane')
-  return `<svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-  <defs>${gradient('fur', [glow, coat, coat, shade], true) + gradient('shine', ['#fff5ce', glow, coat, shade], true) + gradient('leg', [coat, shade, coat, shade]) + gradient('mane', [hair, lock, hair, lock, hair]) + gradient('snout', ['#96716a', '#513135', '#33242d'], true)}</defs>
+  return `<svg data-age="${model ? phase(model) : 2}" viewBox="0 0 200 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>${gradient('fur', [glow, coat, coat, shade], true) + gradient('far', [shade, shade, '#3b2530']) + gradient('leg', [coat, coat, shade, coat, shade]) + gradient('mane', [hair, lock, hair, lock, hair]) + gradient('snout', [white ? '#f1bea6' : '#b29487', '#725056', '#34242e'], true)}<radialGradient id="${prefix}light"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#fff5c9" stop-opacity="0"/></radialGradient></defs>
   <ellipse class="shade" cx="100" cy="119" rx="66" ry="5.6" fill="#372007" opacity=".32"/>
-  <g class="tail"><path d="M56 46C34 32 19 52 24 72S24 99 10 101Q21 104 27 97Q23 106 15 107C51 108 31 66 49 56L55 57Z" fill="${mane}"/>
-  <path d="M49 46Q16 38 29 78Q34 98 18 105M45 51Q32 58 34 71T30 98M39 45C24 51 24 63 26 68" fill="none" stroke="${glow}" stroke-width="1" opacity=".66"/>
-  <path d="M56 46C34 32 19 52 24 72S24 99 10 101Q21 104 27 97Q23 106 15 107C51 108 31 66 49 56L55 57Z" fill="none" stroke="${shade}" stroke-width=".8"/>
-  ${strokes([
-    'M53 44C32 37 22 52 28 75Q36 100 19 105',
-    'M49 51C21 55 48 87 28 102',
-    'M54 45C37 41 21 52 26 74S27 95 18 98',
-    'M48 51C29 59 44 78 36 96',
-    'M49 46Q13 37 23 73C28 90 23 97 10 100',
-    'M48 54C30 58 47 93 29 103',
-    'M48 49C33 50 30 63 32 73',
-    'M29 79Q37 101 17 106',
-  ])}
-  <path class="strand" d="M49 45Q14 39 22 74T7 96Q28 104 25 76T49 45" fill="${hair}"/></g>
+  <g class="tail">
+  <path d="M58 44C34 28 17 45 21 63C24 79 15 77 13 89C11 102 27 99 14 111Q35 108 32 92C28 82 48 78 39 61Q33 49 56 56Z" fill="${mane}" stroke="${hair}" stroke-width=".7"/>
+  <path fill="${mane}" d="M52 42C16 26 23 62 17 65Q9 70 14 80C12 66 29 71 26 55Q29 37 52 42M43 49C24 60 51 71 34 85Q25 92 33 101C30 88 47 89 43 70Q39 50 50 54Z"/>
+  <g class="strand">${strokes([
+    'M56 42C40 30 18 42 23 62S10 78 15 94',
+    'M49 40C26 36 27 50 30 66S12 83 21 98Q24 103 16 108',
+    'M51 46C27 36 23 52 27 66Q30 74 21 81',
+    'M48 42C21 40 41 61 33 73S18 83 24 99Q25 105 19 108',
+    'M54 50C20 42 45 69 36 79Q18 99 28 105',
+    'M29 79C11 94 32 98 18 109',
+    'M47 48C19 46 54 72 30 85Q23 92 29 99',
+    'M51 38C36 32 19 42 20 57Q21 65 15 67',
+    'M42 54C36 63 53 74 34 87',
+    'M40 43C21 42 29 61 23 68',
+  ])}</g></g>
   ${legs[0] + legs[1]}
   <g class="barrel">
-  <path d="M46 59C44 40 56 34 73 38Q96 44 115 38C149 27 157 74 130 78Q103 84 78 73Q71 71 59 79Q48 76 46 59Z" fill="${paint('fur')}" stroke="${shade}" stroke-width="1.3"/>
-  <path fill="${paint('shine')}" opacity=".5" d="M74 43Q97 48 117 42L103 64Q88 66 81 60Z"/>
-  <path d="M82 61Q91 70 106 70Q90 69 82 61M92 59Q96 65 105 65Q97 66 92 59M99 58Q104 63 111 64Q103 65 99 58" fill="${glow}" opacity=".5"/>
-  <path d="M76 64Q100 77 131 68Q113 87 76 64" fill="${shade}" opacity=".36"/>
-  <path d="M66 42Q93 50 112 42Q83 56 66 42" fill="#fff5be" opacity=".42"/>
+  <path d="M47 58C44 39 58 31 73 35C95 42 102 42 118 36C143 26 158 65 133 74C100 84 89 70 73 71L59 75Q48 71 47 58Z" fill="${paint('fur')}" stroke="${shade}" stroke-width=".84"/>
+  <path d="M55 39Q68 30 82 40Q95 45 118 38Q104 49 74 40Q66 36 55 39" fill="${glow}" opacity=".7"/>
+  <ellipse cx="94" cy="48" rx="31" ry="9" fill="${paint('light')}" opacity=".36"/>
+  <path d="M72 73Q80 66 96 73Q77 57 77 47Q79 67 114 76Q94 77 72 73" fill="${shade}" opacity=".46"/>
+  <path fill="${glow}" opacity=".13" d="M89 47Q85 56 96 66Q83 58 89 47M97 46Q94 57 103 68Q92 58 97 46M105 44Q101 56 110 67Q99 59 105 44"/>
   </g>
   ${legs[2] + legs[3]}
   <g class="quarters">
-  <path d="M49 51C55 32 84 39 80 58C77 68 64 69 60 81Q45 73 49 51" fill="${paint('fur')}"/>
-  <path d="M50 54Q48 70 59 78Q57 69 65 64Q51 72 50 54M69 45Q79 50 72 61Q83 52 69 45" fill="${shade}" opacity=".5"/>
-  <path d="M51 53C52 42 65 38 73 46Q59 42 51 53" fill="#fff2bf" opacity=".65"/>
-  <path d="M52 52Q57 39 70 44Q59 44 52 52M65 70Q81 56 75 50Q85 59 65 70" fill="${glow}"/>
-  ${id === 6 ? '<path fill="ivory" d="M48 54Q50 34 76 39L87 41Q83 54 74 62Q52 72 48 54"/><path fill="#a04a21" d="M55 49a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M66 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M70 49a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>' : ''}
-  ${id === 4 ? '<path d="M63 37Q83 49 68 63L82 57Q81 75 94 77L110 79Q106 62 96 66L102 41Z" fill="#fff3d8"/>' : ''}
-  ${id === 1 ? '<path d="M53 54l2 2m4-8l2 2m5 7l2 2m-13 6l1 1m16-13l1 1m16 2l1 1m6 11l1 1m5-12l1 1m5 8l2 1m13-5l1 1" stroke="#fff9ee" stroke-width="4" opacity=".67" stroke-linecap="round"/>' : ''}
+  <path d="M47 56C45 35 65 28 77 40Q86 55 72 65Q62 71 60 81Q46 73 47 56" fill="${paint('fur')}"/>
+  <ellipse cx="61" cy="43" rx="14" ry="7" fill="${paint('light')}" opacity=".36" transform="rotate(-16 61 43)"/>
+  <path d="M48 57Q49 36 65 36Q52 39 48 57M51 60Q55 74 70 59Q57 69 56 77Q51 72 51 60M71 38Q89 52 66 67Q86 49 71 38" fill="${shade}" opacity=".65"/>
+  <path d="M49 50Q56 28 74 40Q56 33 49 50M63 66Q78 55 77 48Q80 59 63 66" fill="${glow}"/>
+  ${id === 6 ? `<path fill="ivory" d="M48 54Q48 31 72 35L89 40Q84 54 74 62Q52 72 48 54"/><g fill="#a04a21">${dapple(55, 43, 17)}</g>` : ''}
+  ${id === 4 ? '<path d="M63 35Q83 49 68 63L82 57Q81 70 94 74L110 77Q106 62 96 66L102 41Z" fill="#fff3d8"/>' : ''}
+  ${id === 1 ? `<g fill="#fffcf0" opacity=".62">${dapple(55, 41, 20) + dapple(78, 48, 13) + dapple(97, 50, 12)}</g>` : ''}
   </g>
   <g class="poll">
-  <path d="M96 45Q113 39 122 22Q135 5 152 14L155 29C143 31 149 64 137 73Q121 85 113 68" fill="${paint('fur')}"/>
-  <path d="M114 51C126 37 147 29 142 54C141 74 119 83 115 68Z" fill="${paint('fur')}"/>
-  <path d="M128 48Q134 42 140 39Q136 47 128 48M123 56Q116 64 122 73Q112 67 123 56M127 72Q140 67 140 53Q144 68 127 72" fill="${glow}" opacity=".77"/>
-  <path d="M140 34Q137 50 123 61Q139 52 140 34M128 56Q116 66 127 73Q121 65 128 56" fill="${shade}" opacity=".58"/>
-  <path d="M150 14C134 1 120 18 111 27S96 33 91 32Q97 39 108 36Q101 43 90 40Q99 49 116 40Q112 46 103 47C130 48 124 16 150 14" fill="${mane}"/>
-  <path class="strand" d="M141 14C124 16 123 45 100 44Q125 47 127 31T144 15M132 13Q117 30 97 33Q116 34 132 13" fill="${lock}"/>
-  <path d="M142 12C126 6 118 36 99 34M135 15Q126 18 120 31Q113 42 100 42M121 35Q115 44 108 45" fill="none" stroke="${glow}" stroke-width="1" opacity=".84"/>
-  <path d="M143 12C127 10 129 45 100 44Q118 47 125 35Q117 48 109 49C137 48 134 14 150 16" fill="${mane}"/>
-  <g class="strand">${strokes([
-    'M143 10Q128 6 114 24T91 31',
-    'M143 12C125 4 120 33 96 35',
-    'M141 11C122 12 128 37 93 41',
-    'M137 11C122 13 119 37 95 38',
-    'M138 14Q132 16 127 27T105 44',
-    'M139 13C131 20 123 40 104 42',
-    'M146 13C128 13 134 42 110 46',
-    'M140 15C131 24 132 45 107 48',
-    'M145 14C130 21 137 44 120 46',
-    'M141 15Q134 20 131 32',
-  ])}</g>
-  <path fill="${shade}" d="M152 16L161 3Q163 13 157 20M145 18Q139 13 141 1Q149 6 150 15"/>
-  <path d="M143 5l4 9-3-3Z" fill="#ec9879"/>
-  <path d="M140 20Q148 7 158 15Q164 17 166 27L178 41L168 50L153 39Q134 41 140 20" fill="${paint('fur')}" stroke="${shade}" stroke-width=".95"/>
-  <path d="M140 20Q148 7 158 15Q164 17 166 27L178 41L168 50L153 39Q134 41 140 20" fill="${paint('shine')}" opacity=".4"/>
-  <path d="M143 25Q141 36 153 38Q141 40 143 25M154 34Q157 38 165 41L159 36" fill="${shade}"/>
-  <path d="M144 22Q146 19 149 19Q141 33 151 36Q143 34 144 22" fill="${glow}" opacity=".79"/>
-  ${white ? '<path fill="#fff4dd" d="M155 16Q163 18 165 27L177 41L170 43L161 27L160 23L156 21Z"/>' : star ? '<path fill="ivory" d="M159 17l5 4-2 6-4-4Z"/>' : ''}
-  <path fill="${mane}" d="M141 14Q159 7 169 21Q160 16 157 19L161 20Q153 23 146 16L138 25Z"/>
-  ${strokes(['M141 17Q149 8 165 17', 'M149 14Q157 14 161 17', 'M140 22Q145 16 155 18', 'M150 16Q153 18 158 18'])}
-  <path d="M148 22Q153 17 157 22Q153 20 148 22" fill="${shade}"/>
-  <g class="eye" transform="translate(154 27)"><g class="lid">${eye}</g></g>
-  <path d="M166 39Q174 35 180 41C185 47 176 55 168 51Q163 46 166 39" fill="${paint('snout')}"/>
-  <path d="M166 40Q174 35 180 42Q174 40 170 46Z" fill="#f3b49a" opacity=".45"/>
-  <path d="M172 43Q175 37 179 42Q175 39 172 43M166 45Q169 52 178 48Q169 55 166 45" fill="#f6c4a4"/>
-  <ellipse cx="176" cy="42.5" rx="2.6" ry="1.9" fill="#20141a"/><path d="M166 45Q171 50 178 47" fill="none" stroke="#271822" stroke-width="1.2"/>
-  ${id === 0 && !gear?.[2] ? '<path d="M127 39l3 -4 1 4 4 2-4 2 2 6-4-4-4 3 2-6-4-1Z" fill="#15897d" stroke="#03493e" stroke-width=".45"/><circle cx="129" cy="41" r="1.6" fill="#ffcf60"/>' : ''}
+  <path d="M98 41C119 33 118 5 148 12L152 27C141 36 153 67 131 75Q109 78 110 57" fill="${paint('fur')}"/>
+  <path d="M110 41C121 36 123 9 147 12Q131 13 130 29Q126 43 110 41" fill="${glow}" opacity=".6"/>
+  <path d="M142 27Q147 48 126 60Q138 53 142 47Q142 67 128 72Q152 67 146 40L150 32Z" fill="${shade}" opacity=".65"/>
+  <ellipse fill="${paint('light')}" opacity=".29" cx="131" cy="53" rx="13" ry="22" transform="rotate(32 131 53)"/>
+  <path d="M115 53Q111 71 129 75C120 70 119 61 128 55Q116 59 115 53M124 59Q115 65 124 72Q120 65 124 59" fill="${shade}" opacity=".57"/>
+  <path d="M123 56Q134 49 139 33Q140 47 123 56M127 71Q138 65 141 52Q142 67 127 71" fill="${glow}" opacity=".48"/>
+  ${id === 4 ? '<path d="M107 39L124 25L135 21Q141 42 123 49L118 66Q115 73 103 75L101 61Z" fill="#fff3d8"/>' : ''}
+  ${
+    id === 7
+      ? `<path fill="#412617" d="M101 41L117 15Q129 0 145 9L125 36Z"/><path fill="#ffefc2" d="M99 40Q118 7 141 11L129 23L127 18L125 28L122 24L116 34L116 30Z"/>`
+      : `<path d="M147 13C131 0 120 18 115 24C106 35 94 27 91 40Q97 33 104 37Q100 44 89 43Q98 52 111 42Q111 49 103 51Q118 51 119 43Q127 47 128 53Q134 42 129 36Q130 30 134 29Q137 39 134 45Q143 41 140 28Q137 20 147 13" fill="${mane}" stroke="${hair}" stroke-width=".58"/>
+   <g class="strand">${strokes([
+     'M141 10C119 3 120 32 102 31Q92 32 91 37',
+     'M138 12C122 12 121 32 111 33S94 33 93 39',
+     'M132 13C115 20 126 36 96 43',
+     'M137 11C120 14 120 43 103 37',
+     'M132 15Q123 20 121 31C117 43 107 34 95 43',
+     'M141 13C120 14 132 41 107 45',
+     'M134 15C125 22 128 35 116 38S107 49 95 46',
+     'M139 13C123 22 135 36 111 48',
+     'M142 12C116 36 136 33 129 50',
+     'M140 14Q128 23 128 37T122 43',
+     'M142 14Q132 19 135 30T134 44',
+     'M145 11Q135 7 128 12',
+     'M139 13C126 28 126 40 109 40Q102 40 99 44',
+   ])}</g>`
+  }
+  ${id === 1 ? `<g fill="#fffdf7" opacity=".6">${dapple(120, 49, 12)}</g>` : ''}
+  <g class="ears" fill="${paint('fur')}" stroke="${shade}" stroke-width=".8">
+   <path d="M151 15Q154 7 161 2Q163 11 157 19M145 19Q137 15 139 1Q148 7 149 15"/>
+   <path d="M141 5L147 15Q142 14 141 5M158 8L155 15L159 11" fill="#ec9879" stroke-width=".4"/>
+  </g>
+  <path d="M139 19Q144 8 157 14Q164 17 165 27Q167 33 174 40L165 49L151 38Q135 39 139 19Z" fill="${paint('fur')}" stroke="${shade}" stroke-width=".85"/>
+  <path d="M140 24Q142 38 151 37Q141 39 140 24M153 34Q157 39 164 41L158 35" fill="${shade}"/>
+  <ellipse cx="145" cy="27" rx="6" ry="9" fill="${paint('light')}" opacity=".57"/>
+  ${white ? '<path fill="#fff4dd" d="M154 16Q162 17 164 27L174 41L166 44L160 29L160 23L155 21Z"/>' : star ? '<path fill="ivory" d="M157 17l5 4-2 6-4-4Z"/>' : ''}
+  <path fill="${mane}" d="M139 16C151 4 168 17 170 10Q170 20 157 17Q162 22 168 21Q162 26 153 18Q145 13 140 27L140 21L134 26Z"/>
+  ${strokes(['M139 17Q147 9 157 14T169 14', 'M149 14Q157 16 160 19', 'M138 21Q146 11 155 18', 'M150 15Q157 15 162 21'])}
+  <path d="M147 22Q153 17 157 22Q153 20 147 22" fill="${shade}"/>
+  <g class="eye" transform="translate(153 26) scale(.88)"><g class="lid">${eye}</g></g>
+  <path d="M161 40Q167 35 175 40C181 46 174 54 166 51Q161 48 161 40" fill="${paint('snout')}"/>
+  <path d="M161 45Q165 50 174 47Q166 53 161 45" fill="#f3b49a"/>
+  <path class="breath" d="M169 44Q171 38 175 42Q176 45 172 44Z" fill="#27151b"/>
+  <path d="M161 44Q166 49 174 47" fill="none" stroke="#291723" stroke-width=".9"/>
+  ${
+    id === 0 && !gear?.[2]
+      ? `<g fill="#ffe4af" stroke="#78422c" stroke-width=".5"><circle cx="132" cy="25" r="1.6"/><circle cx="130" cy="30" r="1.5"/><circle cx="129" cy="35" r="1.5"/></g>
+  <path d="M127 39l3 -4 1 4 4 2-4 2 2 6-4-4-4 3 2-6-4-1Z" fill="#15897d" stroke="#03493e" stroke-width=".45"/><circle cx="129" cy="41" r="1.6" fill="#ffcf60"/>`
+      : ''
+  }
   ${gear?.[2] ? ribbon(125, 27, gear[2]) : ''}
   </g>
   <g class="back">${gear && view !== 'brush' && view !== 'stall' ? saddle(gear) : ''}</g>
   <g class="front" opacity="0">
   <ellipse cx="100" cy="50" rx="21" ry="30" fill="${paint('fur')}"/>
   <path d="M88 24L85 3Q95 9 95 17H105Q105 9 115 3L112 24" fill="${shade}"/>
-  <path d="M84 26Q100 1 116 26L109 54H91Z" fill="${paint('fur')}"/>
+  <path d="M84 26Q100 1 116 26Q115 37 110 43L109 54H91L90 43Q85 38 84 26Z" fill="${paint('fur')}"/>
   <path d="M84 22Q91 5 113 16L102 17L92 28L94 20Z" fill="${mane}"/>
   ${white || star ? `<path fill="ivory" d="M97 22L103 22L102 ${star ? 30 : 47}H99Z"/>` : ''}
+  <path d="M88 25Q92 20 96 26M104 26Q108 20 112 25" stroke="${shade}" fill="none" stroke-width="1.25"/>
+  <path fill="${mane}" d="M91 18Q102 7 110 19L103 16L100 23L98 18L91 25"/>
   <g transform="translate(89 31) scale(.8)">${eye}</g><g transform="translate(111 31) scale(-.8 .8)">${eye}</g>
   <ellipse cx="100" cy="51" rx="11" ry="7" fill="${paint('snout')}"/><circle cx="94" cy="50" r="2"/><circle cx="106" cy="50" r="2"/>
   </g></svg>`
 }
 const unit = (x) => Math.max(0, Math.min(1, x))
 const smooth = (x) => unit(x) ** 2 * (3 - 2 * unit(x))
-// Each foot stays at its previous ground coordinate until its own swing phase.
-function pose(node, time, { distance = 0, progress = 0, turn = 0, left = false, grass = 0 } = {}) {
-  const q = (k) => node.querySelector('.' + k)
-  const dir = left ? -1 : 1,
+// The four legs keep independent contact and swing phases. A stride covers a
+// fixed distance, so speed changes do not drag a planted foot over the ground.
+const gaits = [
+  { name: 'Schritt', beat: [0.5, 0.75, 0, 0.25], swing: 0.35, length: 35, lift: 10, beats: 2 },
+  { name: 'Trab', beat: [0.5, 0, 0, 0.5], swing: 0.55, length: 49, lift: 16, beats: 2 },
+  { name: 'Galopp', beat: [0, 0.24, 0.24, 0.48], swing: 0.64, length: 66, lift: 21, beats: 1 },
+]
+function pose(
+  node,
+  time,
+  { distance = 0, progress = 0, turn = 0, left = false, grass = 0, gait = 0, loop = false } = {},
+) {
+  const svg = node.querySelector('svg')
+  if (!svg.parts) {
+    svg.parts = Object.fromEntries(
+      ['poll', 'tail', 'barrel', 'quarters', 'back', 'front', 'shade'].map((k) => [
+        k,
+        svg.querySelector('.' + k),
+      ]),
+    )
+    svg.feet = svg.querySelectorAll('.limb')
+  }
+  // Younger horses have a shorter barrel and proportionately longer legs.
+  const length = [0.82, 0.93, 1, 0.98][svg.dataset.age]
+  const depth = [0.78, 0.9, 1, 1.04][svg.dataset.age]
+  const p = svg.parts,
+    dir = left ? -1 : 1,
     yaw = dir * Math.cos(turn * Math.PI),
     side = Math.abs(yaw)
-  const facing = yaw < 0 ? -1 : 1
-  const width = 0.44 + 0.56 * side
-  const body = `translate(100 0) scale(${facing * width} 1) translate(-100 0)`
-  q('poll').setAttribute(
+  const facing = yaw < 0 ? -1 : 1,
+    width = (0.43 + 0.57 * side) * length
+  const pace = gaits[gait],
+    strides = Math.max(1, Math.round(distance / pace.length))
+  const travel = progress * strides,
+    cycle = travel % 1,
+    angle = 2 * Math.PI * cycle
+  const moving = loop ? 1 : Math.min(1, progress * 8, (1 - progress) * 8)
+  const bounce = moving * (1 - Math.cos(angle * pace.beats)) * [0.65, 1.35, 2.4][gait]
+  const pitch = moving * Math.sin(angle) * [0.75, 1, 3][gait]
+  const body = `translate(100 ${55 - bounce}) scale(${facing * width} ${depth}) rotate(${pitch}) translate(-100 -55)`
+  const nod =
+    grass * 96 +
+    (1 - side) * 18 +
+    1.6 * Math.sin(time * 2.7) +
+    moving * Math.sin(angle * pace.beats) * 2
+  p.poll.setAttribute(
     'transform',
-    `translate(${100 + 21 * yaw} 56) scale(${facing * (0.35 + 0.65 * side)} 1) rotate(${grass * 96 + (1 - side) * 18 + 2 * Math.sin(time * 3)}) translate(-121 -56)`,
+    `translate(${100 + 21 * yaw * length} ${56 - bounce + pitch * 0.37}) scale(${facing * (0.35 + 0.65 * side)} 1) rotate(${nod}) translate(-121 -56)`,
   )
-  q('tail').setAttribute('transform', body + ` rotate(${Math.sin(time * 2) * 6} 53 50)`)
-  // During a rest only the neck and tail need fresh coordinates.
-  const svg = node.querySelector('svg')
-  const stance = progress + ':' + yaw
+  p.tail.setAttribute(
+    'transform',
+    body +
+      ` rotate(${Math.sin(time * 2) * 4 + moving * (4 + gait * 6 + Math.sin(angle - 0.6) * 3)} 53 50)`,
+  )
+  const stance = progress + ':' + yaw + ':' + gait
   if (svg.lastStance === stance) return
   svg.lastStance = stance
-  for (const part of ['barrel', 'quarters', 'back']) q(part).setAttribute('transform', body)
-  q('shade').setAttribute('rx', 66 * width)
-  const lateral = side > 0.43 ? 1 : 0
-  for (const part of ['quarters', 'tail', 'back'])
-    q(part).setAttribute('opacity', smooth((side - 0.1) / 0.4))
-  q('poll').setAttribute('opacity', lateral)
-  q('front').setAttribute('opacity', 1 - lateral)
-  q('front').setAttribute('transform', `translate(${yaw * 48} 0) rotate(${-yaw * 12} 100 48)`)
-  const strides = Math.max(1, Math.round(distance / 34)),
-    travel = progress * strides
-  node.querySelectorAll('.limb').forEach((leg, i) => {
+  for (const part of [p.barrel, p.quarters, p.back]) part.setAttribute('transform', body)
+  p.shade.setAttribute('rx', 64 * width - bounce)
+  const lateral = smooth((side - 0.32) / 0.2)
+  for (const part of [p.quarters, p.tail, p.back, p.poll]) part.setAttribute('opacity', lateral)
+  p.front.setAttribute('opacity', 1 - lateral)
+  p.front.setAttribute('transform', `translate(${yaw * 48} 0) rotate(${-yaw * 12} 100 48)`)
+  svg.feet.forEach((leg, i) => {
     const fore = i % 2,
-      near = i >= 2
-    const x = fore ? 130 : 60,
+      near = i >= 2,
+      x = 100 + (fore ? 30 : -40) * length,
       off = near ? 6 : -6
-    const stride = Math.floor(travel),
-      start = [0.4, 0.6, 0, 0.2][i]
-    const swing = unit((travel - stride - start) / 0.4)
-    const shift = (distance * (stride + smooth(swing) - travel)) / strides
-    // During a pivot each hoof advances around the centre in six short steps.
+    // A stationary pose is reached at each end of a finite walk.
+    const start = pace.beat[i] * (loop ? 1 : (1 - pace.swing) / 0.75)
+    const phase = loop ? (cycle + 1 - start) % 1 : cycle - start
+    const swing = unit(phase / pace.swing)
+    const shift = loop
+      ? pace.length * (smooth(swing) - phase - (1 - pace.swing) / 2)
+      : (distance / strides) * (smooth(swing) - cycle)
     const pivot = turn * 6,
       part = Math.floor(pivot),
-      step = unit((pivot - part - start) / 0.4)
-    const angle = ((part + smooth(step)) * Math.PI) / 6
-    const fx = 100 + dir * ((x - 100) * Math.cos(angle) + off + shift)
+      step = unit((pivot - part - gaits[0].beat[i] * 0.8) / 0.4)
+    const arc = ((part + smooth(step)) * Math.PI) / 6
+    const fx =
+      100 + dir * ((x - 100 + off) * Math.cos(arc) + shift) + (near ? 1 : -1) * 8 * Math.sin(arc)
     const lift = Math.sin(Math.PI * (turn ? step : swing))
-    const fy = (near ? 120 : 117) - lift * (turn ? 6 : 11)
-    const hip = 100 + (x - 100) * yaw + off * (1 - side)
-    const k = (hip + fx) / 2 + facing * (fore ? 2 + lift * 9 : -7 - lift * 4),
-      y = 91 - lift * 5
+    const fy = (near ? 120 : 117) - lift * (turn ? 6 : pace.lift)
+    const hip = 100 + (x - 100) * yaw + (near ? 1 : -1) * 8 * (1 - side)
+    const top = 55 + 6 * depth - bounce + (x - 100) * pitch * 0.017
+    const k = hip + (fx - hip) * 0.48 + facing * (fore ? 2 + lift * 10 : -7 - lift * 4)
+    const y = top + (fy - top) * 0.49 - lift * 1.6
+    const ankle = fx - facing * (1.4 + lift * 2)
     leg.children[0].setAttribute(
       'd',
-      `M${hip - 9} 65 Q${hip - 6} 77 ${k - 3.5} ${y - 3} Q${k - 4} ${y} ${k - 2.6} ${y + 4} L${fx - 2.6} ${fy - 5} h5.2 L${k + 2.6} ${y + 4} Q${k + 4} ${y} ${k + 3.5} ${y - 3} Q${hip + 8} 78 ${hip + 9} 65Z`,
+      `M${hip - 8} ${top}Q${hip - 6} ${top + 13} ${k - 3.1} ${y - 3} Q${k - 4} ${y} ${k - 2.2} ${y + 4}L${ankle - 2} ${fy - 13} Q${ankle - 3.4} ${fy - 9} ${fx - 2.4} ${fy - 5}h5 Q${ankle + 3} ${fy - 10} ${ankle + 2} ${fy - 13}L${k + 2.2} ${y + 4}Q${k + 4} ${y} ${k + 3.1} ${y - 3}Q${hip + 6} ${top + 13} ${hip + 8} ${top}Z`,
     )
-    leg.children[1].setAttribute('transform', `translate(${fx} ${fy}) scale(${facing} 1)`)
+    leg.children[1].setAttribute(
+      'transform',
+      `translate(${fx} ${fy}) scale(${facing} 1) rotate(${lift * 23})`,
+    )
+    leg.children[2].setAttribute('d', `M${k + 1} ${y - 2}l.4 3L${ankle + 1} ${fy - 14}`)
   })
 }

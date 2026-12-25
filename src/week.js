@@ -4,18 +4,21 @@ function titleScreen() {
   overlay.hidden = true
   main.inert = false
   $('#toast').hidden = true
-  const exists = !!localStorage.getItem(key)
+  const raw = readSlot(key),
+    exists = !!decodeFarm(raw)
   main.innerHTML = `<div class="cover">
+    ${btn(icon('rotate-ccw'), 'backups()', 'circle backupLink', false, 'Spielstände')}
     <h1><b>Fantastic</b>Ranch</h1>
     <img id="fiete" src="art/1.webp" alt="Fiete">
     <img id="maja" src="art/0.webp" alt="Maja">
     <div class="welcome"><h2>Mein Hof am Sonnenbach</h2>
-    <p>${exists ? weekday(s.day) + ' · Tag ' + s.day + ' · ' + cupHint(s.day) : 'Maja und Fiete warten auf dich!'}</p>
+    <p>${exists ? weekday(s.day) + ' · Tag ' + s.day + ' · ' + cupHint(s.day) : raw ? 'Speicherfehler · Öffne oben die Spielstände.' : 'Maja und Fiete warten auf dich!'}</p>
     ${exists ? btn('Weiterspielen', "go('Hof')", 'primary') : ''}
     ${btn('Neues Spiel', exists ? 'askNew()' : 'pickFirst()', exists ? 'soft' : 'primary')}
-    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div><small class="version">v0.10.0</small></div>`
+    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div><small class="version">v1.0.0</small></div>`
 }
 function fresh(index = 0) {
+  if (decodeFarm(readSlot(key)) && !checkpoint(2)) return
   discipline = 0
   s = start()
   s.firstHorse = s.idx = index
@@ -29,7 +32,7 @@ function askNew() {
       s.day +
       ' mit ' +
       s.herd.length +
-      ' Pferden wird endgültig ersetzt. Möchtest du wirklich neu anfangen?</p>' +
+      ' Pferden wird als Kopie gesichert und ersetzt. Möchtest du wirklich neu anfangen?</p>' +
       btn('Hof behalten', 'closeSheet()', 'primary') +
       btn('Hof löschen und neu starten', 'pickFirst()', 'secondary'),
   )
@@ -39,10 +42,11 @@ function helpGame() {
     'Deine erste Woche',
     `<h3>Montag · Ankommen</h3>
     <p>Wähle Maja oder Fiete. Taler verdienst du im Spiel. Hier kannst du kein echtes Geld ausgeben. Das Klemmbrett zeigt alle Aufträge und das Tagesereignis. Tippe auf das Ausrufezeichen am Stall, um zu sehen, wer dich braucht. Besucher auf dem Weg kannst du begrüßen. Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
-    <h3>Dienstag · Üben</h3><p>Unter Ausritt bietet die Reitschule Rhythmusübungen und Ausbildung nach der Handyuhr an. Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke für 0 Taler ausprobieren.</p>
+    <h3>Dienstag · Üben</h3><p>Unter Ausritt bietet die Reitschule Rhythmusübungen und Ausbildung nach der Handyuhr an. Unter „Gangarten entdecken“ kannst du die Hufbewegungen in Zeitlupe sehen. Im Turnier kannst du die nächste Strecke für 0 Taler ausprobieren.</p>
     <h3>Mittwoch und Samstag · Cup</h3><p>Wische seitwärts zur richtigen Spur. Im grünen Feld wischst du zum Springen nach oben, zum Halten nach unten. Tippe für Schritt oder halte für Trab. Pflege, Vertrauen und Training zählen mit.</p>
     <h3>Groß werden</h3><p>Unter Hof → Pferdemarkt findest du Flora mit Pip und den Senior Bruno. Tippe im Stall auf das Alter für die Chronik. Ein Jahr dauert 28 Spieltage. Im Kalender kannst du das Älterwerden pausieren.</p>
-    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Du beendest den Hoftag selbst. Nur die Reitschule und das Tagesereignis um 00:01 Uhr richten sich nach der Handyuhr.</p>` +
+    <h3>Dein Hof bleibt bei dir</h3><p>Öffne „Spielstände“ im Stallbuch oder über den Pfeil auf dem Titelbild. Wenn du das Handy wechselst, sichere vorher eine Datei. Unter „Datei öffnen“ kannst du sie auf dem neuen Gerät laden.</p>
+    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Im Stallbuch kannst du die Bewegung reduzieren. Du beendest den Hoftag selbst. Nur die Reitschule und das Tagesereignis um 00:01 Uhr richten sich nach der Handyuhr.</p>` +
       btn('Verstanden', 'closeSheet()', 'primary'),
   )
 }

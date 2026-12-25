@@ -6,8 +6,8 @@ from functools import partial
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
-    for minor in (9,10):
-        with zipfile.ZipFile(f'builds/Fantastic-Ranch-0.{minor}.0.apk') as apk:
+    for minor in ('0.10.0','1.0.0'):
+        with zipfile.ZipFile(f'builds/Fantastic-Ranch-{minor}.apk') as apk:
             apk.extractall(Path(tmp)/str(minor))
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -18,10 +18,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     js=p.evaluate
     def load(v):p.goto(f'http://127.0.0.1:{server.server_port}/{v}/assets/')
     def tap(name):p.get_by_role('button',name=name,exact=True).first.tap(timeout=8000)
-    load(9)
+    load('0.10.0')
     js("""fresh();s.money=3000;buy(s,false,2);buy(s,true,2);meadow(s);nextDay(s);choose(2);h.name='Stern';s.autoPasture=s.helper=true;s.helperFirst=2;s.pair=[0,1];s.goal=3;h.best=83;save()""")
     previous=js("JSON.stringify(s)")
-    load(10)
+    load('1.0.0')
     tap('Neues Spiel');tap('Hof behalten');tap('Weiterspielen')
     assert js("JSON.stringify(s)") == previous
     assert js("h.ageDays===225 && h.best===83")
@@ -49,6 +49,6 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     tap('Neues Spiel');tap('Hof löschen und neu starten');tap('Maja wählen')
     assert js("s.day===1 && s.money===150 && h.name==='Maja'")
     assert not errors,errors
-    print('0.9.0 → 0.10.0 saved state, cancellation, drill, goal, task and restart OK')
+    print('0.10.0 → 1.0.0 saved state, cancellation, drill, goal, task and restart OK')
     b.close()
     server.shutdown()

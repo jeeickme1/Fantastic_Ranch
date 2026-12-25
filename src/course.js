@@ -96,6 +96,8 @@ function begin(practice, drill = null, slow = false) {
     min: 11,
     lane: 1,
     elapsed: 0,
+    speed: 1.55,
+    stride: 0,
     last: 0,
     paused: false,
     feedback: false,
@@ -219,24 +221,50 @@ function scheduleFrame() {
   cancelAnimationFrame(pendingFrame)
   pendingFrame = requestAnimationFrame(frame)
 }
+// The same clock drives stride, takeoff, suspension and landing. No independent
+// CSS cycle can move a leg while the rider is paused above an obstacle.
+function ridePose(r, dt) {
+  const speed = [1.55, 2.1, 1.3, 2.75][gates[r.index][1]]
+  const rest = r.feedback && !r.jump && gates[r.index][1] === 2
+  r.speed += ((rest ? 0 : speed) - r.speed) * Math.min(1, dt / 260)
+  r.stride += r.speed * dt * 0.001
+  const stride = r.stride * Math.PI * 2
+  const flight = r.jump ? unit(r.elapsed / 840) : 0
+  const height = 4 * flight * (1 - flight)
+  const landing = r.jump ? Math.sin(Math.PI * unit((r.elapsed - 840) / 120)) : 0
+  const reduced = reduceMotion()
+  const beat = reduced ? 0 : Math.min(1, r.speed) * (1 - height)
+  const bob = beat * Math.sin(stride) * 2 + landing * 3
+  const lean = height * (reduced ? 0.05 : 0.18)
+  $('.seat').setAttribute('transform', `translate(0 ${lean * 86 + bob}) scale(1 ${1 - lean})`)
+  for (let i = 0; i < 2; i++) {
+    const up = unit(Math.sin(stride + Math.PI * i)) * beat
+    const tuck = up * 13 + height * 24
+    const ankle = 17 + 4 * up + height * 3
+    const knee = 159 - tuck * 0.58
+    const foot = 186 - tuck
+    const leg = $('.foot' + i)
+    leg.children[0].setAttribute(
+      'd',
+      `M7 120Q28 104 27 131L23 ${knee - 6}Q24 ${knee} 21 ${knee + 4}L${ankle + 4} ${foot}h-9L14 ${knee + 4}Q11 ${knee} 13 ${knee - 6}Z`,
+    )
+    leg.children[1].setAttribute('transform', `translate(${ankle - 17} ${-tuck})`)
+  }
+  if (r.jump) {
+    $('#rider').style.bottom = 12 + height * (reduced ? 8 : 24) + '%'
+    $('#shadow').style.transform = 'translateX(-50%) scale(' + (1 - 0.46 * height) + ')'
+    drawGate(r.takeoff + (1.28 - r.takeoff) * flight)
+  }
+}
 function frame(now) {
   const r = run
   if (!r) return
-  if (!r.paused && r.last) r.elapsed += Math.min(100, now - r.last)
+  const dt = !r.paused && r.last ? Math.max(0, Math.min(100, now - r.last)) : 0
+  r.elapsed += dt
   r.last = now
   if (!r.paused) {
+    ridePose(r, dt)
     if (r.feedback) {
-      if (r.jump) {
-        const flight = Math.min(1, r.elapsed / 840)
-        const height = 4 * flight * (1 - flight)
-        $('.seat').setAttribute(
-          'transform',
-          `translate(0 ${height * 11}) scale(1 ${1 - height * 0.15})`,
-        )
-        $('#rider').style.bottom = 12 + height * 24 + '%'
-        $('#shadow').style.transform = 'translateX(-50%) scale(' + (1 - 0.46 * height) + ')'
-        drawGate(r.takeoff + (1.28 - r.takeoff) * flight)
-      }
       if (r.elapsed > 960) {
         r.index++
         if (r.drill != null || r.index === 6) return finish()
@@ -344,3 +372,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && run) pauseRun()
 })
 titleScreen()
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && run) pauseRun()
+})

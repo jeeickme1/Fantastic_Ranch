@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.10.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die Beta verbindet die Pferdepflege mit Hofbesuchen, einem Aufgabenbuch und planbaren Ausritten. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Version **1.0.0** liegt als [Android-APK](builds/Fantastic-Ranch-1.0.0.apk) und [Web-Archiv](builds/Fantastic-Ranch-1.0.0-web.zip) zum Testen vor. Die Pferdeüberarbeitung aus der Planung für 0.11.0 ist direkt eingeflossen. Der letzte separate Beta-Build ist 0.10.0. Die Hochkantansicht auf dem Handy hat Vorrang.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -90,7 +90,7 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 
 #### Neue Funktionen
 
-Die [Spielregeln für die Beta](KONZEPT.md#spielregeln-für-die-beta) ergänzen den Stand von 0.8.0.
+Die [Spielregeln](KONZEPT.md#spielregeln-für-version-100) ergänzen den Stand von 0.8.0.
 
 | Etappe | Geplante Funktionen | Woran wir den Erfolg erkennen |
 |---|---|---|
@@ -160,16 +160,18 @@ Die Spielregeln für Besuche wiederholen sich alle acht Hoftage. Lina und Jona f
 
 **Abnahme** · Zwei Gäste mit unterschiedlichen Wünschen auf derselben Grundstrecke begleiten. Prüfen, ob ein abgelehnter Halt durch eine ruhige Alternative ersetzt werden kann, der Auftrag korrekt auszahlt und ein Ausritt ohne Gäste weiterhin möglich ist.
 
-## Als Nächstes · 0.11.0 · Pferdegrafik und Animationen
+## In 1.0.0 enthalten · Pferdegrafik und Animationen aus dem Plan für 0.11.0
 
-**Ziel** · Die Spielerin erkennt Maja und Fiete vom [Titelbild](docs/Titel-0100.png) im bewegten Stall sofort wieder. Die [Stallansicht aus 0.10.0](docs/Maja-0100.png) dient zum Vorher-Nachher-Vergleich.
+**Ziel** · Die Spielerin erkennt Maja und Fiete vom [Titelbild](docs/Titel-100.png) im bewegten Stall sofort wieder. Die [Stallansicht aus 0.10.0](docs/Maja-0100.png) dient zum Vorher-Nachher-Vergleich.
 
 1. **Maja und Fiete im Stall ausarbeiten.** Kopf, Hals, Rücken und Beine natürlich proportionieren. Schulter, Knie und Sprunggelenk beim Gehen sichtbar mitarbeiten lassen. Weiche Fellschatten, Lichtreflexe und individuelle Abzeichen an die Titelillustrationen anpassen.
 2. **Ausdruck und Bewegung verbinden.** Augen blinzeln, Ohren folgen Geräuschen und die Nüstern bewegen sich beim Atmen. Einzelne Strähnen von Mähne und Schweif schwingen beim Anlaufen, Wenden und Anhalten zeitversetzt nach.
 3. **Gangarten verfeinern.** Gewichtsverlagerung und Hufabfolge in Schritt, Trab und Galopp sowie bei Absprung und Landung ausarbeiten. Beim Richtungswechsel dreht das Pferd mit kleinen Schritten um. Belastete Hufe bleiben am Boden, ohne zu rutschen.
 4. **Zeichenstil auf die ganze Herde übertragen.** Alle acht Pferde und vier Altersstufen in Hof, Weide, Stall, Pflege, Sattelkammer, Ausritt und Turnier prüfen. Fellzeichnung, Gesicht und Silhouette bleiben über die Ansichten hinweg wiedererkennbar.
 
-**Abnahme vor 1.0.0**
+**Zum Ausprobieren** · [Maja](docs/Maja-100.png) und [Fiete](docs/Fiete-100.png) im Stall vergleichen. Unter „Ausritt → Reitschule → Gangarten entdecken“ die [Zeitlupe](docs/Gangarten-100.png) einschalten und die Hufabfolge beobachten. Im Stallbuch lässt sich die Bewegung reduzieren.
+
+**Offene Sichtprüfung und Messung auf Geräten**
 
 - [ ] Im Familientest Maja und Fiete ohne Namensanzeige den Titelillustrationen zuordnen lassen. Die Spielerin erkennt beide auch in Bewegung.
 - [ ] Im Hochformat zwei vollständige Wendungen und einen Sprung in Zeitlupe prüfen. Kein Schweben, Rückwärtslaufen oder Knicken der Beine. Sattel, Hände und Füße folgen der Bewegung.
@@ -180,7 +182,20 @@ Die Spielregeln für Besuche wiederholen sich alle acht Hoftage. Lina und Jona f
 
 Die Vollversion umfasst Titelbildschirm, Wochenplan mit festen Turniertagen, beobachtbare Weideherden, die Wahl des ersten Pferdes, ein persönliches Reitprofil, Pferdeschmuck, Rhythmusübungen, Tagesereignisse und Echtzeitausbildung, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Aufgabenbuch, Hofbesuche, planbare Ausritte, das Hoffest und anschließendes freies Spiel.
 
-**Freigabe erst, wenn alle Punkte erfüllt sind**
+**Spielstand und Gerätewechsel** · Der Hof bleibt beim Update erhalten. Im Stallbuch und am Titelbild gibt es [Spielstände](docs/Sicherung-100.png) mit eigener Kopie, Sicherung vor dem Tageswechsel und Rückkehr zum Stand vor Neustart oder Wiederherstellung. Eine JSON-Datei ermöglicht den Wechsel zwischen Geräten. Vor dem Ersetzen zeigt das Spiel den gewählten Hof an.
+
+### Prüfergebnisse zum Build 1.0.0
+
+| Prüfung | Ergebnis |
+|---|---|
+| Pakete | Alle 62 Dateien aus `src` stimmen in APK und Web-Archiv überein. Das Android-Zertifikat entspricht 0.10.0. Die APK fordert keine Berechtigungen an. |
+| Übernahme und Sicherung | In Chromium die Spieldateien aus 0.10.0 und 1.0.0 unter derselben Adresse geladen. Hof übernommen, acht Pferde mit Profil und Ausbildung exportiert und wiederhergestellt, beschädigte Sicherung abgewiesen. |
+| Bedienung und Bewegung | Vier Hochkantgrößen von 320 × 568 bis 412 × 915 geprüft. Die Modelltests kontrollieren den Hufkontakt, den Trab und die Schwebephasen für alle vier Altersstufen in beiden Richtungen. |
+| Weide mit acht Pferden | `python3 tests/pasture_fps.py` zählte in Chromium 156 ohne Bildschirm über jeweils fünf Sekunden 55,6 SVG-Aktualisierungen/s bei 1280 × 800 und 58,8 bei 768 × 1024. Die tatsächlich angezeigte Bildrate auf Referenzgeräten bleibt zu messen. |
+
+### Noch offen für die Freigabe
+
+Auf dem Android-Handy zuerst 0.10.0 mit einem Testhof öffnen und 1.0.0 darüber installieren. Den Hof im Flugmodus weiterspielen, als Datei sichern, die Android-Dateiauswahl einmal abbrechen und dann die Datei auf einem zweiten Gerät öffnen. Namen, Tag, Taler und Ausbildungsstand vergleichen. Im Familientest die Zuordnung der Pferde und die Verständlichkeit der Aufgaben prüfen. Eine pferdefachkundige Person sollte Pflege, Altersgrenzen und Bewegungen beurteilen.
 
 - [ ] Die Abnahmetests von 0.1.0 bis 0.11.0 bestehen auf den unterstützten Geräten. Die Beta-Spielstände lassen sich übernehmen.
 - [ ] Ein vollständiger Durchlauf funktioniert offline. Spielpausen, leere Kasse und ein verpasstes Turnier gefährden weder die Pferde noch den Spielfortschritt.

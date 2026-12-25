@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-1.0.0.apk") as apk:
         for path in Path("src").rglob("*"):
             if path.is_file():
                 assert path.read_bytes() == apk.read("assets/"+str(path.relative_to("src")))
@@ -46,9 +46,17 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Bürsten")
     cdp = p.context.new_cdp_session(p)
     def swipe(x,y,dx,dy):
+        # CDP can acknowledge touchEnd before Chromium delivers the last pointer events.
+        js("""() => {
+            window.swipeFinished = false
+            window.addEventListener('pointerup', () => { window.swipeFinished = true },
+                                    {capture:true, once:true})
+        }""")
         for i in range(5):
+            if i: p.wait_for_timeout(32)  # Space samples over a real swipe instead of a single frame.
             cdp.send('Input.dispatchTouchEvent',dict(type='touchMove' if i else 'touchStart',touchPoints=[dict(x=x+i*dx/4,y=y+i*dy/4)]))
         cdp.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+        p.wait_for_function("window.swipeFinished")
     def wipe(i):
         b=p.locator(f'.brush [data-i="{i}"]').bounding_box()
         swipe(b['x']+b['width']/2-16,b['y']+b['height']/2,33,0)

@@ -1528,17 +1528,6 @@ article > .meter {
 #rider {
   aspect-ratio: 1/2;
 }
-.canter {
-  animation: canter 0.6s ease infinite alternate;
-}
-.foot1 {
-  animation-delay: -0.6s;
-}
-@keyframes canter {
-  to {
-    transform: translateY(-13px);
-  }
-}
 .beat {
   height: min(42vh, 310px);
   position: relative;
@@ -1578,8 +1567,7 @@ main[inert] .course * {
 }
 @media (prefers-reduced-motion: reduce) {
   .strand,
-  .lid,
-  .canter {
+  .lid {
     animation: none;
   }
 }
@@ -1969,9 +1957,144 @@ main[inert] .course * {
   width: 5px;
   top: -14px;
   left: -6px;
-  background: linear-gradient(var(--coat) 70%,var(--skin) 70%);
+  background: linear-gradient(var(--coat) 70%, var(--skin) 70%);
   transform: rotate(12deg);
   border-radius: 4px;
 }
-.walkerBody i + i::before {left:8px;transform:rotate(-12deg)}
-.arrival:active {animation-play-state:paused}
+.walkerBody i + i::before {
+  left: 8px;
+  transform: rotate(-12deg);
+}
+.arrival:active {
+  animation-play-state: paused;
+}
+.backupLink {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+.saveCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.saveCard img {
+  width: 26%;
+}
+.ears,
+.breath {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.ears {
+  animation: listen 5.6s ease infinite;
+}
+.breath {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+@keyframes listen {
+  0%,
+  55%,
+  77%,
+  100% {
+    transform: rotate(0);
+  }
+  61% {
+    transform: rotate(-18deg);
+  }
+  68% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.2, 1.28);
+  }
+}
+.poll .strand {
+  animation-delay: -0.8s;
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ears,
+  .breath {
+    animation: none;
+  }
+}
+.piste {
+  aspect-ratio: 1.28;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #aabc45;
+}
+.grassline {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  display: flex;
+  will-change: transform;
+}
+.grassline i {
+  width: 33.333333%;
+  background: top center/cover url(art/wiese.webp);
+}
+.grassline i:nth-child(2) {
+  transform: scaleX(-1);
+}
+.studyHorse {
+  position: absolute;
+  width: 84%;
+  bottom: 3%;
+  left: 8%;
+}
+.studyHorse svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.piste strong {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #fff9e8ed;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+.replay .secondary {
+  margin: 0 0 12px;
+}
+.gaitPicker button {
+  padding: 4px;
+  font-size: 14px;
+}
+.calm .strand,
+.calm .locks,
+.calm .arrival,
+.calm .walkerBody i,
+.calm .lid,
+.calm .ears,
+.calm .breath {
+  animation: none;
+}
+.calm #rider,
+.calm #shadow {
+  transition: none;
+}
+.award {
+  background: linear-gradient(130deg, #fff1c8, #fff9ec);
+  text-align: center;
+  border: 2px solid #e6ba71;
+  color: var(--leaf);
+}
+.award svg {
+  color: #bd6527;
+  width: 38px;
+  height: 38px;
+  fill: #ffd367;
+}
