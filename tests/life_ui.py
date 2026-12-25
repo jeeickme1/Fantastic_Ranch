@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(Path(tmp)/'assets')))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if os.getenv("RANCH_PHOTOS"):
             js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
             p.wait_for_timeout(200)
-            p.screenshot(path=f'docs/{name}-090.png')
+            p.screenshot(path=f'docs/{name}-0100.png')
 
     tap("Neues Spiel")
     tap("Maja wählen")
@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     js("for(let i=0;i<5;i++)groom(h,i);h.mud=0;render()")
     photo("Pip")
     tap("Turnier")
-    assert not p.locator('text=Üben · kostenlos').count()
+    assert not p.locator('text=Üben · 0 Taler').count()
     js("begin(true)")
     assert js("!run")
     tap("Ausritt")
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Seitlich ruhig warten")
     tap("Die Hand beschnuppern lassen")
     tap("Zur Mutter gehen lassen")
-    tap("160 HT abholen")
+    tap("160 Taler abholen")
     assert js("s.job && h.lifeDone && s.money===7610")
     tap("Mo · Tag 1")
     tap("Alterung pausieren")

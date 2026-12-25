@@ -161,7 +161,7 @@ function meadow(s, group = s.herd) {
 function nextDay(s) {
   const cost = Math.min(fee(s), s.money)
   s.money -= cost
-  log(s, 'Versorgung −' + cost + ' HT' + (cost < fee(s) ? ' · Rest vom Hofverein' : ''))
+  log(s, 'Versorgung −' + cost + ' Taler' + (cost < fee(s) ? ' · Rest vom Hofverein' : ''))
   s.day++
   s.job = s.lesson = false
   s.slots = 2
@@ -177,6 +177,8 @@ function nextDay(s) {
     h.outside = h.crossedToday = h.trained = false
   }
   s.task = 0
+  delete s.visit
+  delete s.booking
   s.guided = false
   s.services = []
   if (s.built.includes(3) && s.breakfast !== false) for (const x of s.herd) groom(x, 0)
@@ -213,7 +215,7 @@ function buy(s, market, id) {
     if (id === 0) s.herd.forEach((h) => (h.care[1] = true))
   }
   s.money -= price
-  log(s, (market ? profiles[id] : buildings[id])[0] + ' · −' + price + ' HT')
+  log(s, (market ? profiles[id] : buildings[id])[0] + ' · −' + price + ' Taler')
   return true
 }
 function prep(h) {
@@ -229,7 +231,7 @@ function blocked(s, h, race = false, lesson = false) {
   if (h.sick) return 'Bitte ruf die Tierärztin unter Gesundheit.'
   if (h.recovery) return 'Heute ist Ruhetag nach der Behandlung.'
   if (sportIssue(s, h)) return sportIssue(s, h)
-  if (race && !cup(s.day)) return cupHint(s.day) + ' · Üben ist kostenlos.'
+  if (race && !cup(s.day)) return cupHint(s.day) + ' · Üben kostet 0 Taler.'
   if (race && h.raced) return 'Heute schon gestartet. ' + cupHint(s.day, true)
   if (!h.care[0] || !h.care[1] || !h.care[3]) return 'Erst füttern, Wasser geben und Hufe prüfen.'
   if (h.energy < 35) return 'Zu müde. Zeit zum Ausruhen!'
@@ -251,7 +253,7 @@ function result(s, h, points) {
     remember(h, s.day, 'record' + points, 'Persönlicher Rekord · ' + points + ' Punkte')
   h.best = Math.max(h.best, points)
   s.money += prize(points)
-  log(s, h.name + ' · ' + points + ' Punkte · +' + prize(points) + ' HT')
+  log(s, h.name + ' · ' + points + ' Punkte · +' + prize(points) + ' Taler')
 }
 
 const days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
@@ -385,7 +387,7 @@ function shift(s, kind) {
   if (s.services.includes(kind)) return 'Heute bereits im Einsatz.'
   const selected = roster(s, kind)
   if (!selected.length) return 'Heute keine passenden Aufgaben.'
-  if (s.money < salary) return 'Zu wenig Geld für den Einsatz.'
+  if (s.money < salary) return 'Zu wenige Taler für den Einsatz.'
   s.money -= salary
   for (const x of selected) {
     if (kind === 'helper') {
@@ -400,7 +402,7 @@ function shift(s, kind) {
     }
   }
   s.services.push(kind)
-  const msg = name + ' · −' + salary + ' HT · ' + selected.map((x) => x.name).join(', ')
+  const msg = name + ' · −' + salary + ' Taler · ' + selected.map((x) => x.name).join(', ')
   log(s, msg)
   return msg
 }
@@ -409,6 +411,6 @@ function guide(s, h) {
   spend(s, h)
   s.money += 90
   s.guided = true
-  log(s, h.name + ' · Gästeausritt +90 HT')
+  log(s, h.name + ' · Gästeausritt +90 Taler')
   return true
 }

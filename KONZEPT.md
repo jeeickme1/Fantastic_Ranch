@@ -7,7 +7,13 @@ Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachi
 
 ## Spielregeln für die Beta
 
-**Beta 0.9.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
+**Beta 0.10.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
+
+### Wer braucht mich heute?
+
+Beim Öffnen des Hofs sieht die Spielerin am Ausrufezeichen, welche Pferde noch Pflege brauchen. Das Klemmbrett trennt die festen Aufgaben des Hoftags vom Tagesereignis nach der Handyuhr. Die Spielerin sieht dort, was sie schon geschafft hat und was ihr noch Taler einbringt. Ein Tipp auf das Guthaben öffnet dasselbe Buch mit der Erklärung zur Spielwährung.
+
+Lina kommt über den Feldweg. Auf dem Weg zum Bach möchte sie lieber ein Picknick machen. Lehnt sie die Furt ab, kann die Spielerin den Plan ändern und bekommt für eine gelungene Führung dieselben 90 Taler wie bei Jonas abenteuerlicher Tour. Das Picknick stärkt Vertrauen, der anspruchsvollere Halt trainiert das Pferd und kostet mehr Energie. Wer für den Cup am Nachmittag Kraft sparen will, kann ohne Halt reiten. An anderen Tagen wünschen sich Gäste Wasser oder eine Stallführung. Ein verpasster Besuch hat keine Folgen.
 
 ### Mein erstes Team
 
@@ -15,18 +21,18 @@ Auf dem Hof lernst du vor der ersten Pflege Maja und Fiete mit Bild, Temperament
 
 Im Reitprofil gestaltest du deine Reiterin oder deinen Reiter mit Rufname, Hautfarbe, Frisur, Helm und Kleidung. Neben dem Porträt zeigen Balken deine Fertigkeiten **Taktgefühl, Balance und Einfühlungsvermögen**. Jeder Balken nennt die nächste passende Übung. Taktgefühl wächst bei Rhythmusübungen, Balance im Parcours und Einfühlungsvermögen bei der Pflege. Beim Pferdewechsel bleibt das Profil erhalten. Jedes Pferd hat eigene Ausbildungswerte.
 
-In der Sattelkammer probierst du Sättel, Schabracken und Mähnenschmuck direkt am Pferd an. Die Auswahl wird je Pferd gespeichert. Im Turnier siehst du euch als Team. Alle Stücke haben feste Preise in Hoftalern und verändern keine Turnierpunkte.
+In der Sattelkammer probierst du Sättel, Schabracken und Mähnenschmuck direkt am Pferd an. Die Auswahl wird je Pferd gespeichert. Im Turnier siehst du euch als Team. Alle Stücke haben feste Preise in Talern und verändern keine Turnierpunkte.
 
 ### Im Takt der Hufe
 
-Beim Üben hörst du den Hufschlag und siehst einen Ring, der sich um einen Zielkreis schließt. Tippe auf die Reitfläche oder klicke, wenn beide Kreise übereinanderliegen. Nach jedem Schlag erscheint „zu früh“, „im Takt“ oder „zu spät“. Sechs Schläge ergeben eine Runde. Du kannst langsam beginnen und kostenlos wiederholen. Die Anzeige funktioniert auch ohne Ton. Im Springparcours bleiben die Wischgesten erhalten.
+Beim Üben hörst du den Hufschlag und siehst einen Ring, der sich um einen Zielkreis schließt. Tippe auf die Reitfläche oder klicke, wenn beide Kreise übereinanderliegen. Nach jedem Schlag erscheint „zu früh“, „im Takt“ oder „zu spät“. Sechs Schläge ergeben eine Runde. Du kannst langsam beginnen und für 0 Taler wiederholen. Die Anzeige funktioniert auch ohne Ton. Im Springparcours bleiben die Wischgesten erhalten.
 
 ### Spieltag und Handyuhr
 
 | Was läuft wann? | Regel in der Beta |
 |---|---|
 | Hoftag | Erst „Tag beenden“ ändert den Spieltag. Pflegebedarf, Kosten, Alter und Turniertermine bleiben während einer Spielpause unverändert. |
-| Tagesereignis | Jeden Tag um **00:01 Uhr Ortszeit** wechselt der Aushang auf dem Hof, etwa zu einem Blumenritt am See. Um 00:00 gilt noch der vorige Aushang. Bei geschlossener App erscheint der aktuelle Auftrag beim nächsten Öffnen. Keine nächtliche Benachrichtigung, keine Pflichtserie und kein Verlust bei verpassten Tagen. |
+| Tagesereignis | Jeden Tag um **00:01 Uhr Ortszeit** wechselt der Eintrag im Aufgabenbuch, etwa zu einem Blumenritt am See. Um 00:00 gilt noch der vorige Aushang. Bei geschlossener App erscheint der aktuelle Auftrag beim nächsten Öffnen. Keine nächtliche Benachrichtigung, keine Pflichtserie und kein Verlust bei verpassten Tagen. |
 | Ausbildung | Wähle am Pferd eine Lektion, etwa 15 Minuten Stangenarbeit. Dauer und Lernziel siehst du vor dem Start. Die Karte zeigt Restzeit und Enduhrzeit. Währenddessen kannst du dich um die Herde kümmern. Die Ausbildung läuft offline bei geschlossener App weiter. |
 
 Die App speichert je Lektion den Endzeitpunkt der Handyuhr und den Abschlussstatus. Beim Öffnen berechnet sie die Restzeit neu. Jede Lektion wird einmal gutgeschrieben, jeder Tagesauftrag höchstens einmal je lokalem Ereignisdatum. Der Wechsel um 00:01 unterbricht laufende Lektionen nicht. Es gibt keine bezahlte Beschleunigung.
@@ -37,7 +43,7 @@ Die App speichert je Lektion den Endzeitpunkt der Handyuhr und den Abschlussstat
 |---|---|
 | ![Maja und Fiete vor dem Stall](docs/Titelbildschirm.png) | ![Sieben Spieltage mit zwei Turnierterminen](docs/Spielwoche.png) |
 
-Nach der Wahl des ersten Pferdes öffnet sich der einfache Hof. Maja und Fiete bewegen sich in der Koppel. Es gibt zwei Boxen, grundlegendes Werkzeug und 150 HT. Jeder Ausbau wird auf der Wiese sichtbar. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
+Nach der Wahl des ersten Pferdes öffnet sich der einfache Hof. Maja und Fiete bewegen sich in der Koppel. Es gibt zwei Boxen, grundlegendes Werkzeug und 150 Taler. Jeder Ausbau wird auf der Wiese sichtbar. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
 
 Der [anklickbare Entwurf](docs/Titelbildschirm.html) zeigt einen Beispielhof und die Navigation durch eine Spielwoche. Er lässt sich lokal im Browser öffnen, wenn die Ordner docs und src nebeneinander liegen. Die Vorschau verändert keinen Spielstand.
 
@@ -49,7 +55,7 @@ Du öffnest den Stall. Maja tritt neugierig näher, senkt den Kopf und schlägt 
 
 Am dritten Tag steht im Kalender der erste Hufbeschlag an. In der Schmiede formst du das Eisen mit drei gut getimten Schlägen auf dem Amboss. Die Schmiedin übernimmt das Anpassen am Huf. Die nächsten 14 Spieltage gehören zur normalen Hufpflege. Das Intervall dient der Spielbalance.
 
-Beim ersten Spaziergang bleibt Maja vor der Holzbrücke stehen. Du kannst ihr Zeit geben, den flachen Weg durchs Wasser nehmen oder Fiete mitführen. Mit ihm wagt sie sich auf die Brücke. Am Abend klebt ein Foto der beiden im Stallbuch. Für den erfüllten Hofauftrag bekommst du genug Geld, um zwischen einer Selbsttränke und einem ersten Sparziel für den Reitplatz zu wählen.
+Beim ersten Spaziergang bleibt Maja vor der Holzbrücke stehen. Du kannst ihr Zeit geben, den flachen Weg durchs Wasser nehmen oder Fiete mitführen. Mit ihm wagt sie sich auf die Brücke. Im Stallbuch bleibt die gemeinsame Überquerung als Erinnerung. Für den erfüllten Hofauftrag bekommst du genug Geld, um zwischen einer Selbsttränke und einem ersten Sparziel für den Reitplatz zu wählen.
 
 Diese Szene verbindet Pflege, Persönlichkeit, Freundschaft und eine wirtschaftliche Entscheidung. Die Brücke ist eine Begegnung, die sich später mit anderen Pferden anders spielt.
 
@@ -106,20 +112,20 @@ Die Simulation kombiniert mehrere Hinweise. Ein einzelnes Ohrsignal ergibt keine
 
 Auf der Karte liegen Stall und Hofplatz in der Mitte. Links führt ein Weg zum Bach und zu den Weiden, rechts liegen Reitplatz und Werkstatt. Hinter der Scheune beginnt der Waldweg. Erweiterungen haben feste Bauflächen mit einer Vorschau. Zäune, Blumen, Schilder und Farben lassen sich frei gestalten.
 
-**Geld ist die einzige ausgebbare Ressource.** Futter, Ausstattung, Pferde, Bauarbeiten, Dienstleistungen und Löhne werden in Hoftalern (HT) bezahlt. Erfahrung und Vertrauen beschreiben das Pferd und lassen sich weder kaufen noch ausgeben. Kein Sammeln von Baumaterialien, keine zweite Währung.
+**Geld ist die einzige ausgebbare Ressource.** Futter, Ausstattung, Pferde, Bauarbeiten, Dienstleistungen und Löhne werden in Talern bezahlt. Erfahrung und Vertrauen beschreiben das Pferd und lassen sich weder kaufen noch ausgeben. Kein Sammeln von Baumaterialien, keine zweite Währung.
 
 | Beispielkauf | Kosten | Was sich im Alltag ändert |
 |---|---:|---|
-| Selbsttränke | 250 HT | Wasser wird automatisch nachgefüllt. Die Kontrolle bleibt im Tagesbericht. |
-| Reitplatz | 600 HT | Übungen zu Hause und eigene kleine Veranstaltungen werden möglich. |
-| Futterlager | 800 HT | Futterpläne lassen sich für die ganze Woche vorbereiten. |
-| Stallanbau mit Auslauf | 1.200 HT | Zwei weitere Plätze und eine zusätzliche Weidegruppe |
-| Stallhilfe | 55 HT pro Tag | Übernimmt Füttern und Ausmisten für bis zu vier Pferde. |
-| Trainerin | 80 HT pro Einsatztag | Führt mit bis zu zwei geeigneten Pferden eine geplante Einheit durch. |
+| Selbsttränke | 250 Taler | Wasser wird automatisch nachgefüllt. Die Kontrolle bleibt im Tagesbericht. |
+| Reitplatz | 600 Taler | Übungen zu Hause und eigene kleine Veranstaltungen werden möglich. |
+| Futterlager | 800 Taler | Futterpläne lassen sich für die ganze Woche vorbereiten. |
+| Stallanbau mit Auslauf | 1.200 Taler | Zwei weitere Plätze und eine zusätzliche Weidegruppe |
+| Stallhilfe | 55 Taler pro Tag | Übernimmt Füttern und Ausmisten für bis zu vier Pferde. |
+| Trainerin | 80 Taler pro Einsatztag | Führt mit bis zu zwei geeigneten Pferden eine geplante Einheit durch. |
 
 Im Dienstplan zieht die Spielerin Aufgaben auf ein Teammitglied oder wählt sie per Tipp aus. Eine Vorschau nennt Kapazität, Kosten und offene Arbeit. Bei fünf Pferden und einer Stallhilfe bleibt das fünfte sichtbar auf der eigenen Liste. Manuelles Übernehmen verhindert doppelte Arbeit. Auch bei voller Automatisierung kann die Spielerin jederzeit selbst pflegen.
 
-**Beispielrechnung mit vorläufigen Werten.** Bei 150 HT Startgeld, 160 HT für den ersten Hofauftrag und 20 HT Versorgung je Pferd bleiben am ersten Abend 270 HT. Nach dem Kauf der Tränke bleiben 20 HT. Ein wiederholbarer Hofauftrag bringt auch ohne Turnier täglich 160 HT. Bei vier Pferden und einer Stallhilfe bleiben davon täglich 25 HT übrig. Ab größeren Herden bieten geführte Ausritte weitere feste Einnahmen. Bei Geldmangel übernimmt der Hofverein die notwendige Versorgung direkt, ohne Schulden. Neue kostenpflichtige Dienste erfordern vorherige Deckung.
+**Beispielrechnung mit vorläufigen Werten.** Bei 150 Taler Startgeld, 160 Taler für den ersten Hofauftrag und 20 Taler Versorgung je Pferd bleiben am ersten Abend 270 Taler. Nach dem Kauf der Tränke bleiben 20 Taler. Ein wiederholbarer Hofauftrag bringt auch ohne Turnier täglich 160 Taler. Bei vier Pferden und einer Stallhilfe bleiben davon täglich 25 Taler übrig. Ab größeren Herden bieten geführte Ausritte weitere feste Einnahmen. Bei Geldmangel übernimmt der Hofverein die notwendige Versorgung direkt, ohne Schulden. Neue kostenpflichtige Dienste erfordern vorherige Deckung.
 
 ## Turniere und faire Gewinne
 
@@ -140,8 +146,8 @@ Die Beispiele sind frei wählbar. Fest sind nur die beiden Turniertage. Die näc
 Vor dem Start stehen Springen, Dressur und eine Kombination zur Auswahl. Die Spielerin wechselt mit seitlichen Wischgesten die Spur. Am Hindernis wischt sie aufwärts, zum Halten abwärts. Tippen bedeutet Schritt, kurzes Halten und Loslassen Trab. Der Zeitpunkt des Loslassens bestimmt die Timingpunkte. Die Lenkhilfe übernimmt auf Wunsch die Richtung.
 
 - Wie in 0.5.0 kommen 60 Punkte aus dem Ritt (24 für die Spur, 18 für die Hilfen, 18 für das Timing) und 40 aus der Vorbereitung (15 Pflege, 10 Vertrauen, 15 Ausbildung).
-- Für einen abgeschlossenen Lauf gibt es je nach Gesamtpunktzahl **einen** Betrag. Unter 60 Punkten sind es 60 HT, ab 60 sind es 120 HT, ab 75 sind es 200 HT und ab 90 sind es 300 HT.
-- Der Ergebnisbogen zeigt etwa „82 Punkte · 200 HT · Vor der Brücke früher in den Schritt wechseln“. Übungsrunden dürfen beliebig oft wiederholt werden. Pro Pferd ist höchstens ein gewerteter Start je Turniertag möglich.
+- Für einen abgeschlossenen Lauf gibt es je nach Gesamtpunktzahl **einen** Betrag. Unter 60 Punkten sind es 60 Taler, ab 60 sind es 120 Taler, ab 75 sind es 200 Taler und ab 90 sind es 300 Taler.
+- Der Ergebnisbogen zeigt etwa „82 Punkte · 200 Taler · Vor der Brücke früher in den Schritt wechseln“. Übungsrunden dürfen beliebig oft wiederholt werden. Pro Pferd ist höchstens ein gewerteter Start je Turniertag möglich.
 
 Keine In-App-Käufe, Werbung, Beutekisten, Wetten, Glücksräder, zufälligen Gewinne oder bezahlten Abkürzungen. Keine täglichen Anmeldepflichten, verfallenden Serien oder Nachteile durch Spielpausen. Alle Inhalte sind im Spiel erreichbar.
 
@@ -151,22 +157,22 @@ Keine In-App-Käufe, Werbung, Beutekisten, Wetten, Glücksräder, zufälligen Ge
 |---|---|---|
 | **1 · Aus Fehlern lernen** | Nach dem Ritt bietet „Tor 4 noch einmal“ genau die verpasste Stelle an. Die Spielerin kann sie langsam oder im Turniertempo üben. | Nach drei Versuchen kann sie erklären, ob Spur, Hilfe oder Zeitpunkt das Problem war. |
 | **2 · Pferde besser kennenlernen** | Im Stallbuch merkt sich Maja die erste ruhige Brückenquerung mit Fiete. Beim nächsten Besuch kann die Spielerin dieselbe Strecke allein versuchen. | Die Spielerin erkennt an Majas Verhalten eine Veränderung und kann ihre Entscheidung begründen. |
-| **3 · Abwechslung im Hofalltag** | Täglich zwischen zwei gleich bezahlten Aufträgen wählen, etwa „Weidegruppe versorgen“ oder „Ein Pferd für den Ausritt vorbereiten“. Nur der erste Abschluss zahlt 160 HT. Eine Variante bleibt auch mit kranken Pferden möglich. | In der ersten Woche werden beide Wege genutzt. Die Grundversorgung bleibt ohne Turnier finanzierbar. |
+| **3 · Abwechslung im Hofalltag** | Täglich zwischen zwei gleich bezahlten Aufträgen wählen, etwa „Weidegruppe versorgen“ oder „Ein Pferd für den Ausritt vorbereiten“. Nur der erste Abschluss zahlt 160 Taler. Eine Variante bleibt auch mit kranken Pferden möglich. | In der ersten Woche werden beide Wege genutzt. Die Grundversorgung bleibt ohne Turnier finanzierbar. |
 | **4 · Eigene Ziele setzen** | Auf der Bauvorschau „Dafür spare ich“ wählen. Abends zeigt der Hof, wie viel nach der Versorgung noch bis zur Selbsttränke oder zum Reitplatz fehlt. | Die Spielerin kann vor dem Kauf erklären, wie sich ihr nächster Morgen verändert. |
 
 Zuerst würde ich die gezielte Übung und die Brückengeschichte testen. Beide geben der Spielerin einen konkreten Grund, nach einem Turnier wieder Zeit mit demselben Pferd zu verbringen.
 
 ## Optik, Klang und Bedienung
 
-**Wie ein begehbares Bilderbuch.** Stilisiertes 3D mit glaubwürdigen Pferdeproportionen, weichen Schatten und handgemalten Oberflächen. Salbeigrüne Weiden, honigfarbenes Holz, cremeweiße Menüs und kleine korallenrote Akzente. Die Silhouetten der Pferde bleiben vor ruhigen Hintergründen klar erkennbar. Morgens liegt Nebel über dem Bach, abends leuchten die Stallfenster.
+**Wie ein begehbares Bilderbuch.** Illustrierte 2D-Szenen mit glaubwürdigen Pferdeproportionen, weichen Schatten und handgemalten Oberflächen. Salbeigrüne Weiden, honigfarbenes Holz, cremeweiße Menüs und kleine korallenrote Akzente. Die Silhouetten der Pferde bleiben vor ruhigen Hintergründen klar erkennbar. Morgens liegt Nebel über dem Bach, abends leuchten die Stallfenster.
 
 Das wichtigste Grafikbudget fließt in die Pferde. Hufe setzen passend zum Gang auf, das Gewicht verlagert sich beim Anhalten, Ohren folgen Geräuschen und Mähnen bewegen sich im Wind. Auf Holz klingt Fietes Schritt anders als auf Sand. Musik lässt sich getrennt von Natur- und Tiergeräuschen regeln.
 
 | Ansicht | Bild und Bedienung |
 |---|---|
-| Hof | Schräge Übersicht, mit Ziehen verschieben und per Mausrad oder zwei Fingern zoomen. Oben stehen Tageszeit und Geld, unten Hofkarte, Herde, Team und Stallbuch. |
-| Pferd | Große Nahansicht mit höchstens drei direkten Aktionen. Werkzeug wählen und mit Maus oder Finger über die Stelle streichen. Ein Umriss zeigt die nächste Stelle. |
-| Reiten | Ruhige Kamera leicht über dem Pferderücken. Pfeiltasten oder große Bildschirmtasten für Richtung, Gangart und Halt. Optionaler Lenkassistent. |
+| Hof | Animierte Koppel, Zufahrtsweg und Bauplätze. Oben stehen Tag, Taler, Aufgabenbuch, Stallbuch und Mond. |
+| Pferd | Bewegte Stallansicht mit sechs Pflegeaktionen. Werkzeug wählen und mit Maus oder Finger über die Stelle streichen. Ein Umriss zeigt die nächste Stelle. |
+| Reiten | Pferd, Weg und Halt über Bildkarten wählen. Im Turnier mit Wischgesten lenken und springen, tippen oder halten für die Gangart. Optionale Lenkhilfe. |
 | Ausbau | Gebäude vor dem Kauf direkt auf dem Hof betrachten. Vorher und nachher stehen Kosten, Plätze und eingesparte Aufgaben nebeneinander. |
 
 Kurze deutsche Sätze, skalierbare Schrift, Symbole mit Text und eine Option für reduzierte Kamerabewegung. Keine Information hängt allein von Farbe oder Ton ab. Automatisches Speichern nach wichtigen Entscheidungen und ein separater Tagesanfang zum Wiederholen.

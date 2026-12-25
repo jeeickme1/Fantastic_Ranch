@@ -27,7 +27,7 @@ function watch() {
   ${horses.map((x, i) => '<button class="walker" aria-label="' + x.name + '" onclick="inspectHorse(' + i + ')">' + figure(x.id) + '</button>').join('')}
   <button class="circle" id="freeze" aria-label="Bewegung anhalten">${icon('pause')}</button></div>
   <div id="notice"></div>
-  ${earned(s) && !s.job ? btn('Hofauftrag · 160 HT abholen', 'collect()', 'primary') : ''}
+  ${earned(s) && !s.job ? btn('Hofauftrag · 160 Taler abholen', 'collect()', 'primary') : ''}
   ${btn('Zum Stall', "go('Stall')", 'secondary')}`,
     true,
   )

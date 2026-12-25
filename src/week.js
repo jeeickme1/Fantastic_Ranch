@@ -13,7 +13,7 @@ function titleScreen() {
     <p>${exists ? weekday(s.day) + ' · Tag ' + s.day + ' · ' + cupHint(s.day) : 'Maja und Fiete warten auf dich!'}</p>
     ${exists ? btn('Weiterspielen', "go('Hof')", 'primary') : ''}
     ${btn('Neues Spiel', exists ? 'askNew()' : 'pickFirst()', exists ? 'soft' : 'primary')}
-    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div><small class="version">v0.9.0</small></div>`
+    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div><small class="version">v0.10.0</small></div>`
 }
 function fresh(index = 0) {
   discipline = 0
@@ -38,11 +38,11 @@ function helpGame() {
   modal(
     'Deine erste Woche',
     `<h3>Montag · Ankommen</h3>
-    <p>Wähle Maja oder Fiete. Auf dem Hof findest du dein Reitprofil, die Sattelkammer und das Tagesereignis. Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
-    <h3>Dienstag · Üben</h3><p>Unter Ausritt bietet die Reitschule Rhythmusübungen und Ausbildung nach der Handyuhr an. Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke kostenlos ausprobieren.</p>
+    <p>Wähle Maja oder Fiete. Taler verdienst du im Spiel. Hier kannst du kein echtes Geld ausgeben. Das Klemmbrett zeigt alle Aufträge und das Tagesereignis. Tippe auf das Ausrufezeichen am Stall, um zu sehen, wer dich braucht. Besucher auf dem Weg kannst du begrüßen. Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
+    <h3>Dienstag · Üben</h3><p>Unter Ausritt bietet die Reitschule Rhythmusübungen und Ausbildung nach der Handyuhr an. Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke für 0 Taler ausprobieren.</p>
     <h3>Mittwoch und Samstag · Cup</h3><p>Wische seitwärts zur richtigen Spur. Im grünen Feld wischst du zum Springen nach oben, zum Halten nach unten. Tippe für Schritt oder halte für Trab. Pflege, Vertrauen und Training zählen mit.</p>
     <h3>Groß werden</h3><p>Unter Hof → Pferdemarkt findest du Flora mit Pip und den Senior Bruno. Tippe im Stall auf das Alter für die Chronik. Ein Jahr dauert 28 Spieltage. Im Kalender kannst du das Älterwerden pausieren.</p>
-    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Du beendest den Hoftag selbst. Nur die Reitschule und der Aushang um 00:01 Uhr richten sich nach der Handyuhr.</p>` +
+    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Du beendest den Hoftag selbst. Nur die Reitschule und das Tagesereignis um 00:01 Uhr richten sich nach der Handyuhr.</p>` +
       btn('Verstanden', 'closeSheet()', 'primary'),
   )
 }
@@ -104,7 +104,7 @@ function savings() {
   const available = Math.max(0, s.money - daily)
   const issue = market ? placeIssue(id) : buildIssue(id)
   return `<article><h3>${icon('target')} ${name}</h3>${progress(Math.min(100, (available / price) * 100))}
- <p>Mit ${daily} HT Reserve für Versorgung und geplante Löhne fehlen noch ${Math.max(0, price + daily - s.money)} HT.</p>
+ <p>Mit ${daily} Taler Reserve für Versorgung und geplante Löhne fehlen noch ${Math.max(0, price + daily - s.money)} Taler.</p>
  ${market ? '<small>' + places(id) + ' von ' + (capacity(s) - s.herd.length) + ' freien Plätzen benötigt</small>' : ''}
  <p>${issue || (available >= price ? 'Ziel erreicht!' : '')}</p>
  ${btn('Vorschau', 'preview(' + Number(market) + ',' + id + ')', 'secondary')}</article>`
@@ -138,13 +138,14 @@ function marketPreview(i) {
   const p = profiles[i],
     amount = p[4],
     free = capacity(s) - s.herd.length
-  const issue = placeIssue(i) || (amount > s.money ? 'Dir fehlen ' + (amount - s.money) + ' HT.' : '')
+  const issue =
+    placeIssue(i) || (amount > s.money ? 'Dir fehlen ' + (amount - s.money) + ' Taler.' : '')
   modal(
     offerName(i),
     (i === 5 ? familyPic() : '<div class="portrait">' + horsePic(horse(i)) + '</div>') +
       `<h3>${p[2]} · ${p[3]} Jahre</h3><p>${p[5]} Training ${horse(i).skill}%.</p>
  ${i === 5 ? '<p>Pip · Appaloosa mit weißem Stern. In sieben Spieltagen ist Geburtstag, sofern die Alterung läuft.</p>' : ''}
- <article>Plätze · ${places(i)} benötigt, ${free} frei<br>Künftig · ${fee(s) + 20 * places(i)} HT Versorgung pro Tag und bis zu ${payroll()} HT Lohn<br>Nach dem Kauf · ${s.money - amount} HT</article>` +
+ <article>Plätze · ${places(i)} benötigt, ${free} frei<br>Künftig · ${fee(s) + 20 * places(i)} Taler Versorgung pro Tag und bis zu ${payroll()} Taler Lohn<br>Nach dem Kauf · ${s.money - amount} Taler</article>` +
       (issue ? '<p class="warn">' + issue + '</p>' : '') +
       btn(
         s.horseGoal === i ? 'Sparziel entfernen' : 'Dafür spare ich',
@@ -158,14 +159,14 @@ function team() {
   const plan = groups(s)
   modal(
     'Dein Hofteam',
-    `<h3>${cost(s.money)} HT · Tag ${s.day}</h3>
-  <p>Ein Einsatz gilt für heute. Der Tagesplan startet ab morgen automatisch, solange das Geld reicht. Die Stallhilfe beginnt zuerst.</p>
+    `<h3>${cost(s.money)} · Tag ${s.day}</h3>
+  <p>Ein Einsatz gilt für heute. Der Tagesplan startet ab morgen automatisch, solange die Taler reichen. Die Stallhilfe beginnt zuerst.</p>
   ${Object.entries(roles)
     .map(([k, r]) => {
       const assigned = roster(s, k)
       const done = s.services?.includes(k)
       const open = s.herd.filter((x) => !x.care[0] || !x.care[4])
-      return `<article><h3>${r.name} · ${r.salary} HT</h3><p>${k === 'helper' ? 'Füttern und Ausmisten für bis zu vier Pferde.' : 'Bis zu zwei gesunde erwachsene Sportpferde, inklusive Futter, Wasser und Hufkontrolle. +12 Training, −25 Energie.'}</p>
+      return `<article><h3>${r.name} · ${r.salary} Taler</h3><p>${k === 'helper' ? 'Füttern und Ausmisten für bis zu vier Pferde.' : 'Bis zu zwei gesunde erwachsene Sportpferde, inklusive Futter, Wasser und Hufkontrolle. +12 Training, −25 Energie.'}</p>
     <label>Vorrang <select onchange="priority('${k}',this.value)">${s.herd.map((x) => '<option value="' + x.id + '" ' + (x.id === s[k + 'First'] ? 'selected' : '') + '>' + x.name + '</option>').join('')}</select></label>
     <p>${done ? 'Heute erledigt.' : assigned.length ? 'Heute für ' + assigned.map((x) => x.name).join(', ') : 'Keine offenen Aufgaben.'}</p>
     ${
@@ -178,7 +179,7 @@ function team() {
           '</small>'
         : ''
     }
-    ${btn(done ? 'Heute erledigt' : 'Heute einsetzen · ' + r.salary + ' HT', "hire('" + k + "')", 'primary', done || !assigned.length || s.money < r.salary)}
+    ${btn(done ? 'Heute erledigt' : 'Heute einsetzen · ' + r.salary + ' Taler', "hire('" + k + "')", 'primary', done || !assigned.length || s.money < r.salary)}
     ${togglePlan(k, 'Täglich buchen')}</article>`
     })
     .join('')}
@@ -243,10 +244,4 @@ function setPair(...ids) {
   s.pair = ids
   save()
   team()
-}
-function tour() {
-  if (guide(s, h)) {
-    go('Ausritt')
-    toast('Gäste begeistert · +90 HT')
-  }
 }

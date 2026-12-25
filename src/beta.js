@@ -34,25 +34,52 @@ function improve(i, n) {
 }
 function portrait(r) {
   const [skin, hair, helmet, shirt] = colors(r)
+  const outline = '#472330'
+  const eyes = [49, 73]
+    .map(
+      (x, i) => `<g transform="translate(${x} 54) scale(${i ? -1 : 1} 1)">
+ <path d="M-9 -6Q-3 -12 6 -7Q-2 -10 -9 -6" fill="${hair}"/>
+ <path d="M-8 -1Q-1 -8 6 1Q1 8 -6 4Z" fill="#fffdf3"/>
+ <ellipse rx="4.8" ry="5.6" fill="#382135"/>
+ <path d="M-4 0Q0 6 4 0Q3 9 -3 4Z" fill="#a26235"/>
+ <circle r="2" cx="${i ? 2 : -2}" cy="-2" fill="white"/><circle r=".9" cy="3" cx="2" fill="#ffdd89"/>
+ <path d="M-12 -4Q-9 -2 -5 -5Q2 -9 7 2Q0 -7 -8 0Z" fill="${outline}"/>
+ <ellipse cy="9" rx="8" ry="3.6" fill="#ee5254" opacity=".29"/>
+ <path d="M-5 8h1m2 2h1m1-3h1" stroke="#a74932" opacity=".6" stroke-linecap="round"/>
+ </g>`,
+    )
+    .join('')
   return `<svg viewBox="0 0 120 120" aria-hidden="true">
- <circle cx="60" cy="60" r="59" fill="#ffdfa1"/>
- <path fill="${hair}" d="M29 52Q27 29 60 24T91 52L91 ${[84, 60, 101][r.hair]}H29Z"/>
- <path fill="${shirt}" d="M13 100Q18 78 60 78T107 100Q62 138 13 100"/>
- <path fill="white" d="M43 79L60 100L77 79"/>
- <path fill="${skin}" d="M51 70V82Q60 92 69 82V70"/>
- <ellipse cx="60" cy="52" rx="28" ry="29" fill="${skin}"/>
- <path fill="${hair}" d="M29 58Q23 19 57 21T91 61L72 37Q64 48 48 48L54 40Q45 50 29 58"/>
- ${[47, 73].map((x) => `<ellipse cx="${x}" cy="56" rx="3.7" ry="5" fill="#352232"/><circle cx="${x + 1}" cy="54" r="1.5" fill="white"/><ellipse cx="${x}" cy="65" rx="6" ry="3" fill="#ee5866" opacity=".36"/>`).join('')}
- <path stroke="#953837" stroke-width="2.4" d="M54 68Q60 74 66 68" fill="none" stroke-linecap="round"/>
- <path fill="${helmet}" d="M24 42Q28 5 60 5T96 42Q59 32 24 42"/>
- <path fill="#ffffff38" d="M33 31Q39 9 61 10Q46 16 45 29"/>
- <path d="M21 43Q60 27 99 43" stroke="#382333" stroke-width="6" fill="none" stroke-linecap="round"/>
- ${r.hair === 0 ? `<path fill="${hair}" d="M84 55Q108 63 94 82T111 98Q79 110 84 80Z"/>` : ''}
- </svg>`
+ <circle cx="60" cy="60" r="59" fill="#ffde9e"/>
+ <g transform="rotate(-5 60 60)" stroke-linejoin="round">
+ <path class="locks" fill="${hair}" stroke="${outline}" d="${
+   [
+     'M43 40C7 27 25 72 7 71Q14 74 22 68Q22 85 12 86Q41 90 38 60L53 42',
+     'M34 38L29 69L38 64L39 72L55 52L83 67L91 61L86 35Z',
+     'M35 32C19 50 38 66 13 83Q24 82 26 79L19 93Q59 88 60 65Q74 99 108 88Q90 76 94 59Q96 33 73 24Z',
+   ][r.hair]
+ }"/>
+ <path d="M17 99Q19 88 43 84L51 78L68 78L78 84Q99 86 103 99Q61 139 17 99" fill="${shirt}" stroke="${outline}"/>
+ <path d="M51 71L50 84L62 99L71 84L69 70" fill="${skin}"/>
+ <path d="M51 75L69 73L70 79L53 84Z" fill="#84232c" opacity=".27"/>
+ <path d="M43 83L62 99L75 81L81 85L69 102L62 99L55 104L38 86" fill="ivory"/>
+ <path d="M62 99V118M23 95Q25 89 36 88" stroke="#fff" opacity=".7" stroke-width="2" fill="none"/>
+ <path d="M34 50C21 40 27 65 36 62Q44 77 61 80Q75 79 85 62C95 62 96 44 87 49Q86 21 59 22Q34 25 34 50" fill="${skin}" stroke="#703932" stroke-width="1.3"/>
+ <path fill="#8d3526" opacity=".2" d="M36 58Q34 42 39 34H86L84 47L71 39L52 46L55 41L42 46Z"/>
+ ${eyes}
+ <path d="M61 56l-1 6 3 .3" stroke="#9e5341" fill="none" stroke-linecap="round"/>
+ <path d="M53 67Q61 70 70 66Q62 79 53 67" fill="#923236"/><path d="M55 68Q61 70 68 67Q62 73 55 68" fill="white"/>
+ <path d="M33 53L29 36Q59 3 92 37L85 59L81 43L68 34Q66 40 47 44L54 37Q36 43 37 58" fill="${hair}" stroke="${outline}" stroke-width="1.1"/>
+ <path d="M38 40L50 34L43 40M54 41L64 32L59 39M74 34L84 39L82 42" fill="#ffdb85" opacity=".55"/>
+ <path fill="${helmet}" stroke="${outline}" stroke-width="1.6" d="M26 41C24 -6 96 -9 94 41Q59 29 26 41"/>
+ <path fill="#fff" opacity=".33" d="M34 29Q39 9 60 10Q46 15 44 27"/>
+ <path d="M60 7Q63 20 62 30M29 36Q62 22 91 35" fill="none" stroke="#ffd679" stroke-width="2"/>
+ <path fill="#342739" d="M24 42Q59 19 100 41Q81 36 61 36Q39 38 24 42"/>
+ <path fill="#ffe090" d="M62 13L64 19L70 21L64 23L62 29L60 23L54 21L60 19Z"/>
+ </g></svg>`
 }
 function hub() {
   return `<div class="hub">${btn(portrait(rider()) + 'Reitprofil', 'profile()') + btn(icon('ribbon') + 'Sattelkammer', 'tack()')}</div>
- ${btn(icon('sun') + '<span class="dailyTitle">' + dailyTitle() + '</span>', 'daily()', 'board')}
  <small class="countdowns">${clocks()}</small>`
 }
 let draft
@@ -126,7 +153,7 @@ function tack() {
   outfit = [...(h.gear || [0, 0, 0])]
   modal(
     'Sattelkammer',
-    `<div class="row">${circle('chevron-left', 'changeModel(-1)', 'Vorheriges Pferd')}<h3>${h.name} · ${cost(s.money)} HT</h3>${circle('chevron-right', 'changeModel(1)', 'Nächstes Pferd')}</div><div id="dress"></div><div id="choices"></div>`,
+    `<div class="row">${circle('chevron-left', 'changeModel(-1)', 'Vorheriges Pferd')}<h3>${h.name} · ${cost(s.money)}</h3>${circle('chevron-right', 'changeModel(1)', 'Nächstes Pferd')}</div><div id="dress"></div><div id="choices"></div>`,
   )
   dress()
 }
@@ -144,10 +171,10 @@ function dress() {
     outfits
       .map(
         ([name, ...items], i) =>
-          `<b>${name}</b><div class="events">${items.map(([label, price], j) => btn(label + (price && !h.owned?.includes(i + '-' + j) ? ' · ' + price : ''), 'outfit[' + i + ']=' + j + ';dress()', outfit[i] === j ? 'selected' : '')).join('')}</div>`,
+          `<b>${name}</b><div class="events">${items.map(([label, price], j) => btn(label + (price && !h.owned?.includes(i + '-' + j) ? ' · ' + price + ' Taler' : ''), 'outfit[' + i + ']=' + j + ';dress()', outfit[i] === j ? 'selected' : '')).join('')}</div>`,
       )
       .join('') +
-    btn('Anlegen · ' + total + ' HT', 'equip()', 'primary', total > s.money) +
+    btn('Anlegen · ' + total + ' Taler', 'equip()', 'primary', total > s.money) +
     '<small>Festpreise pro Pferd · Im Turnier sichtbar. Keine Zusatzpunkte.</small>'
 }
 function equip() {
@@ -156,7 +183,7 @@ function equip() {
   s.money -= amount
   h.gear = [...outfit]
   h.owned = [...new Set([...(h.owned || []), ...outfit.map((n, i) => i + '-' + n)])]
-  if (amount) log(s, h.name + ' · Sattelkammer −' + amount + ' HT')
+  if (amount) log(s, h.name + ' · Sattelkammer −' + amount + ' Taler')
   closeSheet()
   toast('Gespeichert für ' + h.name)
 }
@@ -175,13 +202,24 @@ function racingTeam() {
  </g>`,
    )
    .join('')}
- <path fill="${shirt}" stroke="#342733" stroke-width="2" d="M23 45Q50 32 77 45L85 82L73 91L65 67L71 98H29L35 67L27 91L15 82Z"/>
- <path fill="#ffffff49" d="M27 48Q50 39 73 48L69 56Q50 49 31 56"/>
- <circle cx="50" cy="27" r="18" fill="${skin}"/>
- <path fill="${hair}" d="M32 22H68Q71 46 50 46Q28 45 32 22"/>
- <path fill="${helmet}" stroke="#332331" stroke-width="2" d="M30 27C25 -7 75 -7 70 27Z"/>
- <path d="M33 20Q35 6 50 6L43 19Z" fill="white" opacity=".32"/>
- <path fill="${hair}" d="${['M44 35Q62 37 58 47Q47 67 62 81Q40 77 43 58Z', 'M37 33H63L59 44L40 42Z', 'M36 31H64L70 68Q49 76 31 68Z'][r.hair]}"/>
+ <g class="seat">
+ <path d="M36 39Q50 34 64 39C77 39 81 49 83 63L86 77L78 86L68 60L65 73L73 93Q52 106 26 93L35 73L31 60L23 86L14 76L18 57Q21 39 36 39" fill="${shirt}" stroke="#402633" stroke-width="1.6"/>
+ <path d="M18 72Q23 50 29 46L24 69L30 71L24 80M75 48L78 69L83 72Q81 57 75 48M34 76L47 79L35 80L64 86L30 86" fill="white" opacity=".27"/>
+ <path d="M31 58L40 74L28 92L30 81L35 73M68 57L60 75L72 93L65 74M39 64L58 76L40 70" opacity=".32" fill="#281231"/>
+ <path fill="#ffdb9a" d="M22 48Q50 54 78 48L79 51Q50 58 21 51M30 85Q50 90 70 85V88Q50 93 30 88"/>
+ <g fill="#382633"><path d="M14 74L24 77L21 88Q12 90 14 74M86 74L76 77L79 88Q88 90 86 74"/></g>
+ <path d="M17 81Q15 54 26 46M83 81Q85 54 74 46" fill="none" stroke="${leather}" stroke-width="2"/>
+ <path fill="#fff6da" d="M36 36H64L62 43Q50 49 38 43"/>
+ <path fill="${skin}" d="M41 30H59L58 42H42Z"/>
+ <path fill="${hair}" stroke="#392335" d="M34 19H66Q68 43 49 39Q31 39 34 19"/>
+ <path fill="${helmet}" stroke="#332331" stroke-width="1.5" d="M32 24C30 -5 70 -5 68 24Q49 30 32 24"/>
+ <path fill="#ffffff75" d="M35 19Q39 3 52 5Q42 8 41 18"/>
+ <path d="M33 21Q50 28 67 21" fill="none" stroke="#ffd67a" stroke-width="2"/>
+ <g class="locks">
+ <path fill="${hair}" stroke="#452231" d="${['M44 34C19 57 57 61 32 78Q41 78 45 70Q47 75 43 80C69 59 45 55 55 35Z', 'M36 30L39 40L42 37L50 42L60 37L62 39L65 30', 'M35 27C27 53 43 48 24 68Q30 69 36 65L34 73Q62 81 74 65Q63 62 65 27Z'][r.hair]}"/>
+ ${r.hair !== 1 ? '<path d="M44 41Q37 45 45 55T42 71M49 42Q43 51 51 62" fill="none" stroke="#ffd897" opacity=".42" stroke-width="2"/>' : ''}
+ </g>
+ ${!r.hair ? '<path d="M43 34L56 35" stroke="#ffd583" stroke-width="4"/>' : ''}</g>
  <path fill="#f3dcc3" stroke="#43291e" d="M31 85L69 85Q89 92 88 122L70 127L50 99L30 127L12 122Q11 92 31 85Z"/>
  <path fill="#322539" d="M13 111L27 115L20 146H4ZM87 111L73 115L80 146H96Z"/>
  <path fill="${pad}" stroke="#fff1be" stroke-width="3" d="M25 92H75L84 127H16Z"/>
@@ -317,7 +355,7 @@ function eventDay(now = new Date()) {
 }
 function dailyTitle() {
   const day = eventDay()
-  return 'Heute · ' + events[day % 7][0] + (s.eventPaid >= day ? ' ✓' : ' · 40 HT')
+  return 'Heute · ' + events[day % 7][0] + (s.eventPaid >= day ? ' · 40 Taler ✓' : ' · 40 Taler')
 }
 function daily() {
   const day = eventDay(),
@@ -326,7 +364,7 @@ function daily() {
     name,
     `<div id="daily" data-day="${day}"><img class="vista" alt="" src="art/${['bach', 'wiese', 'event1', 'stall', 'event0', 'wiese', 'ranch'][day % 7]}.webp">
  <small>Tagesereignis · Wechsel um 00:01 Uhr Handyzeit</small>
- ${s.eventPaid >= day ? '<p>Für heute geschafft!</p>' : '<p>' + question + '</p>' + [a, b].map((answer, i) => btn(answer, 'answerEvent(' + day + ',' + i + ')', 'secondary')).join('') + '<small>Belohnung · 40 HT</small>'}</div>`,
+ ${s.eventPaid >= day ? '<p>Für heute geschafft!</p>' : '<p>' + question + '</p>' + [a, b].map((answer, i) => btn(answer, 'answerEvent(' + day + ',' + i + ')', 'secondary')).join('') + '<small>Belohnung · 40 Taler</small>'}</div>`,
   )
 }
 function answerEvent(day, i) {
@@ -334,9 +372,9 @@ function answerEvent(day, i) {
   if (events[day % 7][4] !== i) return toast('Was ist für euch beide sicherer?')
   s.eventPaid = day
   s.money += 40
-  log(s, events[day % 7][0] + ' · +40 HT')
+  log(s, events[day % 7][0] + ' · +40 Taler')
   closeSheet()
-  toast('Gut aufgepasst! +40 HT')
+  toast('Gut aufgepasst! +40 Taler')
 }
 function refreshTime() {
   if (!s.herd.some((x) => x.study) && !$('.dailyTitle') && !$('#daily')) return
@@ -367,7 +405,7 @@ function rhythm(slow = false) {
     'Im Takt',
     `<p>Tippe sechsmal im Takt der Hufe, sobald sich die beiden Kreise treffen. Mit Maus oder Leertaste geht es auch.</p>
  <button class="beat" aria-label="Takt treffen"><i></i><b>Bereit?</b></button>
- <p class="center" id="beatStatus">Sechs Schläge · Kostenlos</p>
+ <p class="center" id="beatStatus">Sechs Schläge · 0 Taler</p>
  ${btn(slow ? 'Normaltempo' : 'Langsam üben', 'rhythm(' + !slow + ')', 'secondary')}${btn('Start', 'playBeat(' + slow + ')', 'primary startBeat')}`,
   )
 }

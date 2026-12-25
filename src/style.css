@@ -71,7 +71,7 @@ button {
   touch-action: manipulation;
   padding: 5px;
 }
-button:active:not(:disabled) {
+button:active:not(:disabled):not(.arrival) {
   filter: brightness(0.91);
   transform: scale(0.97);
 }
@@ -139,8 +139,7 @@ header,
   flex: 1;
 }
 .pill,
-.circle,
-.quest {
+.circle {
   background: #fffaed;
   box-shadow:
     0 3px 0 #80583142,
@@ -217,26 +216,6 @@ header,
 .stage > .circle + .circle {
   left: auto;
   right: 3%;
-}
-.quest {
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  translate: -50% 0;
-  white-space: nowrap;
-  z-index: 2;
-  border-radius: 25px;
-  padding: 5px 13px;
-  color: #754619;
-  background: #fff0bd;
-  border-color: #fff9dc;
-  font-size: 14px;
-}
-.quest svg:first-child {
-  color: #a46b24;
-}
-.quest svg:last-child {
-  width: 16px;
 }
 .float {
   position: absolute;
@@ -673,22 +652,12 @@ article svg,
   small {
     font-size: 11px;
   }
-  .quest {
-    font-size: 13px;
-  }
   .care button {
     font-size: 12px;
   }
 }
 .stage {
   isolation: auto;
-}
-.quest {
-  transform: translateX(-50%);
-  translate: none;
-}
-.quest:active:not(:disabled) {
-  transform: translateX(-50%) scale(0.97);
 }
 .scroll {
   scroll-padding-top: 82px;
@@ -1438,9 +1407,6 @@ details summary {
 .stage .phase1 {
   max-width: 83%;
 }
-.stage > .quest {
-  bottom: -10px;
-}
 
 @container (max-height:360px) {
   .stage .pony {
@@ -1448,9 +1414,6 @@ details summary {
   }
   .stage > .circle {
     top: 36%;
-  }
-  .stage > .quest {
-    min-height: 36px;
   }
 }
 @media (max-height: 620px) {
@@ -1495,8 +1458,7 @@ details summary {
   width: 100%;
   font-size: 14px;
 }
-.hub button,
-.board {
+.hub button {
   font-size: clamp(12px, 3.8vw, 16px);
   font-weight: bold;
   background: #e3efdf;
@@ -1506,12 +1468,6 @@ details summary {
 .hub svg {
   height: 32px;
   width: 32px;
-}
-.board {
-  width: 100%;
-  background: #ffe5a7;
-  color: #85421a;
-  box-shadow: 0 2px #edc17a;
 }
 .countdowns:not(:empty) {
   padding: 9px;
@@ -1635,3 +1591,387 @@ main[inert] .course * {
 #overlay:has(.wide) {
   backdrop-filter: none;
 }
+/* The wallet and clipboard share the same task book. */
+.top {
+  gap: 5px;
+  padding-inline: 3%;
+}
+.top .pill {
+  padding: 3px 9px;
+  white-space: nowrap;
+  font-size: clamp(12px, 3.8vw, 16px);
+  min-width: 0;
+}
+.wallet {
+  line-height: 1;
+}
+.wallet small {
+  font-size: 11px;
+}
+.jobs {
+  position: relative;
+  background: #ffedbb;
+}
+.jobs em {
+  right: -5px;
+  top: -5px;
+}
+@media (max-width: 365px) {
+  .top {
+    padding-inline: 1.5%;
+    gap: 3px;
+  }
+  .top .pill {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .top .push {
+    display: none;
+  }
+}
+.taskRow,
+.greeting,
+.chores {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  gap: 12px;
+  background: #fffef8;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 3px #e9d8b8;
+}
+.taskRow {
+  font-weight: bold;
+  color: var(--leaf);
+}
+.taskRow > span {
+  flex: 1;
+}
+.taskRow small {
+  font-weight: 600;
+  margin-top: 3px;
+}
+.complete {
+  background: #e2f2da;
+}
+.chores img {
+  width: 24%;
+}
+.chores button {
+  padding: 6px 9px;
+  margin: 2px;
+  background: #ffeac4;
+  font-size: 14px;
+}
+.alertCare {
+  position: absolute;
+  left: 34%;
+  top: 24%;
+  width: 44px;
+  padding: 0;
+}
+.alertCare b {
+  color: white;
+  background: #c73249;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 2px 6px #64331c99;
+  font-size: 19px;
+}
+.arrival {
+  position: absolute;
+  top: 39%;
+  left: 7%;
+  width: 50px;
+  transform: translate(-50%, -66%);
+  flex-direction: column;
+  gap: 0;
+  animation: approach 5s ease-out both;
+  z-index: 1;
+}
+.arrival b {
+  background: #fff4d2;
+  padding: 2px 6px;
+  color: #79391d;
+  box-shadow: 0 2px 5px #45210d88;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.walkerBody {
+  display: block;
+  position: relative;
+  width: 24px;
+  height: 56px;
+  filter: drop-shadow(0 2px 1px #46291088);
+}
+.walkerBody:before {
+  content: '';
+  position: absolute;
+  inset: 19px 2px 17px;
+  border-radius: 40% 40% 20% 20%;
+  background: var(--coat);
+}
+.walkerBody i {
+  position: absolute;
+  background: linear-gradient(#313555 55%, #442215 55%);
+  height: 18px;
+  width: 7px;
+  top: 36px;
+  left: 4px;
+  border-radius: 3px;
+  transform-origin: top;
+  animation: walkIn 0.38s alternate 13;
+}
+.walkerBody i + i {
+  left: 13px;
+  animation-direction: alternate-reverse;
+}
+.walkerBody svg {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  left: -5px;
+  top: -4px;
+}
+.walkerBody svg > circle {
+  display: none;
+}
+@keyframes walkIn {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+@keyframes approach {
+  0% {
+    left: 14%;
+    top: 21%;
+    transform: translate(-50%, -66%) scale(0.35);
+  }
+  28% {
+    left: 7%;
+    top: 24%;
+  }
+  53% {
+    left: 9%;
+    top: 27%;
+  }
+  74% {
+    left: 3%;
+    top: 31%;
+  }
+  100% {
+    left: 7%;
+    top: 39%;
+    transform: translate(-50%, -66%);
+  }
+}
+.greeting,
+.booking {
+  background: #ffefd2;
+  color: var(--ink);
+}
+.greeting svg {
+  width: 76px;
+  height: 76px;
+}
+.booking svg:first-child {
+  width: 54px;
+  height: 54px;
+}
+.booking {
+  padding: 7px 10px;
+}
+.mounts {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 6px 1px;
+  scroll-snap-type: x proximity;
+}
+.mounts button {
+  flex-direction: column;
+  gap: 0;
+  flex: 0 0 calc(50% - 5px);
+  position: relative;
+  background: #fffef7;
+  border: 2px solid #e8d8b8;
+  scroll-snap-align: start;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mounts img {
+  height: clamp(66px, 11vh, 116px);
+  width: 95%;
+  object-fit: contain;
+}
+.mounts .chosen {
+  background: #e2f2da;
+  border-color: var(--leaf);
+  color: var(--leaf);
+}
+.chosen:after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: white;
+  background: var(--leaf);
+  width: 20px;
+  border-radius: 50%;
+}
+.routes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+.routes button {
+  padding: 0 0 8px;
+  overflow: hidden;
+  gap: 4px;
+  font-size: clamp(12px, 3.6vw, 16px);
+  justify-content: flex-start;
+  box-shadow: 0 3px #e6d6b7;
+}
+.routes img {
+  border-radius: 0;
+  height: clamp(57px, 10vh, 120px);
+}
+.routes svg {
+  width: 15px;
+  height: 16px;
+}
+.routes small,
+.routes span {
+  font-size: clamp(10px, 2.95vw, 13px);
+  padding: 0 2px;
+}
+.routes span {
+  color: var(--leaf);
+}
+.notice {
+  background: #ffefcd;
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.Ausritt {
+  height: clamp(126px, 18vh, 187px);
+}
+.Ausritt + .content {
+  padding: 2px 4% 32px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrival,
+  .walkerBody i {
+    animation: none;
+  }
+}
+.rideFace {
+  margin-left: auto;
+  padding: 0;
+}
+.rideFace svg {
+  height: 60px;
+  width: 60px;
+  filter: drop-shadow(0 1px 3px #20130c99);
+}
+.locks {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: swish 2.8s ease-in-out infinite alternate;
+}
+.seat .locks {
+  animation-duration: 0.74s;
+}
+.Ausritt {
+  padding-block: 8px;
+}
+.Ausritt + .content .center {
+  margin: 5px 0;
+}
+.Ausritt + .content .primary {
+  margin: 6px 0;
+}
+.mounts img {
+  height: clamp(64px, 9vh, 94px);
+}
+.routes img {
+  height: clamp(55px, 8vh, 100px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .locks {
+    animation: none;
+  }
+}
+
+.mounts.many button {
+  flex-basis: 44%;
+}
+.mounts.many {
+  scrollbar-color: #77a99c #e9dcc3;
+}
+.routes button:disabled {
+  opacity: 1;
+  color: #725446;
+  background: #f8eedf;
+}
+.routes button:disabled img {
+  opacity: 0.83;
+}
+.routes small svg {
+  color: #7b5330;
+  width: 13px;
+}
+.tripTeam {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.tripTeam svg,
+.tripTeam img {
+  height: 46px;
+  width: 46px;
+  object-fit: contain;
+}
+.tripTeam span {
+  font-size: 14px;
+}
+.top .circle {
+  flex-shrink: 0;
+}
+@media (max-width: 365px) {
+  .top .coin {
+    display: none;
+  }
+  .top .pill {
+    white-space: normal;
+    line-height: 1.04;
+  }
+  .routes b svg {
+    display: none;
+  }
+}
+.walkerBody i::before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 5px;
+  top: -14px;
+  left: -6px;
+  background: linear-gradient(var(--coat) 70%,var(--skin) 70%);
+  transform: rotate(12deg);
+  border-radius: 4px;
+}
+.walkerBody i + i::before {left:8px;transform:rotate(-12deg)}
+.arrival:active {animation-play-state:paused}

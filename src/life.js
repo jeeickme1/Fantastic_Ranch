@@ -216,7 +216,7 @@ function lifeCard() {
   return `<article>${familyTime(s, h) ? familyPic() : ''}<h3>${activityNames[phase(h)]}</h3>
  <p>${issue || 'Beobachte dein Pferd und wähle passende Hilfen. Deine Entscheidungen stärken das Vertrauen.'}</p>
  ${btn('Gemeinsam los · 1 Zeitfenster', 'encounter(0)', 'primary', !!issue)}
- ${!s.job ? btn(s.task === 2 && earned(s) ? '160 HT abholen' : 'Als Hofauftrag wählen', s.task === 2 && earned(s) ? 'collect()' : 'task(2)', 'secondary') : ''}</article>`
+ ${!s.job ? btn(s.task === 2 && earned(s) ? '160 Taler abholen' : 'Als Hofauftrag wählen', s.task === 2 && earned(s) ? 'collect()' : 'task(2)', 'secondary') : ''}</article>`
 }
 function encounter(step, choice) {
   if (!sportIssue(s, h) || lifeIssue(h)) return
@@ -249,7 +249,7 @@ function encounter(step, choice) {
           'Euer Gruß fürs Hoffest sitzt!',
         ][index] +
         '</p>' +
-        (!s.job && s.task === 2 ? btn('160 HT abholen', 'collect()', 'primary') : '') +
+        (!s.job && s.task === 2 ? btn('160 Taler abholen', 'collect()', 'primary') : '') +
         btn('Chronik öffnen', 'diary(' + h.id + ')', 'secondary'),
     )
     return

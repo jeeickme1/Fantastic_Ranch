@@ -1,4 +1,4 @@
-"""Exercise the 0.9 APK in a mobile Chromium viewport, including local time boundaries."""
+"""Exercise the 0.10 APK in a mobile Chromium viewport, including local time boundaries."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(
         SimpleHTTPRequestHandler, directory=str(Path(tmp) / "assets")))
@@ -32,16 +32,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if os.getenv("RANCH_PHOTOS"):
             js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
             p.wait_for_timeout(120)
-            p.screenshot(path=f"docs/{name}-090.png")
+            p.screenshot(path=f"docs/{name}-0100.png")
 
     for width,height in [(320,568),(360,720),(390,844),(412,915)]:
         p.set_viewport_size(dict(width=width,height=height))
-        assert js("$('.version').textContent==='v0.9.0' && $('.version').getBoundingClientRect().bottom<=innerHeight")
+        assert js("$('.version').textContent==='v0.10.0' && $('.version').getBoundingClientRect().bottom<=innerHeight")
         js("fresh();go('Stall')")
         for age in [0,2,6,18]:
             js(f"h.ageDays={age}*28;render()")
             assert js("""()=>{
-                const stage=$('.stage').getBoundingClientRect(), button=$('.quest').getBoundingClientRect()
+                const stage=$('.stage').getBoundingClientRect(), button=$('.panel').getBoundingClientRect()
                 const foot=$('.pony .shade').getBoundingClientRect()
                 const floor=foot.y+foot.height/2
                 return floor>stage.y+.81*stage.height && floor+3<button.y
@@ -86,16 +86,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Speichern")
     tap("Schließen")
     tap("Sattelkammer")
-    tap("Nacht · 75")
-    tap("Beere · 45")
-    tap("Gold · 30")
+    tap("Nacht · 75 Taler")
+    tap("Beere · 45 Taler")
+    tap("Gold · 30 Taler")
     photo("Sattel")
-    tap("Anlegen · 150 HT")
+    tap("Anlegen · 150 Taler")
     assert js("s.money===0 && h.gear.join()==='1,1,1' && !s.herd[0].gear")
     p.reload()
     tap("Weiterspielen")
     tap("Sattelkammer")
-    tap("Anlegen · 0 HT")
+    tap("Anlegen · 0 Taler")
     js("go('Turnier');begin(true)")
     assert js("$('#rider svg').ariaLabel==='Nina auf Fiete' && $('#rider svg').innerHTML.includes('#ca3056')")
     photo("Ritt")
@@ -147,6 +147,6 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.clock.set_fixed_time("2026-03-30T00:01:00+02:00")
     assert js("eventDay()")==day+2
     assert not errors,errors
-    print("0.9 title, floor, first horse, rider, tack, rhythm, offline training, DST and daily payout OK")
+    print("0.10 title, floor, first horse, rider, tack, rhythm, offline training, DST and daily payout OK")
     browser.close()
     server.shutdown()

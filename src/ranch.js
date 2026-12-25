@@ -2,7 +2,7 @@
 function yard() {
   const paddock = s.herd.slice(0, 2)
   return `<div class="yard">
-    <div class="paddock">${paddock.map((x) => `<span class="resident">${figure(x.id, 'yard')}</span>`).join('')}</div>
+    ${yardExtras()}<div class="paddock">${paddock.map((x) => `<span class="resident">${figure(x.id, 'yard')}</span>`).join('')}</div>
     ${btn('Zum Stall', "go('Stall')", 'sign stableLink')}
     ${btn('Koppel', "go('Ausritt')", 'sign fieldLink')}
     <div class="plots">${buildings
@@ -63,37 +63,22 @@ const excursions = [
     'Ihr entdeckt Entenküken im Schilf.',
   ],
 ]
-function routes(issue) {
-  return (
-    '<div class="routes">' +
-    excursions
-      .map(([name], i) =>
-        btn(
-          `<img alt="" src="art/event${i}.webp">${name}<small>1 Zeitfenster</small>`,
-          'explore(' + i + ')',
-          '',
-          !!issue,
-        ),
-      )
-      .join('') +
-    '</div>'
-  )
-}
 function explore(i, choice) {
-  if (blocked(s, h)) return
+  if (!trip || blocked(s, h)) return
   const [name, question, a, b, note] = excursions[i]
   const scene = `<img class="vista" alt="" src="art/event${i}.webp">`
   if (choice == null)
     return modal(
       name,
       scene +
+        tripTeam() +
         '<p>' +
         question +
         '</p>' +
         [a, b].map((x, k) => btn(x, 'explore(' + i + ',' + k + ')', 'secondary')).join(''),
     )
   if (i !== choice) return toast(i ? 'Bleib auf sicherem Boden.' : 'Gib deinem Pferd Zeit.')
-  spend(s, h)
+  const reward = finishTrip()
   const gain = Math.min(100 - h.trust, i ? 7 : 13),
     training = Math.min(100 - h.skill, i ? 10 : 4)
   h.trust += gain
@@ -106,6 +91,7 @@ function explore(i, choice) {
     scene +
       '<p>' +
       note +
+      reward +
       '</p><h3>Vertrauen +' +
       gain +
       ' · Training +' +
@@ -114,9 +100,9 @@ function explore(i, choice) {
       btn('Zum Hof', "go('Hof')", 'primary'),
   )
 }
-function festival(step = 0, choice) {
+function festivalIssue(h) {
   const age = phase(h)
-  const issue = !s.built.includes(1)
+  return !s.built.includes(1)
     ? 'Baue einen Reitplatz für das Publikum.'
     : !age || familyTime(s, h)
       ? 'Flora und ihr Fohlen schauen zusammen zu.'
@@ -127,13 +113,17 @@ function festival(step = 0, choice) {
           : !s.slots || h.energy < 15
             ? 'Du brauchst ein Zeitfenster und 15 Energie.'
             : ''
+}
+function festival(step = 0, choice) {
+  const age = phase(h),
+    issue = festivalIssue(h)
   const title = ['', 'Am Halfter', 'Freiarbeit', 'Seniorengruß'][age]
   const show = `<div class="festival">${horsePic(h)}</div>`
   if (!step)
     return modal(
       'Sonnenbach-Hoffest',
       show +
-        `<p>${h.name} · ${issue || title + ' auf dem Reitplatz. Für eure Vorstellung gibt es einen Wimpel und 100 HT.'}</p>` +
+        `<p>${h.name} · ${issue || title + ' auf dem Reitplatz. Für eure Vorstellung gibt es einen Wimpel und 100 Taler.'}</p>` +
         btn('Auftreten · 1 Zeitfenster', 'festival(1)', 'primary', !!issue) +
         btn('Pferd wechseln', "go('Stall')", 'secondary') +
         (s.fest
@@ -182,12 +172,12 @@ function festival(step = 0, choice) {
   s.showDay = s.day
   s.fest = s.bunting = true
   remember(h, s.day, 'festival' + age, 'Hoffest · ' + title)
-  log(s, h.name + ' beim Hoffest · +100 HT')
+  log(s, h.name + ' beim Hoffest · +100 Taler')
   go('Hof')
   modal(
     'Applaus für ' + h.name + '!',
     show +
-      '<p>+100 HT und eine Wimpelkette für euren Zaun!</p>' +
+      '<p>+100 Taler und eine Wimpelkette für euren Zaun!</p>' +
       btn('Zum Hof', 'closeSheet()', 'primary'),
   )
 }

@@ -60,7 +60,7 @@ assert.equal(s.money,0)
 assert.equal(s.services.length,0)
 s.herd.forEach(x=>{x.sick=true;for(let i=0;i<5;i++)groom(x,i)})
 assert(earned(s))
-console.log('5 horses, staffing, daily payroll, recovery and 0 HT OK')
+console.log('5 horses, staffing, daily payroll, recovery and 0 Taler OK')
 `,
   { assert, console },
 )

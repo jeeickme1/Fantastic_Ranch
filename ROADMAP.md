@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.9.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die Beta enthält drei neue Spielbereiche. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.10.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die Beta verbindet die Pferdepflege mit Hofbesuchen, einem Aufgabenbuch und planbaren Ausritten. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -120,7 +120,11 @@ Zuerst auf einem echten Android-Handy prüfen, wie sicher die Spielerin den bewe
 
 Für die Beta werden Testgeräte und Grafikstufen dokumentiert. Bei begleiteten Spieltests mit Einwilligung der Eltern prüfen, ob die Spielerinnen den ersten Pflegetag, eine Turnierwertung und die Übergabe an eine Stallhilfe ohne Erklärung verstehen. Keine Aufzeichnung persönlicher Daten im Spiel erforderlich.
 
-## Als Nächstes · Geplante Änderungen nach dem Familientest
+## Beta 0.10.0 · Änderungen nach dem Familientest
+
+Die Arbeitspakete 0.9.1 und 0.9.2 sind in der gemeinsamen Version 0.10.0 enthalten. [Hof](docs/Besuch-0100.png) · [Aufgabenbuch](docs/Aufgaben-0100.png) · [Stall](docs/Maja-0100.png) · [Ausritt](docs/Planung-0100.png)
+
+Die Spielregeln für Besuche wiederholen sich alle acht Hoftage. Lina und Jona fragen nach einem Ausritt, Mira nach einem Getränk und Emil nach einer Führung. Auch an Tagen ohne Besuch auf dem Weg lässt sich unter Ausritt eine Gästetour buchen. Vor 1.0.0 im Familientest prüfen, ob der Aufgabenhinweis, die seitlich verschiebbare Pferdeauswahl und die Wünsche der Gäste ohne Erklärung verständlich sind.
 
 ### 0.9.1 · Taler, Aufgaben und Pferdepflege
 
@@ -133,6 +137,7 @@ Für die Beta werden Testgeräte und Grafikstufen dokumentiert. Bei begleiteten 
 | Hofauftrag · 160 Taler | Welche Pflege oder welcher Ausflug noch fehlt. Ein Auftrag pro Spieltag zahlt aus. |
 | Tagesereignis · 40 Taler | Welche Entscheidung heute ansteht. Der Wechsel erfolgt um 00:01 Uhr nach der Handyuhr. |
 | Gästeausritt · 90 Taler und Hoffest · 100 Taler | Welches Pferd bereit ist und ob Zeit oder Reitplatz fehlen. |
+| Erfrischung · 25 Taler und Stallführung · 35 Taler | Wer gerade zu Besuch ist und was sich der Gast wünscht. |
 | Turnier · 60 bis 300 Taler | Wann der nächste Cup stattfindet und wie die Punktzahl das Preisgeld bestimmt. |
 
 **Handlungsbedarf auf dem Hof.** Kleine Ausrufezeichen am Pferd oder Stall zeigen offene Pflege an. Ein Tipp auf das Zeichen öffnet die betroffene Aufgabe, etwa „Fiete braucht Wasser“. Bei mehreren Pferden zeigt der Stall eine Liste mit Porträts. Der Hinweis verschwindet, sobald die Spielerin oder das Team die Aufgabe erledigt. Freiwillige Angebote erhalten kein Warnzeichen.

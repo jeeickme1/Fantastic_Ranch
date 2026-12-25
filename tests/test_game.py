@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
         for path in Path("src").rglob("*"):
             if path.is_file():
                 assert path.read_bytes() == apk.read("assets/"+str(path.relative_to("src")))
@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Hufe")
     tap("Ausmisten")
     tap("Ausritt")
-    tap("Alle auf die Weide · kostenlos")
+    tap("Alle auf die Weide · 0 Taler")
     assert js("document.querySelectorAll('.walker').length===2")
     before=js("$('.walker').style.left")
     p.wait_for_timeout(600)
@@ -79,9 +79,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert still==js("$('.walker').innerHTML")
     tap("Fiete")
     assert "Fiete" in p.locator("#notice").text_content()
-    tap("Hofauftrag · 160 HT abholen")
+    tap("Hofauftrag · 160 Taler abholen")
     assert js("s.money===310 && h.mud===0 && h.trust===44")
-    tap("Los geht’s · 1 Zeitfenster")
+    tap('Sonnenbach')
+    tap('Ohne Halt losreiten')
     tap("Am Halfter führen")
     tap("Halt")
     tap("Weiter")
@@ -110,7 +111,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         tap(["Schritt","Trab","Halt"][cue])
     assert js("h.skill===37 && s.slots===1")
     tap("Turnier")
-    tap("Üben · kostenlos")
+    tap("Üben · 0 Taler")
     tap("Losreiten")
     tap("Pausieren")
     tap("Weiterreiten")
@@ -123,7 +124,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert js("parseFloat($('#rider').style.bottom)>12")
     tap("Pausieren")
     tap("Ritt abbrechen")
-    tap("Üben · kostenlos")
+    tap("Üben · 0 Taler")
     tap("Losreiten")
     balance=js("s.money")
     # Advance only the animation clock to hit the center of all six windows.
@@ -159,12 +160,12 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     js("nextDay(s);choose(1)")
     assert js("h.sick && blocked(s,h,true).length>0")
     tap("Gesundheit")
-    tap("Tierärztin rufen · kostenlos")
+    tap("Tierärztin rufen · 0 Taler")
     assert js("!h.sick && h.recovery")
     tap("Hof")
     tap("Hofteam & Weideplan")
     money=js("s.money")
-    tap("Heute einsetzen · 55 HT")
+    tap("Heute einsetzen · 55 Taler")
     assert js("s.money") == money-55
     tap("Morgens auf die Weide · Aus")
     tap("Fertig")

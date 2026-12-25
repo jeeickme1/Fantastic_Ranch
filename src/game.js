@@ -10,6 +10,7 @@ let h = s.herd[s.idx],
   timer,
   sound,
   run = null,
+  trip = null,
   brushing = false
 function save() {
   localStorage.setItem(key, JSON.stringify(s))
@@ -53,6 +54,7 @@ function modal(title, body, wide = false) {
 }
 function closeSheet() {
   if (run) return resumeRun()
+  trip = null
   brushing = false
   overlay.hidden = true
   main.inert = false
@@ -98,20 +100,10 @@ function progress(val) {
   return `<span class="meter"><i style="width:${val}%"></i></span>`
 }
 function cost(n) {
-  return '<b class="coin">★</b> ' + n
+  return '<b class="coin">★</b> ' + n + ' Taler'
 }
 function horsePic(x) {
   return `<img draggable="false" alt="${x.name}" src="art/${x.id === 6 ? pipPictures[phase(x)] : x.id}.webp">`
-}
-function quest() {
-  if (h.sick) return 'Ruf die Tierärztin'
-  if (s.task === 2 && !s.job && !earned(s)) return 'Auftrag · Zeit zu zweit'
-  if (s.task === 1 && !s.job && !earned(s)) return 'Auftrag · Zum Bach'
-  if (s.job) return 'Hofauftrag erledigt'
-  if (earned(s)) return 'Belohnung abholen · 160 HT'
-  if (h.recovery) return 'Ruhetag · Hofauftrag'
-  if (ready(h)) return 'Gemeinsam auf die Weide'
-  return 'Morgenpflege · ' + h.care.filter(Boolean).length + '/5'
 }
 function render() {
   if (page === 'Titel') return titleScreen()
@@ -124,16 +116,21 @@ function render() {
   ]
   main.innerHTML = `<div class="top">
     ${btn(weekday(s.day).slice(0, 2) + ' · Tag ' + s.day + (cup(s.day) ? ' ★' : ''), 'calendar()', 'pill day')}
-    ${btn(cost(s.money), "go('Hof')", 'pill')}
+    ${btn('<b class="coin">★</b><span>' + s.money + '<small>Taler</small></span>', 'tasks()', 'pill wallet')}
+    ${btn(icon('clipboard-list') + (!s.job && earned(s) ? '<em>✓</em>' : ''), 'tasks()', 'circle jobs', false, 'Aufgabenbuch')}
     <span class="push"></span>${circle('book-open', 'book()', 'Stallbuch')}${circle('moon', 'night()', 'Tag beenden')}
   </div>
   ${
     page === 'Stall'
       ? stable()
-      : `<div class="scroll">${page === 'Hof' ? yard() : `<div class="banner ${page}"><h1>${page}</h1></div>`}
-    <div class="content">${page === 'Hof' ? farm() : picker() + (page === 'Ausritt' ? outing() : tournament())}</div></div>`
+      : `<div class="scroll">${page === 'Hof' ? yard() : `<div class="banner ${page}"><h1>${page}</h1>${page === 'Ausritt' ? btn(portrait(rider()), 'profile()', 'rideFace', false, 'Reitprofil') : ''}</div>`}
+    <div class="content">${page === 'Hof' ? farm() : page === 'Ausritt' ? outing() : picker() + tournament()}</div></div>`
   }
   <nav>${tabs.map(([i, t]) => btn(icon(i) + t, "go('" + t + "')", page === t ? 'active' : '')).join('')}</nav>`
+  if (page === 'Ausritt' && s.idx > 0) {
+    const list = $('.mounts')
+    list.scrollLeft = $('.chosen').offsetLeft - list.offsetLeft
+  }
   if (page === 'Hof') animateYard()
   if (page === 'Stall') showHorse($('.pony'), false)
 }
@@ -149,7 +146,6 @@ function stable() {
     <div class="pony phase${phase(h)}" role="button" aria-label="Streicheln" onclick="closeUp()" tabindex="0" onkeydown="if(event.key==='Enter')closeUp()"></div>
     ${circle('chevron-left', 'switchHorse(-1)', 'Vorheriges Pferd')}
     ${circle('chevron-right', 'switchHorse(1)', 'Nächstes Pferd')}
-    ${btn(icon(s.job ? 'circle-check' : 'clipboard-list') + quest() + icon('chevron-right'), h.sick ? 'health()' : 'job()', 'quest')}
     </div>
     <div class="panel">
       <div class="row">
@@ -250,7 +246,7 @@ function health() {
     <p>${h.sick ? 'Der Gang ist unregelmäßig. Bitte lass das Pferd untersuchen.' : h.recovery ? 'Heute erholt sich dein Pferd nach der Behandlung.' : 'Dein Pferd ist gesund. Kontrolliere täglich die Hufe und sorge für Bewegung.'}</p>
     <p>Gesellschaft · ${h.social ? 'Herde getroffen' : 'Weidezeit fehlt'}<br>Bewegung · ${h.moved ? 'erledigt' : 'noch offen'}</p>` +
       (h.sick
-        ? btn('Tierärztin rufen · kostenlos', 'vet()', 'primary')
+        ? btn('Tierärztin rufen · 0 Taler', 'vet()', 'primary')
         : btn('Ausruhen · +30 Energie', 'rest()', 'primary', h.energy === 100)),
   )
 }
@@ -270,15 +266,15 @@ function job() {
   modal(
     'Hofauftrag',
     s.job
-      ? '<p>Heute sind die 160 HT schon im Geldbeutel. Morgen gibt es wieder Arbeit!</p>'
-      : `<p>Versorge ein Pferd vollständig. Wähle eine Aufgabe für 160 HT. Der Hofverein bezahlt einen Auftrag pro Tag.</p>
+      ? '<p>Heute sind die 160 Taler schon im Geldbeutel. Morgen gibt es wieder Arbeit!</p>'
+      : `<p>Versorge ein Pferd vollständig. Wähle eine Aufgabe für 160 Taler. Der Hofverein bezahlt einen Auftrag pro Tag.</p>
     ${btn((!s.task ? '✓ ' : '') + 'Weide · Gesellschaft und Auslauf, bei Krankheit nur Gesellschaft', 'task(0)', 'secondary')}
     ${btn((s.task === 1 ? '✓ ' : '') + 'Bach · Ausflug zur Brücke oder Furt', 'task(1)', 'secondary')}
     ${s.herd.some((x) => sportIssue(s, x)) ? btn((s.task === 2 ? '✓ ' : '') + 'Zeit zu zweit · Fohlen, Jungpferd oder Senior', 'task(2)', 'secondary') : ''}
     <p>${s.task === 2 ? 'Wähle unter Ausritt ein Pferd für Fohlenspiel, Halftergewöhnung, Familienzeit oder Seniorenspaziergang.' : s.task === 1 ? 'Gehe unter Ausritt zum Sonnenbach.' : 'Bringe die Herde unter Ausritt auf die Weide.'}</p>
     <h3>${h.name}</h3>${[...careNames.slice(0, 5), ...(s.task === 2 ? ['Zeit zu zweit'] : s.task === 1 ? ['Bach besucht'] : ['Gesellschaft', active(h) ? 'Bewegung' : 'Schonung'])].map((n, i) => '<p>' + ([...h.care, s.task === 2 ? h.lifeDone : s.task === 1 ? h.crossedToday : h.social, h.moved || !active(h)][i] ? '✓ ' : '○ ') + n + '</p>').join('')}` +
           (earned(s)
-            ? btn('160 HT abholen', 'collect()', 'primary')
+            ? btn('160 Taler abholen', 'collect()', 'primary')
             : btn(
                 s.task === 2 ? 'Zum Ausritt' : s.task === 1 ? 'Zum Bach' : 'Zur Weide',
                 "go('Ausritt')",
@@ -296,17 +292,17 @@ function collect() {
   if (s.job || !earned(s)) return
   s.job = true
   s.money += 160
-  log(s, 'Hofauftrag +160 HT')
+  log(s, 'Hofauftrag +160 Taler')
   tone(900)
   closeSheet()
-  toast('+160 HT · Prima versorgt!')
+  toast('+160 Taler · Prima versorgt!')
 }
 function night() {
   const pending = s.herd.filter((x) => !x.moved && !x.care[3])
   modal(
     'Feierabend?',
     `${savings()}<p>${weekday(s.day)} · Tag ${s.day} · Noch ${s.slots} von 2 Zeitfenstern frei.</p>
-    <p>Futter und Einstreu für ${s.herd.length} Pferde kosten ${fee(s)} HT. Morgen hast du ${Math.max(0, s.money - fee(s))} HT. Bei Bedarf hilft der Hofverein. Geplante Einsätze morgen kosten zusätzlich bis zu ${(s.helper ? 55 : 0) + (s.coach ? 80 : 0)} HT.</p>
+    <p>Futter und Einstreu für ${s.herd.length} Pferde kosten ${fee(s)} Taler. Morgen hast du ${Math.max(0, s.money - fee(s))} Taler. Bei Bedarf hilft der Hofverein. Geplante Einsätze morgen kosten zusätzlich bis zu ${(s.helper ? 55 : 0) + (s.coach ? 80 : 0)} Taler.</p>
     ${
       !s.agePaused && s.herd.some((x) => x.ageDays === 18 * 28 - 1)
         ? '<p class="warn">' +
@@ -320,7 +316,7 @@ function night() {
     ${pending.length ? '<p class="warn">Ohne Hufpflege und Bewegung drohen Hufprobleme bei ' + pending.map((x) => x.name).join(', ') + '.</p>' : ''}
     <p>Unvollständige Pflege oder fehlende Gesellschaft kosten 4 Vertrauen. Über Nacht erholen sich alle Pferde.</p>` +
       (!s.job
-        ? btn(earned(s) ? 'Erst 160 HT abholen' : 'Zum offenen Hofauftrag', 'job()', 'secondary')
+        ? btn(earned(s) ? 'Erst 160 Taler abholen' : 'Zum offenen Hofauftrag', 'job()', 'secondary')
         : '') +
       btn('Tag beenden', 'sleep()', 'primary'),
   )
@@ -334,7 +330,7 @@ function sleep() {
 function book() {
   modal(
     'Stallbuch',
-    `<p>Fantastic Ranch · 0.7.0 · Automatisch gespeichert</p>
+    `<p>Fantastic Ranch · 0.10.0 · Automatisch gespeichert</p>
   ${s.herd
     .map((x, i) =>
       btn(
@@ -350,7 +346,7 @@ function book() {
   ${h.brave ? '<p>Erinnerung · Ganz allein über die Brücke!</p>' : h.bridgeFriend != null ? '<p>Die Brücke kennen wir schon mit Begleitung. Wollen wir es allein versuchen?</p>' : ''}
   ${btn(icon(s.silence ? 'volume-x' : 'volume-2') + (s.silence ? ' Ton einschalten' : ' Ton ausschalten'), 'mute()', 'secondary')}
   ${btn('Zum Titelbildschirm', 'titleScreen()', 'secondary')}
-  <h3>Deine Erinnerungen</h3>${s.logs.map((l) => '<p>' + l + '</p>').join('') || '<p>Tippe auf die Morgenpflege und hol dir deinen ersten Auftrag.</p>'}`,
+  <h3>Deine Erinnerungen</h3>${s.logs.map((l) => '<p>' + l.replace(/\bHT\b/g, 'Taler') + '</p>').join('') || '<p>Tippe auf die Morgenpflege und hol dir deinen ersten Auftrag.</p>'}`,
   )
 }
 function mute() {
@@ -368,21 +364,16 @@ function outing() {
   const issue = blocked(s, h),
     lesson = blocked(s, h, false, true)
   return `<p class="center">Tag ${s.day} · ${s.slots}/2 Zeitfenster frei</p>
-  ${s.herd.some((x) => !x.outside) ? btn(icon('leaf') + 'Alle auf die Weide · kostenlos', 'pasture()', 'primary') : ''}
+  ${s.herd.some((x) => !x.outside) ? btn(icon('leaf') + 'Alle auf die Weide · 0 Taler', 'pasture()', 'primary') : ''}
   ${s.herd.some((x) => x.outside) ? btn(icon('trees') + 'Weide ansehen', 'watch()', 'secondary') : ''}
-  ${lessonCard()}<p>Gemeinsamer Auslauf gibt Bewegung und Vertrauen. Kranke Pferde bleiben am Zaun bei der Herde.</p>
+  ${planner(issue)}${lessonCard()}
   ${
     sportIssue(s, h)
       ? lifeCard() + '<p>' + sportIssue(s, h) + '</p>'
-      : `<article><h3>${icon('route')} Zum Sonnenbach</h3>
-  <p>Führe dein Pferd oder reite zur Holzbrücke. Welche Entscheidung stärkt euer Vertrauen?</p>
-  ${btn('Los geht’s · 1 Zeitfenster', 'ride()', 'primary', !!issue)}</article>
-  ${routes(issue)}
-  <article><h3>${icon('graduation-cap')} Training · ${h.skill}%</h3>${progress(h.skill)}
+      : `<article><h3>${icon('graduation-cap')} Training · ${h.skill}%</h3>${progress(h.skill)}
   <p>Übe Tempowechsel. ${s.built.includes(1) ? 'Auf deinem Reitplatz lernst du schneller.' : 'Mit eigenem Reitplatz gibt es täglich eine Extra-Einheit.'}</p>
   ${btn('Trainieren · ' + (s.built.includes(1) && !s.lesson ? 'Extra-Einheit' : '1 Zeitfenster'), 'train()', 'secondary', !!lesson || h.skill >= 100)}</article>
-  <article><h3>Geführter Gästeausritt</h3><p>Einmal täglich · 1 Zeitfenster · 90 HT</p>${btn(s.guided ? 'Heute erledigt' : 'Gäste begleiten', 'tour()', 'secondary', !!issue || s.guided)}</article>
-  ${issue ? '<p class="warn">' + issue + '</p>' : ''}`
+  `
   }`
 }
 function pasture() {
@@ -396,7 +387,8 @@ let steps = 0,
 function ride() {
   modal(
     'Am Waldrand',
-    '<p>Am Ende des Weges wartet die Holzbrücke. Zu Fuß gewinnt ihr Vertrauen. Im Sattel trainiert ihr mehr.</p>' +
+    tripTeam() +
+      '<p>Am Ende des Weges wartet die Holzbrücke. Zu Fuß gewinnt ihr Vertrauen. Im Sattel trainiert ihr mehr.</p>' +
       btn('Am Halfter führen', 'trail(false)', 'secondary') +
       btn('Aufsteigen', 'trail(true)', 'primary'),
   )
@@ -406,7 +398,7 @@ function trail(mode) {
   steps = 0
   modal(
     'Zum Sonnenbach',
-    `<div class="trail"></div><p id="route">Der Pfad steigt an. Wähle die passende Hilfe.</p><div id="options"></div>`,
+    `<div class="trail"></div>${tripTeam()}<p id="route">Der Pfad steigt an. Wähle die passende Hilfe.</p><div id="options"></div>`,
   )
   updateTrail()
 }
@@ -437,7 +429,9 @@ function updateTrail() {
           : ' zögert vor der knarrenden Brücke.')
     $('#options').innerHTML =
       btn('Warten und Mut machen', 'cross(0)', 'primary') +
-      btn('Durch die flache Furt', 'cross(1)', 'secondary') +
+      (trip?.guest && !trip.guest.bold
+        ? btn('Über den Uferweg', 'cross(3)', 'secondary')
+        : btn('Durch die flache Furt', 'cross(1)', 'secondary')) +
       (buddy ? btn('Mit ' + buddy.name + ' voraus', 'cross(2)', 'secondary') : '')
   }
 }
@@ -449,13 +443,14 @@ function stride(i) {
   updateTrail()
 }
 function cross(i) {
-  if (blocked(s, h)) return
+  if (!trip || blocked(s, h)) return
+  const reward = finishTrip()
   const trust = Math.min(
     100 - h.trust,
-    [12, 5, 12][i] + (!riding ? 4 : 0) + (!h.crossed && h.id === 0 && i !== 1 ? 5 : 0),
+    [12, 5, 12, 10][i] + (!riding ? 4 : 0) + (!h.crossed && h.id === 0 && (i === 0 || i === 2) ? 5 : 0),
   )
   const skill = Math.min(100 - h.skill, (riding ? 7 : 3) + (i === 1 ? 4 : 0))
-  spend(s, h)
+
   h.trust = clamp(h.trust + trust)
   h.skill = clamp(h.skill + skill)
   h.crossedToday = true
@@ -464,7 +459,7 @@ function cross(i) {
     remember(h, s.day, 'brave', 'Nach der Begleitung allein über die Brücke gegangen!')
     log(s, h.name + ' traut sich zum ersten Mal nach dem begleiteten Ritt allein über die Brücke!')
   }
-  if (i !== 1) {
+  if (i === 0 || i === 2) {
     h.crossed = true
     remember(h, s.day, 'bridge', 'Die erste Brückenquerung!')
   }
@@ -477,18 +472,21 @@ function cross(i) {
   }
   const msg =
     h.name +
-    (i === 1
-      ? ' planscht durch den Bach.'
-      : i === 2
-        ? ' überquert die Brücke mit Begleitung.'
-        : ' geht mutig über die Brücke.')
+    (i === 3
+      ? ' folgt dem ruhigen Uferweg.'
+      : i === 1
+        ? ' planscht durch den Bach.'
+        : i === 2
+          ? ' überquert die Brücke mit Begleitung.'
+          : ' geht mutig über die Brücke.')
   log(s, msg)
   closeSheet()
   tone()
   modal(
-    'Am anderen Ufer',
+    i === 3 ? 'Am Uferweg' : 'Am anderen Ufer',
     '<div class="trail"></div><p>' +
       msg +
+      reward +
       '</p><h3>Vertrauen +' +
       trust +
       ' · Training +' +
@@ -545,8 +543,8 @@ function trainStep(i) {
 function farm() {
   return `<div class="row"><h2>Sonnenbach</h2><small>Ausbau ${s.built.length}/6</small></div>
   ${hub()}
-  ${btn(icon('fence') + ' Zu ' + h.name + ' · ' + (shoeDue(h) ? 'Beschlag fällig' : quest()), "go('Stall')", 'primary')}
-  <p>${s.herd.length} von ${capacity(s)} Boxen belegt · Versorgung ${fee(s)} HT pro Tag</p>
+  ${btn(icon('fence') + ' Zu ' + h.name, "go('Stall')", 'primary')}
+  <p>${s.herd.length} von ${capacity(s)} Boxen belegt · Versorgung ${fee(s)} Taler pro Tag</p>
   ${btn(icon('users') + 'Hofteam & Weideplan', 'team()', 'primary')}${savings()}
   ${s.herd.length < 8 ? btn(icon('shopping-bag') + 'Zum Pferdemarkt', "document.getElementById('market').scrollIntoView()", 'secondary') : ''}
   ${btn('Hoffest & Hofschmuck', 'festival()', 'secondary')}
@@ -557,18 +555,18 @@ function farm() {
   ${btn(s.built.includes(i) ? '✓ Gebaut' : 'Vorschau · ' + cost(price), 'preview(0,' + i + ')', 'secondary', s.built.includes(i))}</article>`,
     )
     .join('')}
-  <h2 id="market">Pferdemarkt</h2><p>Festpreise inklusive Kennenlernen. Pro Pferd kommen 20 HT Tageskosten hinzu.</p>
+  <h2 id="market">Pferdemarkt</h2><p>Festpreise inklusive Kennenlernen. Pro Pferd kommen 20 Taler Tageskosten hinzu.</p>
   ${offers()}`
 }
 function preview(m, i) {
   if (m) return marketPreview(i)
   if (s.built.includes(i)) return toast(buildings[i][0] + ' ist bereits gebaut.')
   const [name, price, info, ico] = buildings[i]
-  const issue = buildIssue(i) || (price > s.money ? 'Dir fehlen ' + (price - s.money) + ' HT.' : '')
+  const issue = buildIssue(i) || (price > s.money ? 'Dir fehlen ' + (price - s.money) + ' Taler.' : '')
   modal(
     name,
     `<img class="building" alt="" src="art/bld${i}.webp"><p>${info}</p>
- <p>Nach dem Bau · ${s.money - price} HT<br>Tageskosten · ${fee(s)} HT plus bis zu ${payroll()} HT Lohn</p>` +
+ <p>Nach dem Bau · ${s.money - price} Taler<br>Tageskosten · ${fee(s)} Taler plus bis zu ${payroll()} Taler Lohn</p>` +
       (issue ? '<p class="warn">' + issue + '</p>' : '') +
       btn(s.goal === i ? 'Sparziel entfernen' : 'Dafür spare ich', 'setGoal(' + i + ')', 'secondary') +
       btn('Bauen · ' + cost(price), 'purchase(0,' + i + ')', 'primary', !!issue),

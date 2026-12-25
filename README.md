@@ -1,22 +1,34 @@
 # Fantastic Ranch · Mein Hof am Sonnenbach
 
-Deutschsprachige Pferdesimulation für Android und den Browser, Beta **0.9.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
+Deutschsprachige Pferdesimulation für Android und den Browser, Beta **0.10.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
 
-| Erstes Pferd | Maja im Stall | Sattelkammer |
+| Besuch am Stall | Aufgabenbuch | Ausritt mit Lina |
 |---|---|---|
-| ![Wahl](docs/Wahl-090.png) | ![Maja auf dem Stroh](docs/Maja-090.png) | ![Vorschau](docs/Sattel-090.png) |
+| ![Lina am Hof](docs/Besuch-0100.png) | ![Taler verdienen](docs/Aufgaben-0100.png) | ![Pferd und Strecke wählen](docs/Planung-0100.png) |
 
-**Update von 0.8.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
+**Update von 0.9.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
 
 ## Auf dem Handy spielen
 
-1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.9.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.9.0.apk.sha256) gehört zur ausgelieferten Datei.
+1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.10.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.10.0.apk.sha256) gehört zur ausgelieferten Datei.
 2. Ein Erwachsener kann die APK auf dem Zielgerät öffnen und installieren. Android fragt gegebenenfalls nach der Erlaubnis für diese Installationsquelle. Diese Erlaubnis anschließend wieder entziehen.
-3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Der Hoftag pausiert bei geschlossener App. Nur die Ausbildung und der Tagesaushang richten sich nach der Handyuhr. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
+3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Der Hoftag pausiert bei geschlossener App. Nur die Ausbildung und das Tagesereignis richten sich nach der Handyuhr. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
 
 Der Build ist mit einem lokalen Android-Testschlüssel signiert. Der private Schlüssel ist kein Teil des Repositorys. Für Updates ohne Neuinstallation muss derselbe Schlüssel verwendet werden. Für eine Veröffentlichung von Beginn an einen eigenen, gesicherten Release-Schlüssel nutzen.
 
-## Neu in 0.9.0 · Dein Team
+## Neu in 0.10.0 · Besuch am Sonnenbach
+
+Das **Klemmbrett** neben den Talern zeigt alle Aufgaben für heute. Ein Häkchen bedeutet, dass du den Hoflohn abholen kannst. Das **Ausrufezeichen am Stall** führt zur offenen Pflege für jedes Pferd. Taler verdienst du im Spiel. Hier kannst du kein echtes Geld ausgeben. Auch mit 0 Talern kannst du die Tierärztin rufen, die Herde auf die Weide schicken und für den Cup üben.
+
+**Tippe auf Gäste auf dem Zufahrtsweg.** Am ersten Hoftag kommt Lina, am dritten Jona. Mira bittet am fünften Tag um eine Erfrischung für 25 Taler, Emil am siebten um eine Stallführung für 35 Taler. Danach beginnt die Reihenfolge von vorn. Die kleinen Hofaufgaben kosten kein Zeitfenster. Du kannst absagen oder angenommene Aufgaben am selben Hoftag im Klemmbrett wieder öffnen.
+
+**Plane einen Ausritt.** Wähle ein Pferd auf der Bildleiste. Bei einer großen Herde kannst du die Leiste seitlich verschieben. Wähle Wald, See oder Bach und reite allein oder mit einem Gast. Eine abgeschlossene Gästetour bringt einmal pro Hoftag 90 Taler. Du brauchst ein Zeitfenster. Ein Picknick bringt bis zu vier Punkte Vertrauen. Für den abenteuerlichen Halt brauchst du mindestens 45 Energie und verbrauchst 10 Energie zusätzlich für bis zu vier Trainingspunkte. Möchte Lina lieber am Ufer bleiben, kannst du den Halt wechseln oder auslassen. Erst am Ziel werden Zeit, Energie und Belohnungen verbucht.
+
+| Maja nach der Pflege | Reitfigur | Ein anderer Halt für Lina |
+|---|---|---|
+| ![Maja auf dem Stroh](docs/Maja-0100.png) | ![Reitfigur](docs/Reitfigur-0100.png) | ![Zwischenstopp](docs/Halt-0100.png) |
+
+## Seit 0.9.0 · Dein Team
 
 Wähle zu Beginn Maja oder Fiete. Das zweite Pferd bleibt als Hofpferd bei dir. Wer einen früheren Spielstand lädt, behält die ganze Herde und kann die neuen Funktionen direkt nutzen. Die Versionsnummer steht unten rechts im Titelbild.
 
@@ -24,26 +36,26 @@ Wähle zu Beginn Maja oder Fiete. Das zweite Pferd bleibt als Hofpferd bei dir. 
 
 **Unter Hof → Reitprofil** kannst du Rufname, Haare, Hautfarbe, Helm und Jacke verändern. Mit sechs Schlägen in der Rhythmusübung sammelst du bis zu sechs Punkte Taktgefühl. Tippe, sobald der goldene Ring den weißen trifft. Ein Wertungsritt mit mindestens drei richtigen Spuren bringt fünf Punkte Balance. Eine vollständige Fellpflege gibt drei Punkte Einfühlungsvermögen. Diese Werte zeigen deinen Fortschritt unabhängig vom Pferd.
 
-**Unter Hof → Sattelkammer** wechselst du mit den Pfeilen das Pferd. Wähle Sattel, Schabracke und Schmuck aus. Erst „Anlegen“ zieht den angezeigten Gesamtbetrag ab. Bereits bezahlte Stücke kannst du für dasselbe Pferd kostenlos erneut anlegen. Im Turnier siehst du die Kombination von hinten. Sie verändert die Wertung nicht.
+**Unter Hof → Sattelkammer** wechselst du mit den Pfeilen das Pferd. Wähle Sattel, Schabracke und Schmuck aus. Erst „Anlegen“ zieht den angezeigten Gesamtbetrag ab. Bereits bezahlte Stücke legst du demselben Pferd für 0 Taler wieder an. Im Turnier siehst du die Kombination von hinten. Sie verändert die Wertung nicht.
 
-| Titel | Reitfigur | Fiete im Parcours |
-|---|---|---|
-| ![Version](docs/Titel-090.png) | ![Farben](docs/Reitfigur-090.png) | ![Turnier](docs/Ritt-090.png) |
+| Titel | Maja im Parcours |
+|---|---|
+| ![Version](docs/Titel-0100.png) | ![Turnier](docs/Ritt-0100.png) |
 
 ### Was richtet sich nach der Handyuhr?
 
-- **Hof → Heute** bietet jeden Tag ab 00:01 Uhr Ortszeit eine von sieben Aufgaben. Die richtige Entscheidung bringt einmalig 40 HT. Du kannst es erneut versuchen. Wer einen Tag auslässt, verliert nichts.
-- **Ausritt → Reitschule → Ausbildung** startet eine kostenlose Lektion für ein gesundes Reitpferd. Stangenarbeit dauert 15 Minuten und bringt 4 Trainingspunkte, Gangwechsel 30 Minuten und 7 Punkte, Parcourskunde 60 Minuten und 12 Punkte. Bei 100 endet der Fortschritt. Pro Pferd läuft höchstens eine Lektion.
+- **Klemmbrett → Heute** bietet jeden Tag ab 00:01 Uhr Ortszeit eine von sieben Aufgaben. Die richtige Entscheidung bringt einmalig 40 Taler. Du kannst es erneut versuchen. Wer einen Tag auslässt, verliert nichts.
+- **Ausritt → Reitschule → Ausbildung** startet für ein gesundes Reitpferd eine Lektion für 0 Taler. Stangenarbeit dauert 15 Minuten und bringt 4 Trainingspunkte, Gangwechsel 30 Minuten und 7 Punkte, Parcourskunde 60 Minuten und 12 Punkte. Bei 100 endet der Fortschritt. Pro Pferd läuft höchstens eine Lektion.
 - Hof und Reitschule zeigen Restzeit und Enduhrzeit. Beim erneuten Öffnen gleicht das Spiel die gespeicherte Endzeit mit der Geräteuhr ab. Eine manuelle Uhränderung kann daher die Restzeit verändern. Der Spieltag wechselt weiterhin nur über den Mond.
 
 ## Seit 0.8.0 · Vom ersten Stall zum Hoffest
 
-- **Hof** · Du beginnst mit 150 HT, zwei Boxen, einer Koppel, Maja und Fiete. Tippe auf einen Bauplatz für die Vorschau. Jedes der sechs Gebäude erscheint nach dem Kauf auf dem Hof.
+- **Hof** · Du beginnst mit 150 Taler, zwei Boxen, einer Koppel, Maja und Fiete. Tippe auf einen Bauplatz für die Vorschau. Jedes der sechs Gebäude erscheint nach dem Kauf auf dem Hof.
 - **Stall → Bürsten** · Wähle den Striegel für Schlamm, die Kardätsche für Staub und den Kamm für Heu. Wische mit Finger oder Maus über die Stelle am Pferd. Kopf und Schweif bewegen sich und das Pferd geht einige Schritte und wendet. Mit mehr Vertrauen wird es ruhiger. Bereits gereinigte Stellen bleiben beim Schließen sauber. Mit der Tastatur per Tab zum passenden Werkzeug wechseln, mit Eingabe wählen und mit der Leertaste bürsten.
 - **Stall → Beschlag** · Bei Maja ist der erste Termin an Tag 3, bei Fiete an Tag 5. Triff am Amboss dreimal die goldene Zone. Nach dem Erfolg bleibt 14 Spieltage Zeit bis zum nächsten Termin. Fällige Termine bleiben offen und stehen im Kalender. An allen anderen Tagen genügt die Hufkontrolle. Der Rhythmus ist eine Spielregel.
 - **Turnier** · Wähle Springen, Dressur oder eine Kombination. Wische pro Spur einmal nach links oder rechts. Im grünen Feld zählt der Moment des Loslassens. Wische zum Springen nach oben und zum Halten nach unten. Tippe für Schritt oder halte für Trab mindestens 0,3 Sekunden. Mit der Maus gelten dieselben Bewegungen, auf der Tastatur die vier Pfeile sowie S und T. Die Lenkhilfe übernimmt auf Wunsch die Spurwahl.
 - **Ausritt** · Im Tannenwald und am Bergsee entscheidet ihr gemeinsam, wie ihr ein scheues Pferd beruhigt oder den sicheren Weg findet.
-- **Hof → Hoffest & Hofschmuck** · Mit Reitplatz und einem versorgten, gesunden Pferd kannst du täglich eine Vorführung geben. Halfterarbeit, Freiarbeit oder Seniorengruß bringen 100 HT und schalten eine Wimpelkette frei. Auch ein Hof mit ausschließlich älteren Pferden kann das Fest über Tagesaufträge erreichen.
+- **Hof → Hoffest & Hofschmuck** · Mit Reitplatz und einem versorgten, gesunden Pferd kannst du täglich eine Vorführung geben. Halfterarbeit, Freiarbeit oder Seniorengruß bringen 100 Taler und schalten eine Wimpelkette frei. Auch ein Hof mit ausschließlich älteren Pferden kann das Fest über Tagesaufträge erreichen.
 
 | Ausgebauter Hof | Schmiede |
 |---|---|
@@ -51,7 +63,7 @@ Wähle zu Beginn Maja oder Fiete. Das zweite Pferd bleibt als Hofpferd bei dir. 
 
 ## Seit 0.7.0 · Groß werden
 
-Öffne **Hof → Zum Pferdemarkt**. Flora und Pip ziehen für zusammen **1.350 HT** ein. Halte zwei Boxen frei. Vom Starthof aus reicht dafür der erste Stallanbau, wenn bisher nur Maja und Fiete auf dem Hof leben. Den Fjordwallach Bruno kannst du für 480 HT aufnehmen. „Dafür spare ich“ rechnet den Platzbedarf, die künftigen Versorgungskosten und die geplanten Löhne ein.
+Öffne **Hof → Zum Pferdemarkt**. Flora und Pip ziehen für zusammen **1.350 Taler** ein. Halte zwei Boxen frei. Vom Starthof aus reicht dafür der erste Stallanbau, wenn bisher nur Maja und Fiete auf dem Hof leben. Den Fjordwallach Bruno kannst du für 480 Taler aufnehmen. „Dafür spare ich“ rechnet den Platzbedarf, die künftigen Versorgungskosten und die geplanten Löhne ein.
 
 | Alter | Was du zusammen mit deinem Pferd machen kannst |
 |---|---|
@@ -67,12 +79,12 @@ Ein Hofjahr hat 28 Spieltage. Pip kommt mit 21 Alterstagen an. Nach sieben weite
 ## Der erste Tag
 
 - Öffne den Stall. Tippe auf das Pferd für die Nahansicht und auf den Stift für den Namen. Mit den Pfeilen wechselst du zwischen Maja und Fiete.
-- Füttere, gib Wasser, bürste die drei Flecken ab, kontrolliere die Hufe und miste aus. Unter **Ausritt** schickst du beide Pferde gemeinsam auf die Weide. Hole die 160 Hoftaler für den Hofauftrag ab.
+- Füttere, gib Wasser, bürste die drei Flecken ab, kontrolliere die Hufe und miste aus. Unter **Ausritt** schickst du beide Pferde gemeinsam auf die Weide. Hole die 160 Taler für den Hofauftrag ab.
 - Die zwei Zeitfenster des Tages kannst du für Ausritte, Training oder Turniere nutzen. Auf dem Weg zum Bach kannst du führen oder reiten. Im Training merkst du dir eine Folge aus vier Hilfen.
-- Mittwoch und Samstag sind **Turniertage**. Tippe auf den Wochentag für den Kalender. Im **Turnier** zeigen die Hinweise am unteren Rand die passende Geste. Üben ist kostenlos. Im Wertungsritt gibt es nur einen Start pro Pferd und Turniertag. Eine optionale Lenkhilfe lässt dir das Timing und die Wahl der richtigen Hilfe.
+- Mittwoch und Samstag sind **Turniertage**. Tippe auf den Wochentag für den Kalender. Im **Turnier** zeigen die Hinweise am unteren Rand die passende Geste. Üben kostet 0 Taler. Im Wertungsritt gibt es nur einen Start pro Pferd und Turniertag. Eine optionale Lenkhilfe lässt dir das Timing und die Wahl der richtigen Hilfe.
 - Das Buch zeigt Fähigkeiten, Gesundheit und Erlebnisse. Der Mond öffnet die Tagesabrechnung. Versorge auch dein zweites Pferd, damit es gesund und zufrieden bleibt.
 - Unter **Hof** findest du die Selbsttränke, den Reitplatz, das Futterlager und drei Stallausbauten für insgesamt acht Pferde. „Dafür spare ich“ markiert dein nächstes Ziel.
-- Über **Hofteam & Weideplan** kannst du die Stallhilfe für bis zu vier Pferde (55 HT) und die Trainerin für bis zu zwei (80 HT) buchen. Wähle zwischen einem heutigen Einsatz und einem täglichen Plan ab morgen. Unter Ausritt können Gäste einmal am Tag für 90 HT mitreiten.
+- Über **Hofteam & Weideplan** kannst du die Stallhilfe für bis zu vier Pferde (55 Taler) und die Trainerin für bis zu zwei (80 Taler) buchen. Wähle zwischen einem heutigen Einsatz und einem täglichen Plan ab morgen. Unter Ausritt können Gäste einmal am Tag für 90 Taler mitreiten.
 - Ab vier Pferden kannst du zwei Weidegruppen wählen. Auf der Weide ein Pferd antippen oder die Bewegung pausieren. Die Anzeige nennt Aktivität und Bedarf. Beobachten kostet keine Zeit. Die Routineversorgung bleibt im Stall möglich.
 - Über den Hofauftrag kannst du zwischen Weide und Bach wählen. Gemeinsame Wege stärken Freundschaften. Nach der begleiteten Brückenüberquerung kann dein Pferd es allein versuchen.
 
@@ -85,15 +97,15 @@ Ein Hofjahr hat 28 Spieltage. Pip kommt mit 21 Alterstagen an. Nach sieben weite
 | Vertrauen | 10 |
 | Ausbildung | 15 |
 
-Bei weniger als 60 Punkten erhältst du 60 HT, ab 60 Punkten 120 HT, ab 75 Punkten 200 HT und ab 90 Punkten 300 HT. Die Höchstwertung erfordert Vorbereitung und einen präzisen Ritt. Die drei Strecken wechseln je Cup. Nach einem Fehler kannst du das schwächste Tor gezielt üben. Es gibt keine bezahlten Versuche.
+Bei weniger als 60 Punkten erhältst du 60 Taler, ab 60 Punkten 120 Taler, ab 75 Punkten 200 Taler und ab 90 Punkten 300 Taler. Die Höchstwertung erfordert Vorbereitung und einen präzisen Ritt. Die drei Strecken wechseln je Cup. Nach einem Fehler kannst du das schwächste Tor gezielt üben. Es gibt keine bezahlten Versuche.
 
 ## Entwicklung
 
-Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.9.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die Weide nutzt bewegliche 2D-Figuren mit animierten Beinen. Die Pferde bewegen sich in 2D. Eine frei begehbare 3D-Welt ist nicht enthalten. Die Grafiken wurden für dieses Spiel per Bildgenerierung erstellt. Schriften und Icons liegen mit Lizenztexten in src.
+Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.10.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die Weide nutzt bewegliche 2D-Figuren mit animierten Beinen. Die Pferde bewegen sich in 2D. Eine frei begehbare 3D-Welt ist nicht enthalten. Illustrierte Hintergründe und Pferdeporträts werden mit animierten SVG-Figuren kombiniert. Schriften und Icons liegen mit Lizenztexten in src.
 
-- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. horse.js zeichnet und bewegt die Pferde, pasture.js steuert die Weide. beta.js enthält Reitprofil, Ausrüstung, Rhythmus und Echtzeitfunktionen. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, die beiden neuen Wege und das Fest. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen.
+- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. horse.js zeichnet und bewegt die Pferde, pasture.js steuert die Weide. beta.js enthält Reitprofil, Ausrüstung, Rhythmus und Echtzeitfunktionen. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, Wald, See und Fest. visits.js verbindet das Aufgabenbuch mit Hofbesuchen, Buchungen und der Routenplanung. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen.
 - **android/** enthält die Android-Activity und das Manifest. Die WebView lädt ausschließlich mitgelieferte Dateien über eine interne HTTPS-Adresse.
-- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.9.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
+- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.10.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
 
 ### Lokal starten und bauen
 
@@ -110,7 +122,7 @@ Für die APK werden ein JDK 17 oder 21, Android SDK Platform 35, Android Build T
 ```sh
 ./build.sh
 sha256sum -c builds/*.sha256
-adb install -r builds/Fantastic-Ranch-0.9.0.apk
+adb install -r builds/Fantastic-Ranch-0.10.0.apk
 ```
 
 Standardmäßig erzeugt das Skript bei Bedarf einen Debug-Schlüssel im lokalen Android-Verzeichnis. Für einen eigenen Schlüssel KEYSTORE auf eine Keystore-Datei mit einem Schlüsselpaar setzen und STOREPASS über die lokale Geheimnisverwaltung bereitstellen.
@@ -129,3 +141,5 @@ Mit `python3 tests/upgrade.py` werden die Spieldateien beider APKs nacheinander 
 Mit `python3 tests/ranch_ui.py` werden die beweglichen Pflegeansichten, der Beschlag, die beiden neuen Wege, das Hoffest und der Disziplinwechsel geprüft.
 
 `python3 tests/beta_ui.py` prüft die Beta mit Touch und Tastatur, die Bodenposition bei vier Hochkantgrößen, zwei Wendungen, die Ausbildung mit simuliertem Ablauf und die Zeitgrenze um 00:01 Uhr einschließlich Sommerzeitwechsel.
+
+`python3 tests/visits_ui.py` prüft die Pflegehinweise, das Aufgabenbuch, beide Gäste am Bach, die Hofbesuche und das Laden zwischen Annahme und Abschluss. Mit `RANCH_PHOTOS=1` speichert der Test die aktuellen Hochkantbilder unter `docs/`.

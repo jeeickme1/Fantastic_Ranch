@@ -52,9 +52,9 @@ function tournament() {
   <p>Heute erreichbar · ${60 + sum(values)} Punkte</p>
   ${issue ? '<p class="warn">' + issue + '</p>' : ''}
   ${btn('Zum Start · 1 Zeitfenster', 'brief(false)', 'primary', !!issue)}
-  ${btn('Üben · kostenlos', 'brief(true)', 'secondary', !active(h) || !!sportIssue(s, h))}
+  ${btn('Üben · 0 Taler', 'brief(true)', 'secondary', !active(h) || !!sportIssue(s, h))}
   </article>
-  <article><h3>Preisgeld</h3><p>Unter 60 Punkten · 60 HT<br>Ab 60 · 120 HT<br>Ab 75 · 200 HT<br>Ab 90 · 300 HT</p>
+  <article><h3>Preisgeld</h3><p>Unter 60 Punkten · 60 Taler<br>Ab 60 · 120 Taler<br>Ab 75 · 200 Taler<br>Ab 90 · 300 Taler</p>
   <p>Beste Leistung von ${h.name} · ${h.best} Punkte</p></article>`
 }
 function brief(practice) {
@@ -137,6 +137,7 @@ function newGate() {
   $('#instruction').textContent = gestures[type] + ' · im grünen Feld'
   $('#gate').classList.toggle('jump', type === 3)
   $('#rider').style.bottom = '12%'
+  $('.seat').removeAttribute('transform')
   $('#shadow').style.transform = 'translateX(-50%)'
   r.jump = false
   $('#timing span').style.left = (0.73 - r.width) * 100 + '%'
@@ -228,6 +229,10 @@ function frame(now) {
       if (r.jump) {
         const flight = Math.min(1, r.elapsed / 840)
         const height = 4 * flight * (1 - flight)
+        $('.seat').setAttribute(
+          'transform',
+          `translate(0 ${height * 11}) scale(1 ${1 - height * 0.15})`,
+        )
         $('#rider').style.bottom = 12 + height * 24 + '%'
         $('#shadow').style.transform = 'translateX(-50%) scale(' + (1 - 0.46 * height) + ')'
         drawGate(r.takeoff + (1.28 - r.takeoff) * flight)
@@ -327,7 +332,7 @@ function finish() {
   modal(
     r.practice ? 'Übung beendet' : 'Zieleinlauf!',
     `<div class="center award">${icon('medal')}<h2>${total} / 100 Punkte</h2>
-  <h3>${r.practice ? 'Übungsritt ohne Preisgeld' : '+' + cost(prize(total)) + ' HT'}</h3></div>
+  <h3>${r.practice ? 'Übungsritt ohne Preisgeld' : '+' + cost(prize(total))}</h3></div>
   <p>Spur ${r.points[0]}/24 · Hilfen ${r.points[1]}/18 · Timing ${r.points[2]}/18</p>
   <p>Pflege ${r.base[0]}/15 · Vertrauen ${r.base[1]}/10 · Training ${r.base[2]}/15</p>
   <p>${r.points[0] < 24 ? 'Versuche die Lenkhilfe.' : r.points[1] < 18 ? 'Achte auf die Hilfe über dem Tor.' : r.points[2] < 18 ? 'Triff die Mitte des grünen Felds.' : sum(r.base) < 40 ? 'Perfekter Ritt! Mit Pflege und Training holst du noch mehr heraus.' : 'Ein traumhaftes Team!'}</p>` +

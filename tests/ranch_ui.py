@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.10.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(
         SimpleHTTPRequestHandler, directory=str(Path(tmp) / "assets")))
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if os.getenv("RANCH_PHOTOS"):
             js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
             p.wait_for_timeout(120)
-            p.screenshot(path=f"docs/{name}-090.png")
+            p.screenshot(path=f"docs/{name}-0100.png")
 
     tap("Neues Spiel")
     tap("Maja wählen")
@@ -77,12 +77,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert js("shoeDue(h)")
     js("fresh();groom(h,0);groom(h,1);groom(h,3);go('Ausritt')")
     p.locator(".routes button").first.tap()
+    tap("Ohne Halt losreiten")
     tap("Schnell vorbeitraben")
     assert js("s.slots===2")
     tap("Anhalten und schnuppern lassen")
     tap("Zum Hof")
     tap("Ausritt")
-    p.locator(".routes button").last.tap()
+    p.locator(".routes button").nth(1).tap()
+    tap("Ohne Halt losreiten")
     tap("Am festen Ufer entlangführen")
     tap("Zum Hof")
     assert js("s.slots===0 && h.history.some(e=>e.kind==='path1')")
@@ -117,7 +119,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     js("fresh();s.built=[0,1,2,3,4,5];render()")
     photo("Ausbau")
     js("go('Turnier')")
-    tap("Üben · kostenlos")
+    tap("Üben · 0 Taler")
     tap("Dressur")
     tap("Losreiten")
     assert js("gates.every(g=>g[1]!==3)")
@@ -129,7 +131,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.mouse.up()
     assert js("sum(run.points)===10")
     js("abortRun()")
-    tap("Üben · kostenlos")
+    tap("Üben · 0 Taler")
     tap("Kombination")
     tap("Losreiten")
     assert js("gates.some(g=>g[1]===3) && gates.some(g=>g[1]!==3)")
