@@ -231,6 +231,7 @@ function clean(spot) {
   rustle(0.23, 2100)
   if (!h.mud) {
     groom(h, 2)
+    improve(2, 3)
     if (!h.favorite) {
       h.favorite = true
       remember(h, s.day, 'favorite', 'Lieblingsstelle am Hals entdeckt.')
@@ -369,7 +370,7 @@ function outing() {
   return `<p class="center">Tag ${s.day} · ${s.slots}/2 Zeitfenster frei</p>
   ${s.herd.some((x) => !x.outside) ? btn(icon('leaf') + 'Alle auf die Weide · kostenlos', 'pasture()', 'primary') : ''}
   ${s.herd.some((x) => x.outside) ? btn(icon('trees') + 'Weide ansehen', 'watch()', 'secondary') : ''}
-  <p>Gemeinsamer Auslauf gibt Bewegung und Vertrauen. Kranke Pferde bleiben am Zaun bei der Herde.</p>
+  ${lessonCard()}<p>Gemeinsamer Auslauf gibt Bewegung und Vertrauen. Kranke Pferde bleiben am Zaun bei der Herde.</p>
   ${
     sportIssue(s, h)
       ? lifeCard() + '<p>' + sportIssue(s, h) + '</p>'
@@ -543,6 +544,7 @@ function trainStep(i) {
 }
 function farm() {
   return `<div class="row"><h2>Sonnenbach</h2><small>Ausbau ${s.built.length}/6</small></div>
+  ${hub()}
   ${btn(icon('fence') + ' Zu ' + h.name + ' · ' + (shoeDue(h) ? 'Beschlag fällig' : quest()), "go('Stall')", 'primary')}
   <p>${s.herd.length} von ${capacity(s)} Boxen belegt · Versorgung ${fee(s)} HT pro Tag</p>
   ${btn(icon('users') + 'Hofteam & Weideplan', 'team()', 'primary')}${savings()}

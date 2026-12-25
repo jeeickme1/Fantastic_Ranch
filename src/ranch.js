@@ -26,16 +26,22 @@ function animateYard() {
   const start = performance.now()
   function update(now) {
     if (!nodes[0]?.isConnected) return
+    if (!overlay.hidden) return requestAnimationFrame(update)
     const t = (now - start) / 1000
     nodes.forEach((node, i) => {
       const cycle = (t + i * 5) % 16,
         left = cycle >= 8,
         step = cycle % 8
       const moving = active(s.herd[i])
-      const x = moving ? Math.min(step / 2, 1) : 0
+      const x = moving ? smooth(step / 2) : 0
       node.style.left = 1 + i * 51 + (moving ? 14 * (left ? 1 - x : x) : 0) + '%'
-      node.style.transform = (moving ? left : i === 1) ? 'scaleX(-1)' : 'none'
-      pose(node, t, moving && step < 2, Math.min(1, Math.max(0, Math.min(step - 2, 8 - step))))
+      pose(node, t, {
+        distance: (14 * 200) / (i ? 33 : 37),
+        progress: x,
+        left: moving ? left : i === 1,
+        turn: moving ? smooth((step - 6) / 2) : 0,
+        grass: Math.min(1, Math.max(0, Math.min(step - 2, 6 - step))),
+      })
     })
     requestAnimationFrame(update)
   }

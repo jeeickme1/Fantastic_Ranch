@@ -7,7 +7,7 @@ Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachi
 
 ## Spielregeln für die Beta
 
-**Vorschlag für 0.9.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
+**Beta 0.9.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
 
 ### Mein erstes Team
 
@@ -23,7 +23,7 @@ Beim Üben hörst du den Hufschlag und siehst einen Ring, der sich um einen Ziel
 
 ### Spieltag und Handyuhr
 
-| Was läuft wann? | Geplante Regel |
+| Was läuft wann? | Regel in der Beta |
 |---|---|
 | Hoftag | Erst „Tag beenden“ ändert den Spieltag. Pflegebedarf, Kosten, Alter und Turniertermine bleiben während einer Spielpause unverändert. |
 | Tagesereignis | Jeden Tag um **00:01 Uhr Ortszeit** wechselt der Aushang auf dem Hof, etwa zu einem Blumenritt am See. Um 00:00 gilt noch der vorige Aushang. Bei geschlossener App erscheint der aktuelle Auftrag beim nächsten Öffnen. Keine nächtliche Benachrichtigung, keine Pflichtserie und kein Verlust bei verpassten Tagen. |
@@ -37,7 +37,7 @@ Die App speichert je Lektion den Endzeitpunkt der Handyuhr und den Abschlussstat
 |---|---|
 | ![Maja und Fiete vor dem Stall](docs/Titelbildschirm.png) | ![Sieben Spieltage mit zwei Turnierterminen](docs/Spielwoche.png) |
 
-Beim ersten Besuch zeigt **Neues Spiel** den einfachen Hof. Maja und Fiete bewegen sich in der Koppel. Es gibt zwei Boxen, grundlegendes Werkzeug und 150 HT. Jeder Ausbau wird auf der Wiese sichtbar. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
+Nach der Wahl des ersten Pferdes öffnet sich der einfache Hof. Maja und Fiete bewegen sich in der Koppel. Es gibt zwei Boxen, grundlegendes Werkzeug und 150 HT. Jeder Ausbau wird auf der Wiese sichtbar. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
 
 Der [anklickbare Entwurf](docs/Titelbildschirm.html) zeigt einen Beispielhof und die Navigation durch eine Spielwoche. Er lässt sich lokal im Browser öffnen, wenn die Ordner docs und src nebeneinander liegen. Die Vorschau verändert keinen Spielstand.
 
@@ -55,7 +55,7 @@ Diese Szene verbindet Pflege, Persönlichkeit, Freundschaft und eine wirtschaftl
 
 ## Was die Spielerin entscheidet
 
-Ein Hoftag dauert ungefähr 10 bis 15 Minuten und endet auf Wunsch. Die Zeit steht beim Planen und außerhalb des Spiels still. Grundversorgung ist immer möglich. Für längere Unternehmungen stehen vormittags und nachmittags je ein Zeitfenster zur Verfügung. Freies Bürsten, Beobachten und Streicheln verbrauchen keines davon.
+Ein Hoftag dauert ungefähr 10 bis 15 Minuten und endet auf Wunsch. Beim Planen und außerhalb des Spiels bleibt der Hoftag stehen. Aushang und Ausbildung folgen der Handyuhr. Grundversorgung ist immer möglich. Für längere Unternehmungen stehen vormittags und nachmittags je ein Zeitfenster zur Verfügung. Freies Bürsten, Beobachten und Streicheln verbrauchen keines davon.
 
 1. **Morgens umsehen.** Auf der Hofkarte zeigen Symbole, wer etwas braucht. Ein Tipp auf „Warum?“ erklärt die Beobachtung und bietet passende Handlungen an.
 2. **Den Tag planen.** Weidegruppen, Futter und Betreuung festlegen. Vor dem Bestätigen zeigt die Vorschau, was Personal und Gebäude bereits erledigen.

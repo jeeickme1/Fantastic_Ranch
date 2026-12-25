@@ -22,7 +22,7 @@ if [[ -z ${KEYSTORE:-} ]]; then
     keytool -genkeypair -keystore "$key" -alias androiddebugkey -storepass:env STOREPASS -keypass:env STOREPASS -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=DE"
   fi
 fi
-apk=builds/Fantastic-Ranch-0.8.0.apk
+apk=builds/Fantastic-Ranch-0.9.0.apk
 "$tools/apksigner" sign --ks "$key" --ks-pass env:STOREPASS --v4-signing-enabled false --out "$apk" "$out/aligned.apk"
 "$tools/apksigner" verify --verbose "$apk"
 sha256sum "$apk" > "$apk.sha256"

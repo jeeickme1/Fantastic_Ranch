@@ -12,13 +12,14 @@ function titleScreen() {
     <div class="welcome"><h2>Mein Hof am Sonnenbach</h2>
     <p>${exists ? weekday(s.day) + ' · Tag ' + s.day + ' · ' + cupHint(s.day) : 'Maja und Fiete warten auf dich!'}</p>
     ${exists ? btn('Weiterspielen', "go('Hof')", 'primary') : ''}
-    ${btn('Neues Spiel', exists ? 'askNew()' : 'fresh()', exists ? 'soft' : 'primary')}
-    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div></div>`
+    ${btn('Neues Spiel', exists ? 'askNew()' : 'pickFirst()', exists ? 'soft' : 'primary')}
+    ${btn('Spielhilfe', 'helpGame()', 'soft')}</div><small class="version">v0.9.0</small></div>`
 }
-function fresh() {
+function fresh(index = 0) {
   discipline = 0
   s = start()
-  h = s.herd[0]
+  s.firstHorse = s.idx = index
+  h = s.herd[index]
   go('Hof')
 }
 function askNew() {
@@ -30,18 +31,18 @@ function askNew() {
       s.herd.length +
       ' Pferden wird endgültig ersetzt. Möchtest du wirklich neu anfangen?</p>' +
       btn('Hof behalten', 'closeSheet()', 'primary') +
-      btn('Hof löschen und neu starten', 'fresh()', 'secondary'),
+      btn('Hof löschen und neu starten', 'pickFirst()', 'secondary'),
   )
 }
 function helpGame() {
   modal(
     'Deine erste Woche',
     `<h3>Montag · Ankommen</h3>
-    <p>Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
-    <h3>Dienstag · Üben</h3><p>Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke kostenlos ausprobieren.</p>
+    <p>Wähle Maja oder Fiete. Auf dem Hof findest du dein Reitprofil, die Sattelkammer und das Tagesereignis. Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
+    <h3>Dienstag · Üben</h3><p>Unter Ausritt bietet die Reitschule Rhythmusübungen und Ausbildung nach der Handyuhr an. Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke kostenlos ausprobieren.</p>
     <h3>Mittwoch und Samstag · Cup</h3><p>Wische seitwärts zur richtigen Spur. Im grünen Feld wischst du zum Springen nach oben, zum Halten nach unten. Tippe für Schritt oder halte für Trab. Pflege, Vertrauen und Training zählen mit.</p>
     <h3>Groß werden</h3><p>Unter Hof → Pferdemarkt findest du Flora mit Pip und den Senior Bruno. Tippe im Stall auf das Alter für die Chronik. Ein Jahr dauert 28 Spieltage. Im Kalender kannst du das Älterwerden pausieren.</p>
-    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Nur du lässt die Zeit weiterlaufen.</p>` +
+    <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Du beendest den Hoftag selbst. Nur die Reitschule und der Aushang um 00:01 Uhr richten sich nach der Handyuhr.</p>` +
       btn('Verstanden', 'closeSheet()', 'primary'),
   )
 }

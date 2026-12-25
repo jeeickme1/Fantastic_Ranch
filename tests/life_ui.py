@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.8.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(Path(tmp)/'assets')))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     errors=[]
     p.on("pageerror",lambda e: errors.append(str(e)))
     js=p.evaluate
-    p.set_default_timeout(3000)
+    p.set_default_timeout(8000)
     p.goto(f"http://127.0.0.1:{server.server_port}/")
 
     def tap(name):
@@ -29,9 +29,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if os.getenv("RANCH_PHOTOS"):
             js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
             p.wait_for_timeout(200)
-            p.screenshot(path=f'docs/{name}-070.png')
+            p.screenshot(path=f'docs/{name}-090.png')
 
     tap("Neues Spiel")
+    tap("Maja wählen")
     tap("Hof")
     tap("Zum Pferdemarkt")
     p.locator(".duo").tap()

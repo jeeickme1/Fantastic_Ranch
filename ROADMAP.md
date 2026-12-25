@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.8.0** ist eine illustrierte 2D-Simulation für Android und Browser. Für die Beta 0.9.0 sind drei Etappen geplant. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.9.0** ist eine illustrierte 2D-Simulation für Android und Browser. Die Beta enthält drei neue Spielbereiche. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -78,19 +78,19 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 - Springen, Dressur und Kombination nutzen Wischgesten, Tippen und Halten. Die Wertung berücksichtigt weiterhin Pflege, Vertrauen, Ausbildung und das Timing der Spielerin.
 - Wald und See bieten weitere Entscheidungen. Das Hoffest ist über Tagesaufträge erreichbar. Auch Jungpferde und Senioren können vor Publikum zeigen, was sie gelernt haben.
 
-### Als Nächstes · Agenda für die Beta 0.9.0
+### 0.9.0 · Dein Team · Beta
 
-#### Dringende Bugfixes vor den neuen Funktionen
+#### Korrekturen der Pferdedarstellung
 
-- [ ] **Bodenkontakt im Stall und beim Putzen.** In 0.8.0 schweben Majas Hufe vor dem Regal. Die Standfläche auf dem Stroh verankern und den Kontaktschatten daran ausrichten. Beim Gehen bleiben belastete Hufe bis zum Abheben fest am Boden.
-- [ ] **Pferdeoptik überarbeiten.** Kopf, Hals, Rumpf und Beine natürlicher proportionieren. Augen, Gelenke und Hufe feiner zeichnen. Fell mit Licht und Schatten modellieren und Mähne und Schweif in beweglichen Strähnen darstellen. Die individuellen Abzeichen müssen wie im Porträt erkennbar bleiben.
-- [ ] **Wenden statt Rückwärtslaufen.** Im Stall, beim Putzen, auf dem Hof und auf der Weide bremsen die Pferde vor dem Richtungswechsel ab, drehen sich mit sichtbaren Schritten und gehen vorwärts weiter. Die Putzstellen bleiben dabei am richtigen Körperteil.
+- [x] **Bodenkontakt im Stall und beim Putzen.** In 0.8.0 schweben Majas Hufe vor dem Regal. Die neue Ansicht verankert den Schatten und die Hufe auf dem Stroh. Beim Gehen bleiben belastete Hufe bis zum Abheben fest am Boden.
+- [x] **Pferdeoptik überarbeiten.** Neue Pferdezeichnungen mit modelliertem Fell, beweglichen Strähnen, detaillierteren Augen, Gelenken und Hufen. Die individuellen Abzeichen orientieren sich am Porträt.
+- [x] **Wenden statt Rückwärtslaufen.** Im Stall, beim Putzen, auf dem Hof und auf der Weide bremsen die Pferde vor dem Richtungswechsel ab, drehen sich mit sichtbaren Schritten und gehen vorwärts weiter. Die Putzstellen bleiben dabei am richtigen Körperteil.
 
 **Abnahme für 0.9.0** · Majas Stallansicht im Hochformat mit dem gemeldeten Screenshot vergleichen. Auf kleinen und großen Handybildschirmen alle Altersstufen im Stand und über zwei vollständige Richtungswechsel prüfen. Auf schwebende oder rutschende Hufe, abruptes Spiegeln und verdeckte Beine achten.
 
-#### Geplante Funktionen
+#### Neue Funktionen
 
-Die folgenden Punkte sind geplant. Die [Spielregeln für die Beta](KONZEPT.md#spielregeln-für-die-beta) ergänzen den Stand von 0.8.0.
+Die [Spielregeln für die Beta](KONZEPT.md#spielregeln-für-die-beta) ergänzen den Stand von 0.8.0.
 
 | Etappe | Geplante Funktionen | Woran wir den Erfolg erkennen |
 |---|---|---|
@@ -100,7 +100,15 @@ Die folgenden Punkte sind geplant. Die [Spielregeln für die Beta](KONZEPT.md#sp
 
 **Versionsnummer auf dem Titelbildschirm** · Ab v0.9.0 zeigt der Titelbildschirm unten rechts die aktuelle Version an. Die kleine, kontrastreiche Anzeige muss in der APK und im Browser mit der jeweiligen Release-Version übereinstimmen und auf kleinen Hochkantbildschirmen ohne Scrollen mit und ohne Spielstand lesbar sein.
 
-### Spieltests für 0.9.0
+#### Prüfergebnisse der Beta
+
+- Der Touchtest der APK-Spieldateien prüft die Lage des Bodenschattens bei vier Altersstufen von 320 × 568 bis 412 × 915 Pixeln. Für Maja prüft er zusätzlich zwei Richtungswechsel beim Putzen. Der Vergleich mit dem gemeldeten Bild ist [hier möglich](docs/Maja-090.png).
+- Bei acht Pferden auf der Weide erfasste `python3 tests/pasture_fps.py` in Chromium 156.0.8078.79 über jeweils fünf Sekunden **59,8 Aktualisierungen pro Sekunde** bei 1280 × 800 und **58,0** bei 768 × 1024. Der Test zählt die Aktualisierungen der animierten Pferdefigur im Cloud-Browser. Die tatsächliche Bildrate auf dem Handy und den Referenzgeräten bleibt zu messen.
+- Die Übernahme eines Spielstands aus 0.8.0, der Tageswechsel um 00:01 Uhr, die Zeitumstellung und die einmalige Gutschrift der Ausbildung wurden mit simulierten Zuständen geprüft.
+
+### Als Nächstes · Spieltests für 0.9.0 und Korrekturen in 0.9.1
+
+Die Beta ist gebaut. Offen bleiben die Abnahme auf physischen Geräten, die fachliche Prüfung der Pferdebewegung und der Spieltest mit der Zielgruppe. Vor 1.0.0 folgen außerdem die Sicherung und Wiederherstellung des Spielstands.
 
 Zuerst auf einem echten Android-Handy prüfen, wie sicher die Spielerin den bewegten Fleck mit dem richtigen Werkzeug erreicht. Danach bei sechs Hindernissen beobachten, ob sie den Spurwechsel und das Loslassen im grünen Bereich versteht. Je nach Ergebnis die Trefferflächen, Bewegungsgeschwindigkeit und Hilfen anpassen. Mit der Zielgruppe auch die Häufigkeit der Schmiedetermine bei acht Pferden prüfen.
 

@@ -1,25 +1,45 @@
 # Fantastic Ranch · Mein Hof am Sonnenbach
 
-Deutschsprachige Pferdesimulation für Android und den Browser, Version **0.8.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
+Deutschsprachige Pferdesimulation für Android und den Browser, Beta **0.9.0**. Die App läuft offline im Hochformat. Sie braucht weder Konto noch Internetberechtigung. Es gibt keine Werbung, Käufe mit echtem Geld oder Zufallsgewinne.
 
-| Dein erster Hof | Bewegliche Putzstellen | Springen |
+| Erstes Pferd | Maja im Stall | Sattelkammer |
 |---|---|---|
-| ![Start](docs/Hof-080.png) | ![Werkzeugwahl](docs/Putzen-080.png) | ![Parcours](docs/Turnier-080.png) |
+| ![Wahl](docs/Wahl-090.png) | ![Maja auf dem Stroh](docs/Maja-090.png) | ![Vorschau](docs/Sattel-090.png) |
 
-**Update von 0.7.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
+**Update von 0.8.0** · Die APK ist mit demselben Testschlüssel signiert. Installiere sie über die ältere Version, ohne vorher zu deinstallieren. Im Browser dieselbe Adresse und denselben Port verwenden. „Weiterspielen“ öffnet den gespeicherten Hof. „Neues Spiel“ ersetzt ihn erst nach Bestätigung.
 
 ## Auf dem Handy spielen
 
-1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.8.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.8.0.apk.sha256) gehört zur ausgelieferten Datei.
+1. Die [signierte Test-APK](builds/Fantastic-Ranch-0.9.0.apk) herunterladen. Voraussetzung sind Android 8 oder neuer und eine aktuelle Android System WebView. Die [Prüfsumme](builds/Fantastic-Ranch-0.9.0.apk.sha256) gehört zur ausgelieferten Datei.
 2. Ein Erwachsener kann die APK auf dem Zielgerät öffnen und installieren. Android fragt gegebenenfalls nach der Erlaubnis für diese Installationsquelle. Diese Erlaubnis anschließend wieder entziehen.
-3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Die Zeit läuft bei geschlossener App nicht weiter. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
+3. **Fantastic Ranch** öffnen. Das Spiel speichert automatisch auf diesem Gerät. Beim Löschen der App-Daten oder Deinstallieren geht der Hof verloren. Der Hoftag pausiert bei geschlossener App. Nur die Ausbildung und der Tagesaushang richten sich nach der Handyuhr. Ein gestarteter Wertungsritt bleibt bei einem Neustart als Start verbucht.
 
 Der Build ist mit einem lokalen Android-Testschlüssel signiert. Der private Schlüssel ist kein Teil des Repositorys. Für Updates ohne Neuinstallation muss derselbe Schlüssel verwendet werden. Für eine Veröffentlichung von Beginn an einen eigenen, gesicherten Release-Schlüssel nutzen.
 
-## Neu in 0.8.0 · Vom ersten Stall zum Hoffest
+## Neu in 0.9.0 · Dein Team
+
+Wähle zu Beginn Maja oder Fiete. Das zweite Pferd bleibt als Hofpferd bei dir. Wer einen früheren Spielstand lädt, behält die ganze Herde und kann die neuen Funktionen direkt nutzen. Die Versionsnummer steht unten rechts im Titelbild.
+
+**Im Stall** stehen die Hufe auf dem Stroh. Die Pferde gehen vorwärts und wenden mit Zwischenschritten. Augen, Fell, Abzeichen, Mähne und Schweif wurden überarbeitet. Warte beim Putzen kurz, bis dein Pferd nach der Wendung wieder die Seite zeigt.
+
+**Unter Hof → Reitprofil** kannst du Rufname, Haare, Hautfarbe, Helm und Jacke verändern. Mit sechs Schlägen in der Rhythmusübung sammelst du bis zu sechs Punkte Taktgefühl. Tippe, sobald der goldene Ring den weißen trifft. Ein Wertungsritt mit mindestens drei richtigen Spuren bringt fünf Punkte Balance. Eine vollständige Fellpflege gibt drei Punkte Einfühlungsvermögen. Diese Werte zeigen deinen Fortschritt unabhängig vom Pferd.
+
+**Unter Hof → Sattelkammer** wechselst du mit den Pfeilen das Pferd. Wähle Sattel, Schabracke und Schmuck aus. Erst „Anlegen“ zieht den angezeigten Gesamtbetrag ab. Bereits bezahlte Stücke kannst du für dasselbe Pferd kostenlos erneut anlegen. Im Turnier siehst du die Kombination von hinten. Sie verändert die Wertung nicht.
+
+| Titel | Reitfigur | Fiete im Parcours |
+|---|---|---|
+| ![Version](docs/Titel-090.png) | ![Farben](docs/Reitfigur-090.png) | ![Turnier](docs/Ritt-090.png) |
+
+### Was richtet sich nach der Handyuhr?
+
+- **Hof → Heute** bietet jeden Tag ab 00:01 Uhr Ortszeit eine von sieben Aufgaben. Die richtige Entscheidung bringt einmalig 40 HT. Du kannst es erneut versuchen. Wer einen Tag auslässt, verliert nichts.
+- **Ausritt → Reitschule → Ausbildung** startet eine kostenlose Lektion für ein gesundes Reitpferd. Stangenarbeit dauert 15 Minuten und bringt 4 Trainingspunkte, Gangwechsel 30 Minuten und 7 Punkte, Parcourskunde 60 Minuten und 12 Punkte. Bei 100 endet der Fortschritt. Pro Pferd läuft höchstens eine Lektion.
+- Hof und Reitschule zeigen Restzeit und Enduhrzeit. Beim erneuten Öffnen gleicht das Spiel die gespeicherte Endzeit mit der Geräteuhr ab. Eine manuelle Uhränderung kann daher die Restzeit verändern. Der Spieltag wechselt weiterhin nur über den Mond.
+
+## Seit 0.8.0 · Vom ersten Stall zum Hoffest
 
 - **Hof** · Du beginnst mit 150 HT, zwei Boxen, einer Koppel, Maja und Fiete. Tippe auf einen Bauplatz für die Vorschau. Jedes der sechs Gebäude erscheint nach dem Kauf auf dem Hof.
-- **Stall → Bürsten** · Wähle den Striegel für Schlamm, die Kardätsche für Staub und den Kamm für Heu. Wische mit Finger oder Maus über die Stelle am Pferd. Kopf und Schweif bewegen sich und das Pferd tritt vor und zurück. Mit mehr Vertrauen wird es ruhiger. Bereits gereinigte Stellen bleiben beim Schließen sauber. Mit der Tastatur per Tab zum passenden Werkzeug wechseln, mit Eingabe wählen und mit der Leertaste bürsten.
+- **Stall → Bürsten** · Wähle den Striegel für Schlamm, die Kardätsche für Staub und den Kamm für Heu. Wische mit Finger oder Maus über die Stelle am Pferd. Kopf und Schweif bewegen sich und das Pferd geht einige Schritte und wendet. Mit mehr Vertrauen wird es ruhiger. Bereits gereinigte Stellen bleiben beim Schließen sauber. Mit der Tastatur per Tab zum passenden Werkzeug wechseln, mit Eingabe wählen und mit der Leertaste bürsten.
 - **Stall → Beschlag** · Bei Maja ist der erste Termin an Tag 3, bei Fiete an Tag 5. Triff am Amboss dreimal die goldene Zone. Nach dem Erfolg bleibt 14 Spieltage Zeit bis zum nächsten Termin. Fällige Termine bleiben offen und stehen im Kalender. An allen anderen Tagen genügt die Hufkontrolle. Der Rhythmus ist eine Spielregel.
 - **Turnier** · Wähle Springen, Dressur oder eine Kombination. Wische pro Spur einmal nach links oder rechts. Im grünen Feld zählt der Moment des Loslassens. Wische zum Springen nach oben und zum Halten nach unten. Tippe für Schritt oder halte für Trab mindestens 0,3 Sekunden. Mit der Maus gelten dieselben Bewegungen, auf der Tastatur die vier Pfeile sowie S und T. Die Lenkhilfe übernimmt auf Wunsch die Spurwahl.
 - **Ausritt** · Im Tannenwald und am Bergsee entscheidet ihr gemeinsam, wie ihr ein scheues Pferd beruhigt oder den sicheren Weg findet.
@@ -69,11 +89,11 @@ Bei weniger als 60 Punkten erhältst du 60 HT, ab 60 Punkten 120 HT, ab 75 Punkt
 
 ## Entwicklung
 
-Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.8.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die Weide nutzt bewegliche 2D-Figuren mit animierten Beinen. Die Pferde bewegen sich in 2D. Eine frei begehbare 3D-Welt ist nicht enthalten. Die Grafiken wurden für dieses Spiel per Bildgenerierung erstellt. Schriften und Icons liegen mit Lizenztexten in src.
+Das [Konzept](KONZEPT.md) und die [Roadmap](ROADMAP.md) beschreiben auch spätere Ausbaustufen. Diese Version setzt die Spielschleife von 0.1.0 bis 0.9.0 als **illustrierte 2D-Simulation** um. Die Pferde sind gezeichnete Figuren. Der Ausritt ist eine interaktive Szene mit Entscheidungen. Die Weide nutzt bewegliche 2D-Figuren mit animierten Beinen. Die Pferde bewegen sich in 2D. Eine frei begehbare 3D-Welt ist nicht enthalten. Die Grafiken wurden für dieses Spiel per Bildgenerierung erstellt. Schriften und Icons liegen mit Lizenztexten in src.
 
-- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. pasture.js animiert die Pferde. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, die beiden neuen Wege und das Fest. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen.
+- **src/** enthält HTML, CSS, JavaScript, Schriften und Grafiken. Die Spiellogik liegt in model.js, die Ansichten in game.js und das Echtzeitturnier in course.js. week.js enthält den Titel, den Kalender und die Teamansicht. horse.js zeichnet und bewegt die Pferde, pasture.js steuert die Weide. beta.js enthält Reitprofil, Ausrüstung, Rhythmus und Echtzeitfunktionen. care.js steuert die Pflege und die Schmiede. ranch.js enthält die Hofansicht, die beiden neuen Wege und das Fest. life.js zeigt Chronik, Geburtstage und altersgerechte Begegnungen.
 - **android/** enthält die Android-Activity und das Manifest. Die WebView lädt ausschließlich mitgelieferte Dateien über eine interne HTTPS-Adresse.
-- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.8.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
+- **builds/** enthält die APK, ein [Web-Archiv](builds/Fantastic-Ranch-0.9.0-web.zip) und SHA-256-Prüfsummen für beide Dateien.
 
 ### Lokal starten und bauen
 
@@ -90,7 +110,7 @@ Für die APK werden ein JDK 17 oder 21, Android SDK Platform 35, Android Build T
 ```sh
 ./build.sh
 sha256sum -c builds/*.sha256
-adb install -r builds/Fantastic-Ranch-0.8.0.apk
+adb install -r builds/Fantastic-Ranch-0.9.0.apk
 ```
 
 Standardmäßig erzeugt das Skript bei Bedarf einen Debug-Schlüssel im lokalen Android-Verzeichnis. Für einen eigenen Schlüssel KEYSTORE auf eine Keystore-Datei mit einem Schlüsselpaar setzen und STOREPASS über die lokale Geheimnisverwaltung bereitstellen.
@@ -107,3 +127,5 @@ Mit `python3 tests/upgrade.py` werden die Spieldateien beider APKs nacheinander 
 
 
 Mit `python3 tests/ranch_ui.py` werden die beweglichen Pflegeansichten, der Beschlag, die beiden neuen Wege, das Hoffest und der Disziplinwechsel geprüft.
+
+`python3 tests/beta_ui.py` prüft die Beta mit Touch und Tastatur, die Bodenposition bei vier Hochkantgrößen, zwei Wendungen, die Ausbildung mit simuliertem Ablauf und die Zeitgrenze um 00:01 Uhr einschließlich Sommerzeitwechsel.

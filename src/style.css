@@ -1212,8 +1212,8 @@ section.wide {
 .brush > svg {
   height: auto;
 }
-.eye {
-  transform-origin: 154px 27px;
+.lid {
+  transform-origin: 0 0;
   animation: blink 4s infinite;
 }
 @keyframes blink {
@@ -1375,4 +1375,263 @@ details summary {
     margin-bottom: 0;
     font-size: 14px;
   }
+}
+.pony > svg,
+.brush > svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px #52201530);
+}
+.stage > .circle {
+  top: 40%;
+  width: 38px;
+  min-height: 38px;
+}
+
+.brush {
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center bottom;
+}
+.strand {
+  transform-box: fill-box;
+  transform-origin: top right;
+  animation: swish 2.4s ease-in-out infinite alternate;
+}
+@keyframes swish {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.cover {
+  min-height: 0;
+}
+.welcome {
+  bottom: 30px;
+}
+.version {
+  position: absolute;
+  bottom: 4px;
+  right: 9px;
+  color: white;
+  background: #2e201ddd;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-weight: 800;
+}
+.stage {
+  background-position: center bottom;
+  container-type: size;
+}
+.stage .pony {
+  aspect-ratio: 200/130;
+  max-width: 94%;
+  bottom: clamp(27px, 9%, 42px);
+  width: min(94%, calc((100cqh - 98px) * 1.538));
+  height: auto;
+}
+.stage .phase0 {
+  max-width: 70%;
+}
+.stage .phase1 {
+  max-width: 83%;
+}
+.stage > .quest {
+  bottom: -10px;
+}
+
+@container (max-height:360px) {
+  .stage .pony {
+    bottom: 9%;
+  }
+  .stage > .circle {
+    top: 36%;
+  }
+  .stage > .quest {
+    min-height: 36px;
+  }
+}
+@media (max-height: 620px) {
+  .welcome {
+    padding: 7px;
+  }
+  .welcome .soft {
+    margin: 2px;
+  }
+  .cover h1 {
+    top: 4%;
+  }
+}
+.starters,
+.hub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.starters button {
+  flex-direction: column;
+  background: #fff2ce;
+  box-shadow: inset 0 0 0 2px #e6ca94;
+  padding: 12px 8px;
+  justify-content: flex-start;
+}
+.starters img {
+  width: 100%;
+  height: min(145px, 20vh);
+  object-fit: contain;
+}
+.starters span {
+  font-size: 14px;
+  flex: 1;
+}
+.starters b {
+  color: white;
+  background: var(--leaf);
+  border-radius: 16px;
+  padding: 10px 5px;
+  width: 100%;
+  font-size: 14px;
+}
+.hub button,
+.board {
+  font-size: clamp(12px, 3.8vw, 16px);
+  font-weight: bold;
+  background: #e3efdf;
+  color: var(--leaf);
+  box-shadow: 0 2px #beceb9;
+}
+.hub svg {
+  height: 32px;
+  width: 32px;
+}
+.board {
+  width: 100%;
+  background: #ffe5a7;
+  color: #85421a;
+  box-shadow: 0 2px #edc17a;
+}
+.countdowns:not(:empty) {
+  padding: 9px;
+  background: #f4e3c9;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+.profile svg {
+  width: 100px;
+  height: 100px;
+}
+.profile label {
+  min-width: 0;
+}
+.profile + button + article .meter,
+article > .meter {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+}
+.swatches button {
+  width: 42px;
+}
+.swatches i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px #0002;
+}
+.swatches [aria-pressed='true'] i {
+  border: 3px solid white;
+  outline: 2px solid var(--leaf);
+}
+#dress {
+  background: center bottom/cover url(art/stall.webp);
+  border-radius: 22px;
+  margin: 8px auto;
+  height: min(32vh, 275px);
+}
+#dress svg,
+#rider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#choices .events {
+  margin: 3px 0 7px;
+}
+#choices button:not(.primary) {
+  font-size: clamp(11px, 3.45vw, 15px);
+}
+#rider {
+  aspect-ratio: 1/2;
+}
+.canter {
+  animation: canter 0.6s ease infinite alternate;
+}
+.foot1 {
+  animation-delay: -0.6s;
+}
+@keyframes canter {
+  to {
+    transform: translateY(-13px);
+  }
+}
+.beat {
+  height: min(42vh, 310px);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(#21201d66, #21201d88),
+    center/cover url(art/event0.webp);
+  touch-action: none;
+  color: white;
+}
+.beat:before,
+.beat i {
+  content: '';
+  position: absolute;
+  aspect-ratio: 1;
+  width: min(34vw, 17vh, 152px);
+  border: 4px solid white;
+  border-radius: 50%;
+  background: #0b373688;
+}
+.beat i {
+  border-color: #ffcd55;
+  background: none;
+}
+.beat.on:before {
+  background: #08775f;
+}
+.beat b {
+  position: relative;
+  text-shadow: 0 1px 3px #221;
+}
+
+#field.paused *,
+main[inert] .course * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .strand,
+  .lid,
+  .canter {
+    animation: none;
+  }
+}
+/* Keep each horse in its own paint area on the busy meadow. */
+#field .walker {
+  will-change: transform;
+  contain: paint;
+}
+#overlay:has(.wide) {
+  backdrop-filter: none;
 }

@@ -35,7 +35,7 @@ function showHorse(node, interactive) {
   const spots = [[null, ...body[mud]], [null, ...body[dust]], hair]
   spots.forEach(([part, x, y], i) => {
     if (!(h.mud & (1 << i))) return
-    const parent = part ? node.querySelector(part) : svg
+    const parent = part ? node.querySelector(part) : node.querySelector('.back')
     const [, , color, path] = utensils[i]
     parent.insertAdjacentHTML(
       'beforeend',
@@ -51,18 +51,21 @@ function showHorse(node, interactive) {
     if (!node.isConnected) return
     if (overlay.hidden || interactive) {
       const t = (now - start) * 0.001 * speed
-      const step = canStep ? t % (interactive ? 6 : 8) : 2
-      const walk = step < 1 || (step >= 3 && step < 4)
-      const x = Math.min(step, 1) - Math.min(Math.max(0, step - 3), 1)
-      if (canStep) svg.style.transform = 'translateX(' + (x - 0.5) * 12 + '%)'
-      pose(
-        node,
-        t,
-        walk,
-        (interactive ? 0.31 : 0.18) * (0.5 + 0.5 * Math.sin(3 * t)) ** 2,
-        step >= 3,
-        7.2,
-      )
+      const half = interactive ? 5 : 6.5
+      const step = t % half,
+        left = t % (half * 2) >= half
+      const progress = canStep ? smooth(step / 1.35) : 0
+      const turn = canStep ? smooth((step - half + 1.6) / 1.6) : 0
+      if (canStep)
+        svg.style.transform = 'translateX(' + (left ? 0.5 - progress : progress - 0.5) * 11 + '%)'
+      node.dataset.turning = Math.abs(Math.cos(Math.PI * turn)) <= 0.43 ? 'yes' : 'no'
+      pose(node, t, {
+        distance: 22,
+        progress,
+        left: canStep && left,
+        turn,
+        grass: (interactive ? 0.21 : 0.11) * (0.5 + 0.5 * Math.sin(t * 3)) ** 2,
+      })
     }
     requestAnimationFrame(animate)
   }
@@ -121,6 +124,7 @@ function brush() {
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, distance: 0 }
   }
   field.onpointermove = (e) => {
+    if (field.dataset.turning === 'yes') return
     if (!drag || drag.id !== e.pointerId) return
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y

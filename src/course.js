@@ -116,7 +116,7 @@ function begin(practice, drill = null, slow = false) {
     <div id="shadow"></div>
     <strong id="cue"></strong>
     <div id="gate"><b></b><b></b></div>
-    <img draggable="false" id="rider" alt="" src="art/ride${h.id}.webp">
+    <div id="rider">${racingTeam()}</div>
   </div>
   <div class="pad"><div id="timing"><span></span><i></i></div>
   <p id="instruction"></p>
@@ -304,6 +304,7 @@ function finish() {
   cancelAnimationFrame(pendingFrame)
   run = null
   const total = sum(r.base) + sum(r.points)
+  if (!r.practice && r.points[0] >= 12) improve(1, 5)
   if (!r.practice) result(s, h, total)
   go('Turnier')
   const gate = r.drill ?? r.weakest

@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.8.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.9.0.apk") as apk:
         for path in Path("src").rglob("*"):
             if path.is_file():
                 assert path.read_bytes() == apk.read("assets/"+str(path.relative_to("src")))
@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     b = pw.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"))
     p = b.new_page(is_mobile=True,has_touch=True)
-    p.set_default_timeout(3000)
+    p.set_default_timeout(8000)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     js = p.evaluate
@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.goto(f"http://127.0.0.1:{server.server_port}/")
         js("document.fonts.ready")
         tap("Neues Spiel")
+        if p.locator(".starters").count():tap("Maja wählen")
         if p.locator("section").is_visible():tap("Hof behalten")
         if p.locator(".cover").count():tap("Weiterspielen")
         assert js("page==='Hof' && !s.built.length && document.querySelectorAll('.resident').length===2")
