@@ -80,6 +80,16 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 
 ### Als Nächstes · Agenda für die Beta 0.9.0
 
+#### Dringende Bugfixes vor den neuen Funktionen
+
+- [ ] **Bodenkontakt im Stall und beim Putzen.** In 0.8.0 schweben Majas Hufe vor dem Regal. Die Standfläche auf dem Stroh verankern und den Kontaktschatten daran ausrichten. Beim Gehen bleiben belastete Hufe bis zum Abheben fest am Boden.
+- [ ] **Pferdeoptik überarbeiten.** Kopf, Hals, Rumpf und Beine natürlicher proportionieren. Augen, Gelenke und Hufe feiner zeichnen. Fell mit Licht und Schatten modellieren und Mähne und Schweif in beweglichen Strähnen darstellen. Die individuellen Abzeichen müssen wie im Porträt erkennbar bleiben.
+- [ ] **Wenden statt Rückwärtslaufen.** Im Stall, beim Putzen, auf dem Hof und auf der Weide bremsen die Pferde vor dem Richtungswechsel ab, drehen sich mit sichtbaren Schritten und gehen vorwärts weiter. Die Putzstellen bleiben dabei am richtigen Körperteil.
+
+**Abnahme für 0.9.0** · Majas Stallansicht im Hochformat mit dem gemeldeten Screenshot vergleichen. Auf kleinen und großen Handybildschirmen alle Altersstufen im Stand und über zwei vollständige Richtungswechsel prüfen. Auf schwebende oder rutschende Hufe, abruptes Spiegeln und verdeckte Beine achten.
+
+#### Geplante Funktionen
+
 Die folgenden Punkte sind geplant. Die [Spielregeln für die Beta](KONZEPT.md#spielregeln-für-die-beta) ergänzen den Stand von 0.8.0.
 
 | Etappe | Geplante Funktionen | Woran wir den Erfolg erkennen |
