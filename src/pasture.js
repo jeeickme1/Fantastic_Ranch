@@ -16,18 +16,18 @@ function friendNote(x) {
     : 'Lernt die Herde kennen'
 }
 // A jointed side view in local coordinates. The ground is at y=119.
-function figure(id) {
+function figure(id, view = 'pasture') {
   const [coat, shade, hair] = coats[id]
   const legs = [0, 1, 2, 3].map(
     (i) =>
       `<g class="limb" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="${i < 2 ? '#492c2a' : shade}" stroke-width="10"/><path stroke="${i < 2 ? shade : coat}" stroke-width="7"/><path stroke="${id === 0 || id === 4 ? '#fff5df' : shade}" stroke-width="7"/><path stroke="#392831" stroke-width="8"/></g>`,
   )
   return `<svg viewBox="0 0 200 130" aria-hidden="true">
- <defs><linearGradient id="fur${id}" x2="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>
+ <defs><linearGradient id="fur${view}${id}" x2="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>
  <ellipse cx="97" cy="120" rx="72" ry="7" fill="#324219" opacity=".32"/>
- <g class="tail"><path d="M56 46 Q28 37 25 69 T5 104 Q38 107 41 73 Q42 55 56 58" fill="${hair}"/><path d="M48 49 Q34 49 32 77 Q28 97 14 100" fill="none" stroke="#fff1cd" opacity=".32" stroke-width="3"/></g>
+ <g class="tail"><path d="M56 46 C33 38 25 51 24 72 Q24 95 5 103 Q17 106 26 98 L20 105 Q39 100 41 73 Q42 55 56 58" fill="${hair}"/><path d="M48 49 Q34 49 32 77 Q28 97 14 100M39 52 Q31 52 28 72M39 71 Q36 91 29 95" fill="none" stroke="#fff1cd" opacity=".32" stroke-width="1.8"/></g>
  ${legs[0] + legs[1]}
- <path d="M42 59 C42 35 65 34 80 40 Q97 46 122 39 C153 32 156 78 132 82 Q104 93 73 79 Q43 90 42 59" fill="url(#fur${id})" stroke="${shade}" stroke-width="2"/>
+ <path d="M42 59 C42 35 65 34 80 40 Q97 46 122 39 C153 32 156 78 132 82 Q104 93 73 79 Q43 90 42 59" fill="url(#fur${view}${id})" stroke="${shade}" stroke-width="2"/>
  <g class="poll">
  <path fill="${hair}" d="M100 44 Q110 36 122 19 Q131 6 153 13 L130 52 Q107 64 92 55 L106 47Z"/>
  <path d="M114 40 Q130 13 148 15 L154 29 Q139 38 143 64 Q116 85 109 62" fill="${coat}"/>
@@ -35,17 +35,23 @@ function figure(id) {
  <path d="M139 19 Q152 5 163 22 L179 40 Q185 51 171 51 L154 40 Q137 39 139 19" fill="${coat}" stroke="${shade}" stroke-width="1.5"/>
  ${id === 0 || id === 2 || id === 5 || id === 6 ? '<path d="M157 18 L163 23 L' + (id === 2 || id === 6 ? '161 29' : '175 43') + ' L156 25Z" fill="ivory"/>' : ''}
  <path d="M135 18 Q146 6 166 19 L150 18 L143 26Z" fill="${hair}"/>
- <circle cx="154" cy="27" r="3.5" fill="#271c1d"/><circle cx="155" cy="26" r="1" fill="white"/>
+<path fill="${hair}" d="M146 15C125 10 126 36 96 41Q111 42 117 37L111 44Q133 40 136 24L135 31Z"/>
+ <path d="M143 14Q134 11 124 25T106 40 M126 33Q133 27 133 21 M145 17Q154 13 160 17" fill="none" stroke="#fff2d6" stroke-width="1.1" opacity=".45"/>
+ <path d="M150 22Q153 19 157 22" fill="none" stroke="${shade}" stroke-width="1.4"/>
+ <g class="eye"><path d="M148 24Q160 20 159 29Q151 34 148 24" fill="#281927"/><ellipse cx="154" cy="28" rx="3" ry="2.3" fill="#a44f22"/><circle cx="155" cy="26" r="3" fill="#1d1120"/><circle cx="156" cy="25" r="1.2" fill="white"/></g>
  <ellipse cx="174" cy="45" rx="9" ry="7" fill="${shade}"/><circle cx="177" cy="43" r="2" fill="#2f2023"/>
+ <path d="M172 47Q177 50 182 46" fill="none" stroke="#412731" stroke-width="1.4" stroke-linecap="round"/>
  </g>
  ${legs[2] + legs[3]}
- <path d="M46 51 Q55 37 72 49 Q83 63 65 81 L52 82 Q41 68 46 51 M117 54 Q131 42 139 55 L135 80 L124 81Z" fill="${coat}"/>
+ <path d="M46 51 Q55 37 72 49 Q83 63 69 75 L62 82 Q42 80 46 51 M117 54 Q131 42 139 55 Q145 71 132 81 Q116 73 117 54" fill="${coat}"/>
  ${id === 6 ? '<path fill="ivory" d="M47 48 Q58 33 83 44 L72 70 Q52 72 47 48"/><path fill="#a04a21" d="M55 49a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M66 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M70 49a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>' : ''}
  ${id === 4 ? '<path d="M64 39 Q77 55 72 61 T87 84 L109 85 Q84 69 98 57 L93 43Z" fill="ivory"/>' : ''}
+ ${id === 1 ? '<path d="M53 54l2 2m4-8l2 2m5 7l2 2m-13 6l1 1m16-13l1 1m16 2l1 1m6 11l1 1m5-12l1 1m5 8l2 1m13-5l1 1" stroke="#fff9ee" stroke-width="4" opacity=".53" stroke-linecap="round"/>' : ''}
+ <path d="M67 52 Q80 58 68 71Q76 59 67 52 M117 60 Q116 72 125 76Q114 76 117 60" fill="${shade}" opacity=".57"/>
  <path d="M50 47 Q61 38 76 45 M99 48 L115 44" fill="none" stroke="white" opacity=".32" stroke-width="4" stroke-linecap="round"/>
  </svg>`
 }
-function pose(node, seconds, walk, grazing) {
+function pose(node, seconds, walk, grazing, backwards = false, reach = 11) {
   const phase = seconds * 2 * Math.PI
   node
     .querySelector('.poll')
@@ -56,11 +62,12 @@ function pose(node, seconds, walk, grazing) {
   node.querySelectorAll('.limb').forEach((leg, i) => {
     const fore = i % 2,
       x = fore ? 130 : 58
-    const t = (seconds + [0.5, 0.25, 0, 0.75][i]) % 1
+    const t = ((backwards ? 1 - (seconds % 1) : seconds) + [0.5, 0.25, 0, 0.75][i]) % 1
     // Stance lasts 60% of a stride. The hoof travels back at ground speed.
     const swing = Math.max(0, (t - 0.6) / 0.4)
     const lift = walk ? Math.sin(swing * Math.PI) : 0
-    const fx = x + (walk ? (t < 0.6 ? 11 - (22 * t) / 0.6 : -11 + 22 * swing) : i < 2 ? -6 : 6)
+    const fx =
+      x + (walk ? (t < 0.6 ? reach * (1 - (2 * t) / 0.6) : reach * (2 * swing - 1)) : i < 2 ? -6 : 6)
     const fy = 115 - 13 * lift
     const knee = (x + fx) / 2 + (fore ? 2 + 8 * lift : -8 - 6 * lift)
     const d = 'M' + x + ' 70 L' + knee + ' ' + (91 - 6 * lift) + ' L' + fx + ' ' + fy

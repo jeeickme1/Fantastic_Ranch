@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.7.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.8.0.apk") as apk:
         for path in Path("src").rglob("*"):
             if path.is_file():
                 assert path.read_bytes() == apk.read("assets/"+str(path.relative_to("src")))
@@ -31,6 +31,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         tap("Neues Spiel")
         if p.locator("section").is_visible():tap("Hof behalten")
         if p.locator(".cover").count():tap("Weiterspielen")
+        assert js("page==='Hof' && !s.built.length && document.querySelectorAll('.resident').length===2")
+        tap('Zum Stall')
         js("Promise.all(Array.from(document.images).map(i=>i.decode()))")
         assert js("Array.from(document.images).every(i=>i.naturalWidth>0)")
         assert js("$('.view').scrollHeight <= $('.view').clientHeight + 1")
@@ -41,8 +43,27 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Füttern")
     tap("Wasser")
     tap("Bürsten")
-    for _ in range(3):
-        p.locator(".brush .mud").first.tap()
+    cdp = p.context.new_cdp_session(p)
+    def swipe(x,y,dx,dy):
+        for i in range(5):
+            cdp.send('Input.dispatchTouchEvent',dict(type='touchMove' if i else 'touchStart',touchPoints=[dict(x=x+i*dx/4,y=y+i*dy/4)]))
+        cdp.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+    def wipe(i):
+        b=p.locator(f'.brush [data-i="{i}"]').bounding_box()
+        swipe(b['x']+b['width']/2-16,b['y']+b['height']/2,33,0)
+    # A tap and the wrong tool both leave the stain in place.
+    p.touchscreen.tap(200,460)
+    tap('Kamm')
+    wipe(0)
+    assert js('h.mud===7')
+    for i,tool in enumerate(['Striegel','Kardätsche','Kamm']):
+        tap(tool)
+        wipe(i)
+        assert not js(f'h.mud & {1<<i}')
+        if i==0:
+            tap('Schließen')
+            tap('Bürsten')
+            assert p.locator('.brush .stain').count()==2
     tap("Hufe")
     tap("Ausmisten")
     tap("Ausritt")
@@ -72,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert js("s.money===270 && s.day===2 && h.crossed")
     tap("Weiterspielen")
     tap("Hof")
-    p.locator("article button").first.tap()
+    tap('Selbsttränke')
     p.locator("section .primary").tap()
     assert js("s.money===20 && h.care[1]")
     assert js("!buy(s,1,3)")
@@ -92,6 +113,17 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     tap("Losreiten")
     tap("Pausieren")
     tap("Weiterreiten")
+    swipe(240,360,-100,0)
+    assert js('run.lane===0 && !run.feedback')
+    js('run.elapsed=.68*duration()')
+    swipe(190,410,0,-80)
+    assert js('run.jump && sum(run.points)>=9')
+    p.wait_for_timeout(175)
+    assert js("parseFloat($('#rider').style.bottom)>12")
+    tap("Pausieren")
+    tap("Ritt abbrechen")
+    tap("Üben · kostenlos")
+    tap("Losreiten")
     balance=js("s.money")
     # Advance only the animation clock to hit the center of all six windows.
     def perfect():

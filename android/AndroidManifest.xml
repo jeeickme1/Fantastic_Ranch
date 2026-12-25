@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.sonnenbach.fantasticranch" android:versionCode="700" android:versionName="0.7.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.sonnenbach.fantasticranch" android:versionCode="800" android:versionName="0.8.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <application android:label="Fantastic Ranch" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false">
         <activity android:name=".Ranch" android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize">

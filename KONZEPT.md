@@ -5,13 +5,13 @@ Am Anfang erkennst du zwei Pferde am Fell. Später erkennst du sie schon daran, 
 
 Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für Android im Hochformat, Tablet und PC mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
 
-## Ankommen auf Sonnenbach · ab 0.6.0
+## Ankommen auf Sonnenbach · 0.8.0
 
 | Titelbildschirm | Wochenübersicht |
 |---|---|
 | ![Maja und Fiete vor dem Stall](docs/Titelbildschirm.png) | ![Sieben Spieltage mit zwei Turnierterminen](docs/Spielwoche.png) |
 
-Beim ersten Besuch führt **Neues Spiel** direkt zu Maja. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
+Beim ersten Besuch zeigt **Neues Spiel** den einfachen Hof. Maja und Fiete bewegen sich in der Koppel. Es gibt zwei Boxen, grundlegendes Werkzeug und 150 HT. Jeder Ausbau wird auf der Wiese sichtbar. Später steht **Weiterspielen** im Vordergrund. Darunter bleibt die Spielhilfe erreichbar. Ein bestehender Hof wird erst nach ausdrücklicher Bestätigung ersetzt. Der Titel zeigt bereits das nächste kleine Ziel, etwa „Dienstag · Tag 2 · Morgen ist Turnier!“.
 
 Der [anklickbare Entwurf](docs/Titelbildschirm.html) zeigt einen Beispielhof und die Navigation durch eine Spielwoche. Er lässt sich lokal im Browser öffnen, wenn die Ordner docs und src nebeneinander liegen. Die Vorschau verändert keinen Spielstand.
 
@@ -19,7 +19,9 @@ Der [anklickbare Entwurf](docs/Titelbildschirm.html) zeigt einen Beispielhof und
 
 Durch die offene Stalltür fällt goldenes Licht. Eine kleine, fuchsfarbene Stute mit weißer Blesse streckt dir die Nase entgegen. Du gibst ihr den Namen **Maja**. Nebenan steht **Fiete**, ein älterer Schimmel mit dunklen Ohrspitzen. Er wartet schon am Weidetor.
 
-Du tippst auf Maja. Die Kamera fährt auf Schulterhöhe. Getrockneter Schlamm klebt im Winterfell. Unter der Bürste kommt nach und nach ihr glänzendes Fell hervor. Als du eine Stelle am Hals erreichst, streckt sie genüsslich die Oberlippe vor. Diese Lieblingsstelle steht nun in deinem Stallbuch.
+Du öffnest den Stall. Maja tritt neugierig näher, senkt den Kopf und schlägt mit dem Schweif. Du wählst den Striegel für Schlamm, die Kardätsche für Staub und den Kamm für Heu. Die Markierungen folgen ihren Bewegungen. Die Positionen ändern sich je nach Pferd und Tag. Bei einem falschen Werkzeug gibt es einen Hinweis. Mit wachsendem Vertrauen wird Maja ruhiger.
+
+Am dritten Tag steht im Kalender der erste Hufbeschlag an. In der Schmiede formst du das Eisen mit drei gut getimten Schlägen auf dem Amboss. Die Schmiedin übernimmt das Anpassen am Huf. Die nächsten 14 Spieltage gehören zur normalen Hufpflege. Das Intervall dient der Spielbalance.
 
 Beim ersten Spaziergang bleibt Maja vor der Holzbrücke stehen. Du kannst ihr Zeit geben, den flachen Weg durchs Wasser nehmen oder Fiete mitführen. Mit ihm wagt sie sich auf die Brücke. Am Abend klebt ein Foto der beiden im Stallbuch. Für den erfüllten Hofauftrag bekommst du genug Geld, um zwischen einer Selbsttränke und einem ersten Sparziel für den Reitplatz zu wählen.
 
@@ -109,9 +111,7 @@ Im Dienstplan zieht die Spielerin Aufgaben auf ein Teammitglied oder wählt sie 
 
 Die Beispiele sind frei wählbar. Fest sind nur die beiden Turniertage. Die nächste Strecke bleibt bis zum Termin zum Üben verfügbar. Übungen kosten weder Geld noch Zeitfenster und zahlen kein Preisgeld. Ein gewerteter Ritt kostet ein Zeitfenster. Gesundheits- und Ruhevorgaben gelten weiterhin. Wer einen Cup auslässt, kann über Hofaufträge weitersparen.
 
-Zum Geschicklichkeitsparcours kommen später Dressur und Springen. Vor der Anmeldung sieht die Spielerin Strecke, Anforderungen und Preisstaffel. Gegner haben feste, sichtbare Zielwerte.
-
-Im Geschicklichkeitsparcours lenkt die Spielerin durch Tore, hält an einer Markierung und wählt vor der Brücke das passende Tempo. Eine breite Spur hilft beim Lenken. Auf Wunsch übernimmt das Spiel die Richtung und die Spielerin gibt nur Tempo und Halt vor. Die Preisstaffel bleibt gleich.
+Vor dem Start stehen Springen, Dressur und eine Kombination zur Auswahl. Die Spielerin wechselt mit seitlichen Wischgesten die Spur. Am Hindernis wischt sie aufwärts, zum Halten abwärts. Tippen bedeutet Schritt, kurzes Halten und Loslassen Trab. Der Zeitpunkt des Loslassens bestimmt die Timingpunkte. Die Lenkhilfe übernimmt auf Wunsch die Richtung.
 
 - Wie in 0.5.0 kommen 60 Punkte aus dem Ritt (24 für die Spur, 18 für die Hilfen, 18 für das Timing) und 40 aus der Vorbereitung (15 Pflege, 10 Vertrauen, 15 Ausbildung).
 - Für einen abgeschlossenen Lauf gibt es je nach Gesamtpunktzahl **einen** Betrag. Unter 60 Punkten sind es 60 HT, ab 60 sind es 120 HT, ab 75 sind es 200 HT und ab 90 sind es 300 HT.
@@ -139,7 +139,7 @@ Das wichtigste Grafikbudget fließt in die Pferde. Hufe setzen passend zum Gang 
 | Ansicht | Bild und Bedienung |
 |---|---|
 | Hof | Schräge Übersicht, mit Ziehen verschieben und per Mausrad oder zwei Fingern zoomen. Oben stehen Tageszeit und Geld, unten Hofkarte, Herde, Team und Stallbuch. |
-| Pferd | Große Nahansicht mit höchstens drei direkten Aktionen. Bürste mit Maus oder Finger führen, alternativ einmal antippen. Ein Umriss zeigt die nächste Stelle. |
+| Pferd | Große Nahansicht mit höchstens drei direkten Aktionen. Werkzeug wählen und mit Maus oder Finger über die Stelle streichen. Ein Umriss zeigt die nächste Stelle. |
 | Reiten | Ruhige Kamera leicht über dem Pferderücken. Pfeiltasten oder große Bildschirmtasten für Richtung, Gangart und Halt. Optionaler Lenkassistent. |
 | Ausbau | Gebäude vor dem Kauf direkt auf dem Hof betrachten. Vorher und nachher stehen Kosten, Plätze und eingesparte Aufgaben nebeneinander. |
 

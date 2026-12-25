@@ -69,15 +69,15 @@ function backGame() {
     return true
   }
   if (page === 'Titel') return false
-  if (page !== 'Stall') {
-    go('Stall')
+  if (page !== 'Hof') {
+    go('Hof')
     return true
   }
   titleScreen()
   return true
 }
 overlay.onclick = (e) => {
-  if (e.target === overlay) closeSheet()
+  if (!run && e.target === overlay) closeSheet()
 }
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') backGame()
@@ -103,17 +103,6 @@ function cost(n) {
 function horsePic(x) {
   return `<img draggable="false" alt="${x.name}" src="art/${x.id === 6 ? pipPictures[phase(x)] : x.id}.webp">`
 }
-function dirt() {
-  return [
-    [35, 48],
-    [55, 42],
-    [69, 49],
-  ]
-    .map(([x, y], i) =>
-      h.mud & (1 << i) ? `<span class="mud" data-i="${i}" style="left:${x}%;top:${y}%"></span>` : '',
-    )
-    .join('')
-}
 function quest() {
   if (h.sick) return 'Ruf die Tierärztin'
   if (s.task === 2 && !s.job && !earned(s)) return 'Auftrag · Zeit zu zweit'
@@ -128,10 +117,10 @@ function render() {
   if (page === 'Titel') return titleScreen()
   save()
   const tabs = [
+    ['house', 'Hof'],
     ['fence', 'Stall'],
     ['trees', 'Ausritt'],
     ['trophy', 'Turnier'],
-    ['house', 'Hof'],
   ]
   main.innerHTML = `<div class="top">
     ${btn(weekday(s.day).slice(0, 2) + ' · Tag ' + s.day + (cup(s.day) ? ' ★' : ''), 'calendar()', 'pill day')}
@@ -141,10 +130,12 @@ function render() {
   ${
     page === 'Stall'
       ? stable()
-      : `<div class="scroll"><div class="banner ${page}"><h1>${page === 'Hof' ? 'Sonnenbach' : page}</h1></div>
+      : `<div class="scroll">${page === 'Hof' ? yard() : `<div class="banner ${page}"><h1>${page}</h1></div>`}
     <div class="content">${page === 'Hof' ? farm() : picker() + (page === 'Ausritt' ? outing() : tournament())}</div></div>`
   }
   <nav>${tabs.map(([i, t]) => btn(icon(i) + t, "go('" + t + "')", page === t ? 'active' : '')).join('')}</nav>`
+  if (page === 'Hof') animateYard()
+  if (page === 'Stall') showHorse($('.pony'), false)
 }
 function picker() {
   return `<div class="row pick">${circle('chevron-left', 'switchHorse(-1)', 'Vorheriges Pferd')}
@@ -155,7 +146,7 @@ function stable() {
   return `<div class="view">
     <div class="stage ${s.slots === 0 ? 'evening' : ''}">
     ${btn(icon('book-open') + phaseNames[phase(h)] + ' · ' + ageText(h), 'diary(' + h.id + ')', 'badgeAge')}
-    <div class="pony phase${phase(h)}" role="button" aria-label="Streicheln" onclick="closeUp()" tabindex="0" onkeydown="if(event.key==='Enter')closeUp()">${horsePic(h)}${dirt()}</div>
+    <div class="pony phase${phase(h)}" role="button" aria-label="Streicheln" onclick="closeUp()" tabindex="0" onkeydown="if(event.key==='Enter')closeUp()"></div>
     ${circle('chevron-left', 'switchHorse(-1)', 'Vorheriges Pferd')}
     ${circle('chevron-right', 'switchHorse(1)', 'Nächstes Pferd')}
     ${btn(icon(s.job ? 'circle-check' : 'clipboard-list') + quest() + icon('chevron-right'), h.sick ? 'health()' : 'job()', 'quest')}
@@ -169,14 +160,16 @@ function stable() {
       <div class="care">${careNames
         .map((name, i) =>
           btn(
-            `<img alt="" src="art/item${i}.webp">${name}` +
-              (h.care[i]
-                ? '<em aria-hidden="true">✓</em>'
-                : i === 5 && h.sick
-                  ? '<em aria-hidden="true" class="red">!</em>'
-                  : ''),
+            `<img alt="" src="art/item${i}.webp">${i === 3 && shoeDue(h) ? 'Beschlag' : name}` +
+              (i === 3 && shoeDue(h)
+                ? '<em aria-hidden="true" class="red">!</em>'
+                : h.care[i]
+                  ? '<em aria-hidden="true">✓</em>'
+                  : i === 5 && h.sick
+                    ? '<em aria-hidden="true" class="red">!</em>'
+                    : ''),
             'care(' + i + ')',
-            h.care[i] ? 'done' : '',
+            h.care[i] && !(i === 3 && shoeDue(h)) ? 'done' : '',
           ),
         )
         .join('')}</div>
@@ -208,6 +201,7 @@ function setName() {
 }
 function care(i) {
   if (i === 5) return health()
+  if (i === 3 && shoeDue(h)) return smith()
   if (h.care[i]) return toast('Schon erledigt. ' + h.name + ' freut sich!')
   if (i === 2) return brush()
   const feedback = [
@@ -229,25 +223,6 @@ function care(i) {
   setTimeout(() => bubble.remove(), 1350)
   toast(feedback[i] + (before === 100 ? '' : ' ♥ +' + (h.trust - before)))
 }
-function brush() {
-  brushing = true
-  modal(
-    'Fellpflege',
-    `<p>Streiche über die drei Schlammflecken oder tippe sie an.</p>
-    <div class="brush">${horsePic(h)}${dirt()}</div>` +
-      btn('Nächste Stelle bürsten', 'cleanNext()', 'primary'),
-  )
-  const wipe = (e) => {
-    if (!brushing || (!e.buttons && e.type === 'pointermove')) return
-    const spot = document.elementFromPoint(e.clientX, e.clientY)
-    if (spot && spot.classList.contains('mud')) clean(spot)
-  }
-  $('.brush').onpointerdown = wipe
-  $('.brush').onpointermove = wipe
-}
-function cleanNext() {
-  clean($('.brush .mud'))
-}
 function clean(spot) {
   if (!spot) return
   h.mud &= ~(1 << Number(spot.dataset.i))
@@ -263,7 +238,7 @@ function clean(spot) {
     }
     closeSheet()
     pet()
-    toast('Lieblingsstelle am Hals gefunden! ♥ +2')
+    toast('Fell und Mähne glänzen!')
   }
   save()
 }
@@ -351,7 +326,7 @@ function night() {
 }
 function sleep() {
   nextDay(s)
-  go('Stall')
+  go('Hof')
   if (birthdays().length) birthdayParty()
   else toast(weekday(s.day) + ' · ' + cupHint(s.day))
 }
@@ -401,6 +376,7 @@ function outing() {
       : `<article><h3>${icon('route')} Zum Sonnenbach</h3>
   <p>Führe dein Pferd oder reite zur Holzbrücke. Welche Entscheidung stärkt euer Vertrauen?</p>
   ${btn('Los geht’s · 1 Zeitfenster', 'ride()', 'primary', !!issue)}</article>
+  ${routes(issue)}
   <article><h3>${icon('graduation-cap')} Training · ${h.skill}%</h3>${progress(h.skill)}
   <p>Übe Tempowechsel. ${s.built.includes(1) ? 'Auf deinem Reitplatz lernst du schneller.' : 'Mit eigenem Reitplatz gibt es täglich eine Extra-Einheit.'}</p>
   ${btn('Trainieren · ' + (s.built.includes(1) && !s.lesson ? 'Extra-Einheit' : '1 Zeitfenster'), 'train()', 'secondary', !!lesson || h.skill >= 100)}</article>
@@ -566,10 +542,13 @@ function trainStep(i) {
   )
 }
 function farm() {
-  return `<h2>Deine Ranch</h2><p>${s.herd.length} von ${capacity(s)} Boxen belegt · Versorgung ${fee(s)} HT pro Tag</p>
+  return `<div class="row"><h2>Sonnenbach</h2><small>Ausbau ${s.built.length}/6</small></div>
+  ${btn(icon('fence') + ' Zu ' + h.name + ' · ' + (shoeDue(h) ? 'Beschlag fällig' : quest()), "go('Stall')", 'primary')}
+  <p>${s.herd.length} von ${capacity(s)} Boxen belegt · Versorgung ${fee(s)} HT pro Tag</p>
   ${btn(icon('users') + 'Hofteam & Weideplan', 'team()', 'primary')}${savings()}
   ${s.herd.length < 8 ? btn(icon('shopping-bag') + 'Zum Pferdemarkt', "document.getElementById('market').scrollIntoView()", 'secondary') : ''}
-  <div class="map" >${buildings.map(([name, , info, ico], i) => btn(icon(ico) + (s.built.includes(i) ? '✓' : '+'), 'preview(0,' + i + ')', s.built.includes(i) ? 'built' : '', false, name)).join('')}</div>
+  ${btn('Hoffest & Hofschmuck', 'festival()', 'secondary')}
+  <h2>Deine Bauplätze</h2>
   ${buildings
     .map(
       ([name, price, info, ico], i) => `<article><h3>${icon(ico)} ${name}</h3><p>${info}</p>
@@ -586,7 +565,7 @@ function preview(m, i) {
   const issue = buildIssue(i) || (price > s.money ? 'Dir fehlen ' + (price - s.money) + ' HT.' : '')
   modal(
     name,
-    `<div class="map"><span class="built slot${i}">${icon(ico)}</span></div><p>${info}</p>
+    `<img class="building" alt="" src="art/bld${i}.webp"><p>${info}</p>
  <p>Nach dem Bau · ${s.money - price} HT<br>Tageskosten · ${fee(s)} HT plus bis zu ${payroll()} HT Lohn</p>` +
       (issue ? '<p class="warn">' + issue + '</p>' : '') +
       btn(s.goal === i ? 'Sparziel entfernen' : 'Dafür spare ich', 'setGoal(' + i + ')', 'secondary') +

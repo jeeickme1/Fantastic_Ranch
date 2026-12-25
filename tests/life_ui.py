@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-    with zipfile.ZipFile("builds/Fantastic-Ranch-0.7.0.apk") as apk:
+    with zipfile.ZipFile("builds/Fantastic-Ranch-0.8.0.apk") as apk:
         apk.extractall(tmp)
     server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(Path(tmp)/'assets')))
     threading.Thread(target=server.serve_forever,daemon=True).start()

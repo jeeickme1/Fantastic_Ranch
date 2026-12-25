@@ -11,15 +11,15 @@ function titleScreen() {
     <img id="maja" src="art/0.webp" alt="Maja">
     <div class="welcome"><h2>Mein Hof am Sonnenbach</h2>
     <p>${exists ? weekday(s.day) + ' · Tag ' + s.day + ' · ' + cupHint(s.day) : 'Maja und Fiete warten auf dich!'}</p>
-    ${exists ? btn('Weiterspielen', "go('Stall')", 'primary') : ''}
+    ${exists ? btn('Weiterspielen', "go('Hof')", 'primary') : ''}
     ${btn('Neues Spiel', exists ? 'askNew()' : 'fresh()', exists ? 'soft' : 'primary')}
     ${btn('Spielhilfe', 'helpGame()', 'soft')}</div></div>`
 }
 function fresh() {
+  discipline = 0
   s = start()
   h = s.herd[0]
-  go('Stall')
-  toast('Tippe auf die Morgenpflege für deinen ersten Auftrag.')
+  go('Hof')
 }
 function askNew() {
   modal(
@@ -37,9 +37,9 @@ function helpGame() {
   modal(
     'Deine erste Woche',
     `<h3>Montag · Ankommen</h3>
-    <p>Erledige die fünf Pflegeaufgaben. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
+    <p>Öffne den Stall und erledige die fünf Pflegeaufgaben. Beim Bürsten wählst du zu jeder Stelle das passende Werkzeug. Steht dort „Beschlag“, wartet die Schmiedin auf dich. Unter Ausritt kannst du die Herde auf die Weide bringen und beobachten. Hol dir den Tageslohn über den Hofauftrag.</p>
     <h3>Dienstag · Üben</h3><p>Trainiere Tempowechsel oder erkunde den Bach. Im Turnier kannst du die nächste Strecke kostenlos ausprobieren.</p>
-    <h3>Mittwoch und Samstag · Cup</h3><p>Lenke auf die richtige Spur und gib im grünen Feld die angezeigte Hilfe. Pflege, Vertrauen und Training zählen mit.</p>
+    <h3>Mittwoch und Samstag · Cup</h3><p>Wische seitwärts zur richtigen Spur. Im grünen Feld wischst du zum Springen nach oben, zum Halten nach unten. Tippe für Schritt oder halte für Trab. Pflege, Vertrauen und Training zählen mit.</p>
     <h3>Groß werden</h3><p>Unter Hof → Pferdemarkt findest du Flora mit Pip und den Senior Bruno. Tippe im Stall auf das Alter für die Chronik. Ein Jahr dauert 28 Spieltage. Im Kalender kannst du das Älterwerden pausieren.</p>
     <h3>Dein Tempo</h3><p>Tippe auf den Tag für den Kalender und auf den Mond für den Abend. Unter Hof findest du dein Team. Nur du lässt die Zeit weiterlaufen.</p>` +
       btn('Verstanden', 'closeSheet()', 'primary'),
@@ -67,6 +67,12 @@ function calendar() {
     })
     .join('')}</div>
   <p>★ Sonnenbach-Cup · Mittwoch und Samstag</p>
+  <p>Hufbeschlag · ${
+    s.herd
+      .filter((x) => phase(x) === 2)
+      .map((x) => x.name + ' ' + (shoeDue(x) ? 'heute' : 'Tag ' + shoeDate(x)))
+      .join(' · ') || 'keine Termine'
+  }</p>
   <article><h3>${cupHint(s.day)}</h3>
   <p>${s.slots} von 2 Zeitfenstern frei. Üben geht jeden Tag. ${cup(s.day) ? 'Nächster Cup am ' + weekday(nextCup(s.day, true)) + ' (Tag ' + nextCup(s.day, true) + ').' : ''}</p>
   ${btn('Zum Parcours', "go('Turnier')", 'primary')}</article>${birthdayPlan()}` +

@@ -27,7 +27,10 @@ const courses = [
   ],
 ]
 let gates = courses[0]
-const cues = ['Schritt', 'Trab', 'Halt']
+const cues = ['Schritt', 'Trab', 'Halt', 'Sprung']
+const gestures = ['Tippen', 'Kurz halten und loslassen', '↓ Nach unten wischen', '↑ Nach oben wischen']
+const disciplines = ['Springen', 'Dressur', 'Kombination']
+let discipline = 0
 function tournament() {
   if (sportIssue(s, h))
     return (
@@ -57,9 +60,13 @@ function tournament() {
 function brief(practice) {
   modal(
     practice ? 'Übungsritt' : 'Wertungsritt',
-    `<p>1. Tippe auf die passende Spur, um dein Pferd zum Tor zu lenken.</p>
-  <p>2. Wenn der weiße Zeiger im grünen Feld ist, tippe auf die geforderte Hilfe. Je näher an der Mitte, desto besser.</p>
-  <p>Pro Tor gibt es 4 Punkte für die Spur, 3 für die Hilfe und 3 für das Timing. Bei falscher Hilfe gibt es keine Punkte für Timing.</p>
+    `<div class="events">${disciplines.map((name, i) => btn(name, 'discipline=' + i + ';brief(' + practice + ')', discipline === i ? 'selected' : '')).join('')}</div>
+  <p>Wische pro Spur einmal nach links oder rechts.</p>
+  <p>Im grünen Feld zählt der Moment, in dem du loslässt.</p>
+  <article>${discipline !== 1 ? '↑ Nach oben wischen · Springen<br>' : ''}${discipline !== 0 ? 'Tippen · Schritt<br>Halten (0,3 s) · Trab<br>↓ Nach unten wischen · Halt' : ''}</article>
+  <details><summary>Punkte & Tastatur</summary>
+  <p>4 Punkte für die Spur, 3 für die Hilfe und bis zu 3 für den Zeitpunkt der richtigen Hilfe.</p>
+  <p>Pfeiltasten zum Lenken, Springen und Halten. S für Schritt, T für Trab.</p></details>
   <p>${practice ? 'Ohne Preisgeld und Zeitverbrauch.' : 'Ein Abbruch zählt als Start ohne Gewinn.'}</p>
   ${btn('Lenkhilfe · ' + (s.assist ? 'An' : 'Aus'), 'assist(' + practice + ')', 'secondary')}
   ${btn('Losreiten', 'begin(' + practice + ')', 'primary')}`,
@@ -76,6 +83,10 @@ function begin(practice, drill = null, slow = false) {
   main.inert = false
   const date = nextCup(s.day)
   gates = courses[(Math.floor((date - 1) / 7) * 2 + (date % 7 === 6 ? 1 : 0)) % courses.length]
+  gates = gates.map(([lane, type], i) => [
+    lane,
+    discipline === 0 || (discipline === 2 && i % 2 === 0) ? 3 : type,
+  ])
   run = {
     practice,
     index: drill ?? 0,
@@ -102,17 +113,18 @@ function begin(practice, drill = null, slow = false) {
   main.innerHTML = `<div class="course">
   <div class="row"><h3 id="count"></h3>${circle('pause', 'pauseRun()', 'Pausieren')}</div>
   <div class="track">
+    <div id="shadow"></div>
     <strong id="cue"></strong>
     <div id="gate"><b></b><b></b></div>
-    <img id="rider" alt="" src="art/ride${h.id}.webp">
+    <img draggable="false" id="rider" alt="" src="art/ride${h.id}.webp">
   </div>
   <div class="pad"><div id="timing"><span></span><i></i></div>
-  <p id="instruction">Spur wählen und im grünen Feld Hilfe geben</p>
-  <div class="lanes">${['Links', 'Mitte', 'Rechts'].map((t, i) => btn(t, 'steer(' + i + ')')).join('')}</div>
-  <div class="lanes">${cues.map((t, i) => btn(t, 'cue(' + i + ')', 'primary')).join('')}</div>
+  <p id="instruction"></p>
+  <div class="hint">${s.assist ? 'Lenkhilfe aktiv' : '← Seitwärts wischen zum Lenken →'}</div>
   </div></div>`
+  bindGestures($('.course'))
   newGate()
-  requestAnimationFrame(frame)
+  scheduleFrame()
 }
 function newGate() {
   const r = run
@@ -122,7 +134,11 @@ function newGate() {
   $('#count').textContent =
     (r.practice ? 'Übung' : 'Tor') + ' ' + (r.index + 1) + '/6 · ' + sum(r.points) + ' Punkte'
   $('#cue').textContent = ['Links', 'Mitte', 'Rechts'][lane] + ' · ' + cues[type]
-  $('#instruction').textContent = 'Erst lenken, dann im grünen Feld tippen'
+  $('#instruction').textContent = gestures[type] + ' · im grünen Feld'
+  $('#gate').classList.toggle('jump', type === 3)
+  $('#rider').style.bottom = '12%'
+  $('#shadow').style.transform = 'translateX(-50%)'
+  r.jump = false
   $('#timing span').style.left = (0.73 - r.width) * 100 + '%'
   $('#timing span').style.width = r.width * 200 + '%'
   hooves()
@@ -133,10 +149,50 @@ function steer(i) {
   if (!run || run.feedback || run.paused) return
   run.lane = s.assist ? gates[run.index][0] : i
   $('#rider').style.left = 17 + run.lane * 33 + '%'
-  document
-    .querySelectorAll('.lanes button')
-    .forEach((el, k) => el.classList.toggle('selected', k === run.lane))
+  $('#shadow').style.left = $('#rider').style.left
 }
+function bindGestures(surface) {
+  // Some WebViews suppress the click immediately after a swipe.
+  const pause = surface.querySelector('button')
+  pause.onpointerup = (e) => {
+    if (e.isPrimary && e.button === 0) pauseRun()
+  }
+  let start
+  surface.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0 || run.paused || run.feedback || e.target.closest('button'))
+      return
+    surface.setPointerCapture(e.pointerId)
+    start = { id: e.pointerId, x: e.clientX, y: e.clientY, time: e.timeStamp, index: run.index }
+  }
+  surface.onpointercancel = () => (start = null)
+  surface.onpointerup = (e) => {
+    if (!start || start.id !== e.pointerId) return
+    const down = start
+    start = null
+    if (!run || down.index !== run.index || run.paused || run.feedback) return
+    const dx = e.clientX - down.x,
+      dy = e.clientY - down.y
+    if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy))
+      return steer(Math.max(0, Math.min(2, run.lane + Math.sign(dx))))
+    if (Math.abs(dy) >= 24) return cue(dy < 0 ? 3 : 2)
+    cue(e.timeStamp - down.time >= 300 ? 1 : 0)
+  }
+}
+document.addEventListener('keydown', (e) => {
+  if (!run || run.paused || e.repeat) return
+  const actions = {
+    ArrowLeft: () => steer(Math.max(0, run.lane - 1)),
+    ArrowRight: () => steer(Math.min(2, run.lane + 1)),
+    ArrowUp: () => cue(3),
+    ArrowDown: () => cue(2),
+    s: () => cue(0),
+    t: () => cue(1),
+  }
+  if (Object.hasOwn(actions, e.key)) {
+    e.preventDefault()
+    actions[e.key]()
+  }
+})
 function drawGate(t) {
   const lane = gates[run.index][0],
     z = 0.18 + t * t
@@ -150,10 +206,17 @@ function drawGate(t) {
     '%;height:' +
     z * 27 +
     '%'
-  $('#timing i').style.left = t * 100 + '%'
+  if (run.jump && t > 0.88) $('#gate').style.zIndex = '1'
+  if (!run.feedback) $('#timing i').style.left = Math.min(t, 1) * 100 + '%'
 }
 function duration() {
   return (run.slow ? 2500 : 0) + 4200 - run.index * 250 + (s.assist ? 800 : 0)
+}
+// Only one clock may advance the run, including after a quick retry.
+let pendingFrame
+function scheduleFrame() {
+  cancelAnimationFrame(pendingFrame)
+  pendingFrame = requestAnimationFrame(frame)
 }
 function frame(now) {
   const r = run
@@ -162,6 +225,13 @@ function frame(now) {
   r.last = now
   if (!r.paused) {
     if (r.feedback) {
+      if (r.jump) {
+        const flight = Math.min(1, r.elapsed / 840)
+        const height = 4 * flight * (1 - flight)
+        $('#rider').style.bottom = 12 + height * 24 + '%'
+        $('#shadow').style.transform = 'translateX(-50%) scale(' + (1 - 0.46 * height) + ')'
+        drawGate(r.takeoff + (1.28 - r.takeoff) * flight)
+      }
       if (r.elapsed > 960) {
         r.index++
         if (r.drill != null || r.index === 6) return finish()
@@ -173,7 +243,7 @@ function frame(now) {
       if (t >= 1) cue(-1)
     }
   }
-  requestAnimationFrame(frame)
+  scheduleFrame()
 }
 function scoreGate(lane, correct, delta, width) {
   return [
@@ -204,6 +274,8 @@ function cue(i) {
           ? 'Etwas zu früh'
           : 'Etwas zu spät'
   tone(sum(pts) === 10 ? 900 : 320)
+  r.takeoff = r.elapsed / duration()
+  r.jump = i === 3
   r.feedback = true
   r.elapsed = 0
 }
@@ -223,11 +295,13 @@ function resumeRun() {
   run.last = 0
 }
 function abortRun() {
+  cancelAnimationFrame(pendingFrame)
   run = null
   go('Turnier')
 }
 function finish() {
   const r = run
+  cancelAnimationFrame(pendingFrame)
   run = null
   const total = sum(r.base) + sum(r.points)
   if (!r.practice) result(s, h, total)

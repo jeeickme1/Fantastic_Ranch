@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.7.0** ist eine illustrierte 2D-Simulation für Android und Browser. Ab 0.8.0 stehen die nächsten Erweiterungen an. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.8.0** ist eine illustrierte 2D-Simulation für Android und Browser. In 0.9.0 folgt der Betatest. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -70,9 +70,17 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 
 **Noch im Spieltest mit der Zielgruppe zu prüfen** · Findet die Spielerin Pips nächsten Geburtstag? Kann sie erklären, warum Bruno keine Turniere bestreitet und welchen Gruß er für das Hoffest übt?
 
-### Als Nächstes · 0.8.0
+### 0.8.0 · Vom ersten Stall zum Sonnenbach-Hoffest
 
-Zuerst den geübten Seniorengruß und die Bodenarbeit der Jungpferde als kleine Hoffestvorführung spielbar machen. Danach Dressur und Springen mit gezielten Übungsrunden sowie Wald- und Seeweg ergänzen. Ein Hof, auf dem alle Pferde bereits im Ruhestand sind, muss das Fest ohne Turnierstart erreichen können.
+- Der erste Spielbildschirm zeigt die zwei Pferde auf der Koppel, den einfachen Stall und sechs freie Bauplätze. Die Hofansicht bildet den Ausbau ab.
+- Die Pferde bewegen Kopf, Schweif und Beine in der Pflege. Beim Putzen wechseln die Stellen je Pferd und Tag. Striegel, Kardätsche und Kamm haben jeweils einen eigenen Zweck.
+- Erwachsene Pferde bekommen in größeren Abständen einen Schmiedetermin. Die tägliche Hufkontrolle bleibt erhalten. Der Beschlag erfordert drei Treffer am Amboss.
+- Springen, Dressur und Kombination nutzen Wischgesten, Tippen und Halten. Die Wertung berücksichtigt weiterhin Pflege, Vertrauen, Ausbildung und das Timing der Spielerin.
+- Wald und See bieten weitere Entscheidungen. Das Hoffest ist über Tagesaufträge erreichbar. Auch Jungpferde und Senioren können vor Publikum zeigen, was sie gelernt haben.
+
+### Als Nächstes · 0.9.0
+
+Zuerst auf einem echten Android-Handy prüfen, wie sicher die Spielerin den bewegten Fleck mit dem richtigen Werkzeug erreicht. Danach bei sechs Hindernissen beobachten, ob sie den Spurwechsel und das Loslassen im grünen Bereich versteht. Je nach Ergebnis die Trefferflächen, Bewegungsgeschwindigkeit und Hilfen anpassen. Mit der Zielgruppe auch die Häufigkeit der Schmiedetermine bei acht Pferden prüfen.
 
 | Minor-Release | Spielbarer Inhalt | Abnahmetest |
 |---|---|---|
