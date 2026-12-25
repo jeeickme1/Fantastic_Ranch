@@ -88,6 +88,8 @@ Die folgenden Punkte sind geplant. Die [Spielregeln für die Beta](KONZEPT.md#sp
 | 2 · Im Takt | Eine Rhythmusübung mit zeitgenauem Tippen oder Klicken ergänzen. | Die Rückmeldung unterscheidet zu früh, im Takt und zu spät. Wischgesten beim Springen funktionieren weiterhin. |
 | 3 · Die Uhr am Hof | Tägliches Ereignis ab 00:01 Uhr Ortszeit und Pferdeausbildung mit Echtzeit-Countdown nach der Handyuhr. | Wechsel um 00:01 bei offener und geschlossener App prüfen. Neustart, Zeitumstellung und Zurückstellen der Uhr führen zu keiner doppelten Belohnung. Ein Spieltagwechsel überspringt keine Ausbildungszeit. |
 
+**Versionsnummer auf dem Titelbildschirm** · Ab v0.9.0 zeigt der Titelbildschirm unten rechts die aktuelle Version an. Die kleine, kontrastreiche Anzeige muss in der APK und im Browser mit der jeweiligen Release-Version übereinstimmen und auf kleinen Hochkantbildschirmen ohne Scrollen mit und ohne Spielstand lesbar sein.
+
 ### Spieltests für 0.9.0
 
 Zuerst auf einem echten Android-Handy prüfen, wie sicher die Spielerin den bewegten Fleck mit dem richtigen Werkzeug erreicht. Danach bei sechs Hindernissen beobachten, ob sie den Spurwechsel und das Loslassen im grünen Bereich versteht. Je nach Ergebnis die Trefferflächen, Bewegungsgeschwindigkeit und Hilfen anpassen. Mit der Zielgruppe auch die Häufigkeit der Schmiedetermine bei acht Pferden prüfen.
