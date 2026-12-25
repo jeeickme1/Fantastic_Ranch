@@ -1,6 +1,6 @@
 # Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
 
-Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.8.0** ist eine illustrierte 2D-Simulation für Android und Browser. In 0.9.0 folgt der Betatest. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
+Grundlage ist das [Spielkonzept](KONZEPT.md). Der aktuelle Spielstand **0.8.0** ist eine illustrierte 2D-Simulation für Android und Browser. Für die Beta 0.9.0 sind drei Etappen geplant. Die Hochkantansicht auf dem Handy hat Vorrang. Ab der Beta testen wir zusätzlich auf Tablet und PC.
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
@@ -78,7 +78,17 @@ Pflegen → trainieren → antreten → Geld verdienen → bauen → Zeit gewinn
 - Springen, Dressur und Kombination nutzen Wischgesten, Tippen und Halten. Die Wertung berücksichtigt weiterhin Pflege, Vertrauen, Ausbildung und das Timing der Spielerin.
 - Wald und See bieten weitere Entscheidungen. Das Hoffest ist über Tagesaufträge erreichbar. Auch Jungpferde und Senioren können vor Publikum zeigen, was sie gelernt haben.
 
-### Als Nächstes · 0.9.0
+### Als Nächstes · Agenda für die Beta 0.9.0
+
+Die folgenden Punkte sind geplant. Die [Spielregeln für die Beta](KONZEPT.md#spielregeln-für-die-beta) ergänzen den Stand von 0.8.0.
+
+| Etappe | Geplante Funktionen | Woran wir den Erfolg erkennen |
+|---|---|---|
+| 1 · Mein erstes Team | Erstes Pferd auswählen, eigene Reiterin oder eigenen Reiter gestalten. Persönliche Fertigkeiten im Profil anzeigen. Sattel, Schabracke und Schmuck pro Pferd auswählen. | Nach einem Neustart sind Figur und Ausstattung im Turnier sichtbar. Beim Pferdewechsel bleiben die eigenen Fertigkeiten erhalten. Alte Spielstände behalten ihre Pferde. |
+| 2 · Im Takt | Eine Rhythmusübung mit zeitgenauem Tippen oder Klicken ergänzen. | Die Rückmeldung unterscheidet zu früh, im Takt und zu spät. Wischgesten beim Springen funktionieren weiterhin. |
+| 3 · Die Uhr am Hof | Tägliches Ereignis ab 00:01 Uhr Ortszeit und Pferdeausbildung mit Echtzeit-Countdown nach der Handyuhr. | Wechsel um 00:01 bei offener und geschlossener App prüfen. Neustart, Zeitumstellung und Zurückstellen der Uhr führen zu keiner doppelten Belohnung. Ein Spieltagwechsel überspringt keine Ausbildungszeit. |
+
+### Spieltests für 0.9.0
 
 Zuerst auf einem echten Android-Handy prüfen, wie sicher die Spielerin den bewegten Fleck mit dem richtigen Werkzeug erreicht. Danach bei sechs Hindernissen beobachten, ob sie den Spurwechsel und das Loslassen im grünen Bereich versteht. Je nach Ergebnis die Trefferflächen, Bewegungsgeschwindigkeit und Hilfen anpassen. Mit der Zielgruppe auch die Häufigkeit der Schmiedetermine bei acht Pferden prüfen.
 
@@ -92,7 +102,7 @@ Für die Beta werden Testgeräte und Grafikstufen dokumentiert. Bei begleiteten 
 
 ## 1.0.0 · Major-Release – Willkommen auf Fantastic Ranch
 
-Die Vollversion umfasst Titelbildschirm, Wochenplan mit festen Turniertagen, beobachtbare Weideherden, den Einstieg mit Maja und Fiete, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Hoffest und anschließendes freies Spiel.
+Die Vollversion umfasst Titelbildschirm, Wochenplan mit festen Turniertagen, beobachtbare Weideherden, die Wahl des ersten Pferdes, ein persönliches Reitprofil, Pferdeschmuck, Rhythmusübungen, Tagesereignisse und Echtzeitausbildung, eine Ranch für mindestens acht Pferde, vier Lebensphasen, drei Turnierarten, Personal, Ausbauten, das Hoffest und anschließendes freies Spiel.
 
 **Freigabe erst, wenn alle Punkte erfüllt sind**
 

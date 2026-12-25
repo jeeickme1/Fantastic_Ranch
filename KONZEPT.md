@@ -5,6 +5,32 @@ Am Anfang erkennst du zwei Pferde am Fell. Später erkennst du sie schon daran, 
 
 Entwurf für eine zwölfjährige Spielerin. Vorgeschlagen ist ein deutschsprachiges Einzelspiel für Android im Hochformat, Tablet und PC mit lokalem Spielstand, ohne Konto und mit frei wählbarem Tempo. Die [Roadmap](ROADMAP.md) beschreibt den Weg zur ersten Vollversion.
 
+## Spielregeln für die Beta
+
+**Vorschlag für 0.9.0** · Die folgenden Funktionen ergänzen den bisherigen Einstieg. Bestehende Höfe können die Figur nachträglich gestalten.
+
+### Mein erstes Team
+
+Auf dem Hof lernst du vor der ersten Pflege Maja und Fiete mit Bild, Temperament und Vorlieben kennen. Du wählst dein erstes eigenes Pferd. Das andere bleibt als Hofpferd bei ihm. So kannst du von Anfang an Freundschaft und gemeinsame Weidezeit erleben.
+
+Im Reitprofil gestaltest du deine Reiterin oder deinen Reiter mit Rufname, Hautfarbe, Frisur, Helm und Kleidung. Neben dem Porträt zeigen Balken deine Fertigkeiten **Taktgefühl, Balance und Einfühlungsvermögen**. Jeder Balken nennt die nächste passende Übung. Taktgefühl wächst bei Rhythmusübungen, Balance im Parcours und Einfühlungsvermögen bei der Pflege. Beim Pferdewechsel bleibt das Profil erhalten. Jedes Pferd hat eigene Ausbildungswerte.
+
+In der Sattelkammer probierst du Sättel, Schabracken und Mähnenschmuck direkt am Pferd an. Die Auswahl wird je Pferd gespeichert. Im Turnier siehst du euch als Team. Alle Stücke haben feste Preise in Hoftalern und verändern keine Turnierpunkte.
+
+### Im Takt der Hufe
+
+Beim Üben hörst du den Hufschlag und siehst einen Ring, der sich um einen Zielkreis schließt. Tippe auf die Reitfläche oder klicke, wenn beide Kreise übereinanderliegen. Nach jedem Schlag erscheint „zu früh“, „im Takt“ oder „zu spät“. Sechs Schläge ergeben eine Runde. Du kannst langsam beginnen und kostenlos wiederholen. Die Anzeige funktioniert auch ohne Ton. Im Springparcours bleiben die Wischgesten erhalten.
+
+### Spieltag und Handyuhr
+
+| Was läuft wann? | Geplante Regel |
+|---|---|
+| Hoftag | Erst „Tag beenden“ ändert den Spieltag. Pflegebedarf, Kosten, Alter und Turniertermine bleiben während einer Spielpause unverändert. |
+| Tagesereignis | Jeden Tag um **00:01 Uhr Ortszeit** wechselt der Aushang auf dem Hof, etwa zu einem Blumenritt am See. Um 00:00 gilt noch der vorige Aushang. Bei geschlossener App erscheint der aktuelle Auftrag beim nächsten Öffnen. Keine nächtliche Benachrichtigung, keine Pflichtserie und kein Verlust bei verpassten Tagen. |
+| Ausbildung | Wähle am Pferd eine Lektion, etwa 15 Minuten Stangenarbeit. Dauer und Lernziel siehst du vor dem Start. Die Karte zeigt Restzeit und Enduhrzeit. Währenddessen kannst du dich um die Herde kümmern. Die Ausbildung läuft offline bei geschlossener App weiter. |
+
+Die App speichert je Lektion den Endzeitpunkt der Handyuhr und den Abschlussstatus. Beim Öffnen berechnet sie die Restzeit neu. Jede Lektion wird einmal gutgeschrieben, jeder Tagesauftrag höchstens einmal je lokalem Ereignisdatum. Der Wechsel um 00:01 unterbricht laufende Lektionen nicht. Es gibt keine bezahlte Beschleunigung.
+
 ## Ankommen auf Sonnenbach · 0.8.0
 
 | Titelbildschirm | Wochenübersicht |
