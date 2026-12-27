@@ -1,6 +1,62 @@
-# Fantastic Ranch · Roadmap von 0.1.0 bis 1.0.0
+# Fantastic Ranch · Roadmap
 
 Grundlage ist das [Spielkonzept](KONZEPT.md). Version **1.0.0** liegt als [Android-APK](builds/Fantastic-Ranch-1.0.0.apk) und [Web-Archiv](builds/Fantastic-Ranch-1.0.0-web.zip) zum Testen vor. Die Pferdeüberarbeitung aus der Planung für 0.11.0 ist direkt eingeflossen. Der letzte separate Beta-Build ist 0.10.0. Die Hochkantansicht auf dem Handy hat Vorrang.
+
+## Nach 1.0.0 · Bugfixes und neue Funktionen
+
+Alle folgenden Versionen sind geplant. Die Rückmeldungen zu den Pferden und zum Galopp öffnen die Sichtprüfung aus 1.0.0 erneut. Die Titelillustrationen bleiben die künstlerische Vorlage.
+
+| Reihenfolge | Version | Was sich beim Spielen ändert |
+|---|---|---|
+| 1 | **1.0.1 · Bugfix** | Nach dem Auftrag verschwindet das Ausrufezeichen. Offene Pflege zeigt den Namen des Pferdes. |
+| 2 | **1.0.2 · Bugfix** | Die Handyuhr, der Hoftag und die laufende Ausbildung sind klar zu unterscheiden. Die Anzeige aktualisiert sich beim Zurückkehren. |
+| 3 | **1.1.0 · Pferdegrafik** | Dieselben Pferde wie auf dem Titelbild bewegen sich im Stall und auf der Koppel. |
+| 4 | **1.2.0 · Galopp** | Ein erkennbarer Dreitakt mit Schwebephase verbindet Reitschule, freie Bewegung und Turnier. |
+| 5 | **1.3.0 · Echtzeitkalender** | Auf Wunsch fallen Hoftage und Turniere auf die echten Wochentage. |
+
+### 1.0.1 · Auftrag abgeschlossen, wer braucht noch Pflege?
+
+**In 1.0.0 nachgestellt** · Maja ist vollständig versorgt, beide Pferde waren auf der Koppel. Der Kontostand steigt nach dem Abholen von 150 auf 310 Taler. Bei Fiete sind noch fünf Pflegepunkte offen. Für den Hofauftrag genügt ein Pferd, das die Bedingungen erfüllt (`earned()`). Das Ausrufezeichen am Stall bleibt dagegen sichtbar, solange irgendein Pferd Pflege braucht (`needs()`).
+
+- [ ] Das **!** ausschließlich für noch offene, angenommene Aufträge verwenden. Es verschwindet beim Erfüllen der letzten Bedingung. Bis zur Auszahlung zeigt das Klemmbrett **✓** und das Aufgabenbuch **160 Taler abholen**. Danach steht dort **Erledigt · 160 Taler erhalten**. Automatisch ausgezahlte Gästeaufträge wechseln direkt zu „Erledigt“.
+- [ ] Das bisherige **!** am Stall durch ein Bürstensymbol mit der Zahl der betroffenen Pferde ersetzen. Antippen zeigt nur offene Einträge, etwa „Fiete · Wasser“. Medizinische Hinweise bleiben am betroffenen Pferd sichtbar. Ist alles erledigt, verschwindet das Pflegesymbol.
+- [ ] **Abnahme** · Den Fall mit Maja und Fiete in `tests/visits_ui.py` ergänzen. Nach der Auszahlung für Maja bleibt bei einem Hof ohne weitere Aufträge nur Fietes Pflegehinweis. Nach seiner Versorgung, auch durch Personal, verschwindet er sofort. Hof erneut öffnen, Spielstand laden und mehrfach auf Abholen tippen. Die 160 Taler werden genau einmal gutgeschrieben. Am nächsten Hoftag zählen nur neue Aufgaben.
+
+### 1.0.2 · Handyuhr und Ausbildungszeiten prüfen
+
+**Stand 1.0.0** · Die Ausbildung speichert eine Endzeit nach der Handyuhr. Das Tagesereignis wechselt um 00:01 Uhr Ortszeit. Der angezeigte Montag ist am Anfang immer der erste Hoftag. Erst „Tag beenden“ rückt den Spielkalender vor. Ob auf Android zusätzlich ein Timer stehen bleibt, ist noch offen.
+
+- [ ] In der Hofansicht die aktuelle lokale Uhrzeit und den Hoftag getrennt anzeigen. Im Kalender beide erklären, etwa „Handy · Fr 16:20 Uhr“ und „Hof · Mo, Tag 1“. Beim nächsten Cup ausdrücklich „Mittwoch im Spiel“ angeben.
+- [ ] Ausbildung mit Pferdename, Restzeit und Enduhrzeit anzeigen. Beim Öffnen, nach Displaysperre und nach Rückkehr aus dem Hintergrund direkt mit der Gerätezeit abgleichen. Auch ein bereits geöffnetes Aufgabenbuch muss um 00:01 Uhr den neuen Eintrag zeigen.
+- [ ] **Abnahme** · Um 16:20 Uhr 15 Minuten Stangenarbeit beginnen. Um 16:30 Uhr müssen rund fünf Minuten übrig sein. Nach Neustart um 16:36 Uhr hat Maja einmal vier Trainingspunkte erhalten. „Tag beenden“ verkürzt die Lektion nicht. Im Flugmodus bei offener und geschlossener App 00:00 und 00:01 Uhr, Sommerzeitwechsel und zurückgestellte Uhr prüfen. Keine doppelte Gutschrift.
+
+### 1.1.0 · Vom Titelbild in den Stall und auf die Koppel
+
+**Bildvergleich für die Überarbeitung** · [Titelbild](docs/Titel-100.png) · [Maja im Stall](docs/Maja-100.png) · [Fiete im Stall](docs/Fiete-100.png). Titel und Vorschau verwenden gemalte Bilder. Die bewegten Figuren entstehen separat in `src/horse.js`. Im Stall fallen die kräftigen Konturen, großen Glanzflächen, kurzen Beine und abweichenden Köpfe auf.
+
+- [ ] **Zuerst Maja und Fiete.** Für jedes Pferd Titelmotiv, Vorschau, Seitenansicht und Dreiviertelansicht nebeneinanderstellen. Kopfform, Augen, Maul, Hals, Rücken, Beinlänge und Hufe angleichen. Majas schmale Blesse und türkisfarbenes Band sowie Fietes feine Apfelung und silbergraue Mähne in allen Ansichten erhalten.
+- [ ] **In Bewegung prüfen.** Für die Animation passende Ansichten mit beweglichen Gelenken, weichen Fellschatten und einzeln schwingenden Strähnen zeichnen. Erst Stehen, Grasen, Putzen und Wenden im Stall und auf der Koppel vergleichen. Hufe und Schatten berühren den Boden. Die Pferde wenden vor dem Richtungswechsel.
+- [ ] **Auf die Herde übertragen.** Nach dem Vergleich der beiden ersten Pferde alle acht Pferde und vier Altersstufen berücksichtigen. Hof, Sattelkammer, Ausritt und Turnier einbeziehen. Putzstellen, Sattel und Schmuck folgen auch in der Wendung dem richtigen Körperteil.
+- [ ] **Abnahme** · Auf dem Handy Maja und Fiete ohne Namensschild den Vorschauen zuordnen lassen. Zusätzlich fragen, ob die bewegten Pferde wie dieselben Zeichnungen wirken. Vorher und nachher in gleicher Größe festhalten. Hochkant ab 320 × 568 prüfen und mit acht Pferden auf der Koppel mindestens 30 angezeigte Bilder pro Sekunde auf den Referenzgeräten messen.
+
+### 1.2.0 · Galopp mit erkennbarem Dreitakt
+
+In 1.0.0 nutzt die Reitschule für alle Gangarten dieselbe Grundbewegung mit unterschiedlichen Zeiten und Hubhöhen. Im Turnier bewegen sich die sichtbaren Hinterbeine abwechselnd. Auf der Koppel gibt es bisher Schritt und Trab.
+
+- [ ] **Eigene Galoppposen zeichnen.** Im Rechtsgalopp setzt zuerst das linke Hinterbein auf, dann das rechte Hinterbein zusammen mit dem linken Vorderbein, dann das rechte Vorderbein. Es folgt eine kurze Schwebephase. Für den Linksgalopp die Seiten tauschen.
+- [ ] Den Schub aus der Hinterhand, das Vorschwingen der Schulter und die Gewichtsverlagerung über Rücken und Hals zeigen. Mähne, Schweif und Reitfigur folgen zeitversetzt. Im Turnier den letzten Galoppsprung vor dem Hindernis, Absprung, Landung und erneuten Galopp verbinden.
+- [ ] **Neue Koppelbewegung** · Gesunde erwachsene Pferde dürfen bei freier Strecke kurz aus dem Trab angaloppieren. Vor Zaun oder Wendung wieder durchparieren. Im Stall bleibt es beim Schritt.
+- [ ] **Abnahme** · Je einen vollständigen Zyklus von beiden Seiten in Einzelbildern prüfen. In `tests/gaits.cjs` die Reihenfolge der Bodenkontakte ergänzen. Im Familientest Schritt, Trab und Galopp in zufälliger Reihenfolge ohne Beschriftung bei Normaltempo erkennen lassen. In Zeitlupe auf rutschende Hufe und unnatürliche Gelenkwinkel achten.
+
+### 1.3.0 · Wahlweise nach dem echten Kalender spielen
+
+**Vorschlag** · Unter „Stallbuch → Zeit“ zwischen „Eigenes Tempo“ und „Handyzeit“ wählen. Vorhandene Höfe behalten zunächst ihr bisheriges Tempo. Die Auswahl erklärt vorab, wann der nächste Hoftag und der nächste Cup beginnen.
+
+- [ ] Bei **Handyzeit** bestimmen das lokale Datum und der echte Wochentag den Kalender. Der Hof beginnt den neuen Tag um 00:01 Uhr. Die Cups liegen am echten Mittwoch und Samstag. Der Mond öffnet die Tagesübersicht mit der Zeit bis zum Wechsel. Im eigenen Tempo bleibt „Tag beenden“ erhalten.
+- [ ] Eine laufende Pflege, einen Ausritt oder ein Turnier zuerst abschließen, dann den Tageswechsel einmal verbuchen. Nach längerer Pause direkt zum aktuellen Datum springen. Für ausgelassene Tage fallen weder Kosten noch Pflegeabzüge oder verpasste Pflichtaufgaben an.
+- [ ] **Abnahme** · Am echten Dienstag starten, am Mittwoch um 00:01 Uhr den Cup sehen und nach mehreren Tagen Pause am Samstag wieder einsteigen. Moduswechsel, Zeitumstellung, Neustart und Laden einer Sicherung dürfen Tageslohn, Turnierstart und Ausbildungsfortschritt nicht zurücksetzen oder verdoppeln.
+
+## Bisherige Entwicklung · 0.1.0 bis 1.0.0
 
 **Versionsschema**  
 0.x.0 bezeichnet ein Minor-Release mit neuer Spielfunktion. 0.x.1 und weitere Patch-Releases beheben bei Bedarf Fehler und verbessern Bedienung oder Balance. 1.0.0 ist das erste Major-Release. Jeder Stand baut auf den vorherigen auf.
